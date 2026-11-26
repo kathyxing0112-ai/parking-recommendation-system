@@ -17,4 +17,10 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: >-
           python -m pytest tests/ -v
-          --ignore=tests/test_spec_acceptance.py
+          --deselect tests/test_spec_acceptance.py::test_SN01_SR01_mobility_value_against_static_baseline
+          --deselect tests/test_spec_acceptance.py::test_SN02_SR02_only_approved_data_sources_are_used
+          --deselect tests/test_spec_acceptance.py::test_SN03_SR05_requirements_baseline_is_traceable
+          --deselect tests/test_spec_acceptance.py::test_SN04_SR06_handoff_tasks_complete_without_author_help
+          --deselect tests/test_spec_acceptance.py::test_SN07_SR09_drivers_recognize_stale_status
+          --deselect tests/test_spec_acceptance.py::test_SN07_SR11_drivers_interpret_parking_information
+          --deselect tests/test_spec_acceptance.py::test_SN07_SR15_drivers_understand_recommendation_reasons

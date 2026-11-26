@@ -54,7 +54,7 @@ The need and requirement identifiers below match the report: eight effective nee
 **Acceptance criteria**
 
 - **SR-06:** By operational handoff, the team provides an approved checklist and documentation covering startup/deployment, configuration, simulated data, parking rules, model or baseline selection, tests, and failure recovery. A receiving teammate who did not author the relevant instructions completes **all five** core tasks without author assistance: (1) start the product from a clean checkout; (2) generate and replay simulated occupancy data; (3) update a pilot-area eligibility rule and confirm its effect; (4) run the documented test command; and (5) switch to the historical baseline and exercise the unavailable-data fallback. Attempts, outcomes, and gaps are recorded.
-- **SR-07:** The responsibility matrix assigns exactly one accountable owner to each of seven pilot activities: needs and Innoslate — **Bochao Liang**; data and rules — **Katherine Xing**; application development and maintenance — **Katherine Xing**; model evaluation — **Katherine Xing**; testing/CI — **Xichen Wang**; deployment demonstration — **Xichen Wang**; final handoff — **Linzi Gong**. One person may own multiple activities. The team confirms assignments and records later changes; the receiving team can identify the owner for each activity.
+- **SR-07:** The responsibility matrix assigns exactly one accountable owner to each of seven pilot activities: needs and Innoslate — **Bochao Liang**; data and rules — **Katherine Xing**; application development and maintenance — **Katherine Xing**; model evaluation — **Katherine Xing**; testing/CI — **Xichen Wang**; deployment demonstration — **Xichen Wang**; final handoff — **Xichen Wang**. One person may own multiple activities. The team confirms assignments and records later changes; the receiving team can identify the owner for each activity. Last change: 2026-11-26, final handoff moved from Linzi Gong, who is no longer on the team, to Xichen Wang.
 
 **Preliminary MOEs:** Percentage of agreed handoff tasks completed independently, target **5/5** (SR-06); count of pilot activities delayed because no responsible owner can be identified, target **zero** (SR-07). **Evidence:** checklist, independent task record, and dated responsibility matrix.
 
@@ -113,6 +113,30 @@ The need and requirement identifiers below match the report: eight effective nee
 - **SR-15:** Every returned option includes the ranking-basis explanation specified under SN-07. Explanations are checked against the factors and data actually used; in the agreed scenarios, at least **85% of 20 assessed user responses** correctly explain the recommendation. No explanation asserts confirmed availability, eligibility, or a forecast when supporting data are absent.
 
 **Preliminary MOEs:** Policy-consistent returned options (SR-10); correctly captured confirmed trip requests (SR-12); percentage of assessed trips with a suitable primary or backup option, preliminary target **at least 90%** with simulated and real-world findings reported separately (SR-13); percentage of simulated forecast-supported trips whose top option has space at arrival, preliminary target **at least 85%** (SR-14); correctly understood ranking explanations (SR-15). **Evidence:** confirmation and structured-request records, rule checks, ranked outputs, timings, holdout results, and explanation responses.
+
+# Verification Methods
+
+**Status:** Proposed 2026-11-26 for team confirmation. After the team agrees, replace this line with "Confirmed by the team on" and the date; the SR-05 acceptance test passes only then. Keep the same methods in Innoslate.
+
+Methods follow the Lab Manual Chapter 14 list (Inspection, Analysis, Demonstration, Test, Modeling and Simulation). "Not run" marks a criterion the simulated pilot cannot verify; it is reported as a gap, not as passed.
+
+| Requirement | Source need | Verification method | Evidence |
+|---|---|---|---|
+| SR-01 | SN-01 | Analysis | Matched baseline/pilot search-time report. Not run: needs real parking tasks, outside the simulated pilot. |
+| SR-02 | SN-02 | Inspection | `docs/data-sources.md`; `test_SN02_SR02` |
+| SR-03 | SN-02 | Test | `test_SN02_SR03`, `test_FR_1_4_5` |
+| SR-04 | SN-02 | Inspection; Test | Data-store inspection and A6 expiry cases, `test_SN02_SR04` |
+| SR-05 | SN-03 | Inspection | This table; pull-request reviews of requirement changes; `test_SN03_SR05` |
+| SR-06 | SN-04 | Demonstration | Independent five-task handoff record, run with the clean-machine build (issue #15) |
+| SR-07 | SN-04 | Inspection | Responsibility matrix under SR-07; `test_SN04_SR07` |
+| SR-08 | SN-05, SN-07 | Test; Analysis | Freshness cases and the 95% decision-set rate, `test_SN05_SR08`, `test_SN07_SR08` |
+| SR-09 | SN-05, SN-07 | Test; Analysis (user recognition) | Boundary and interruption cases, `test_SN05_SR09`; 10-user recognition responses |
+| SR-10 | SN-06, SN-08 | Test | Rule cases, `test_SN06_SR10`, `test_SN08_SR10` |
+| SR-11 | SN-07 | Analysis | 10-user task responses and times against the answer key |
+| SR-12 | SN-08 | Test | `test_SN08_SR12` |
+| SR-13 | SN-08 | Test | 30 timed requests, scoring and fallback cases, `test_SN08_SR13` |
+| SR-14 | SN-08 | Test; Analysis | Validity cases and the single holdout record, `test_SN08_SR14` |
+| SR-15 | SN-07, SN-08 | Test; Analysis (user comprehension) | Explanation checks, `test_SN08_SR15`; 20 user explanations against the answer key |
 
 # Data Contract
 

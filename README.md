@@ -54,13 +54,16 @@ Without a running model, the app falls back to the six-field form, as
 python -m pytest tests/ -v
 ```
 
-`tests/test_spec_acceptance.py` contains 19 acceptance-test placeholders, one
-for each need-to-requirement trace in `SPEC.md`. They fail on purpose until
-later increments implement the corresponding behavior.
+`tests/test_spec_acceptance.py` contains 19 acceptance tests, one for each
+need-to-requirement trace in `SPEC.md`. Since 2026-11-26, 12 call the system
+or inspect repository records and pass. SR-02 and SR-05 pass once the team
+fills the open cells in `docs/data-sources.md` and confirms the SPEC.md
+verification methods. Five stay red on purpose: SR-01, SR-06 and the user
+studies of SR-09, SR-11 and SR-15 need people or a real pilot (SPEC.md,
+"Verification Methods").
 
 `tests/test_functional_requirements.py` contains one test per system
-functional requirement (1.4.1–1.4.6). The tests for A3, A5, and A6 pass; the
-tests for A2 and A4 fail until those modules are implemented. See
+functional requirement (1.4.1–1.4.6); all pass. See
 `docs/traceability.md` for the function-to-module-to-test map.
 
 `tests/test_data_access.py` and `tests/test_model_adapter.py` cover the
