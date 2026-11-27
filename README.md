@@ -55,10 +55,9 @@ python -m pytest tests/ -v
 ```
 
 `tests/test_spec_acceptance.py` contains 19 acceptance tests, one for each
-need-to-requirement trace in `SPEC.md`. Since 2026-11-26, 12 call the system
-or inspect repository records and pass. SR-02 and SR-05 pass once the team
-fills the open cells in `docs/data-sources.md` and confirms the SPEC.md
-verification methods. Five stay red on purpose: SR-01, SR-06 and the user
+need-to-requirement trace in `SPEC.md`. Since 2026-11-26, 13 call the system
+or inspect repository records and pass. SR-05 passes once the team confirms
+the SPEC.md verification methods. Five stay red on purpose: SR-01, SR-06 and the user
 studies of SR-09, SR-11 and SR-15 need people or a real pilot (SPEC.md,
 "Verification Methods").
 

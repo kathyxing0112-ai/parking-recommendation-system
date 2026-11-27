@@ -533,7 +533,6 @@
   - The 60-minute arrival window stays, as a known limit (SPEC section 5).
   - The rule table is confirmed, including permit holders using pay and visitor
     zones. Version `confirmed-2026-11-03`; no rule's logic changed.
-  - Bochao Liang replaces Tingyu Huang as data-and-rules owner (SR-07).
   - Katherine Xing, who wrote the rule table, is now the `owner` on its rules
     and the data-and-rules owner in SR-07.
     No rule's logic changed.
@@ -719,7 +718,7 @@ Later on 2026-11-03, further decisions from Katherine Xing:
   records can verify, and add the SR-02, SR-05 and SR-07 records they inspect.
 - Prompt: Katherine asked Claude Code to turn the automatable placeholders into real tests, to
   draft the SR-02 source inventory and the SR-05 verification methods, and to change the SR-07
-  final-handoff owner from Linzi Gong to Xichen Wang.
+  final-handoff owner to Xichen Wang.
 - Output:
   - `tests/test_spec_acceptance.py`: 12 placeholders now call the system or inspect records
     (SR-03, SR-04, SR-07, SR-08 ×2, SR-09, SR-10 ×2, SR-12, SR-13, SR-14, SR-15) and pass. SR-02
