@@ -8,45 +8,80 @@ The system uses these inputs to evaluate eligible parking options, estimate thei
 
 The system provides decision support only. It does not reserve parking spaces or control physical parking operations.
 
-## Running the Application
+## Setting Up From a Clean Checkout
+
+Needs Python 3.13 and git. From a terminal:
 
 ```bash
-python app.py
+git clone https://github.com/kathyxing0112-ai/parking-recommendation-system.git
+cd parking-recommendation-system
+python3.13 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-At this increment, the command walks the Cornell Driver through UC.1 Find
-Suitable Parking, following the updated UC.1 sequence diagram: submitting and
-confirming a trip request, receiving ranked primary and backup recommendations,
-selecting an option, and requesting a pre-arrival status recheck. Each step is
-printed with its UC.1 message identifier. Parking availability comes from a
-seeded, simulated sensor feed through the data access component, and the
-driver's message is interpreted by the local Qwen3 4B model through its
-adapter (`docs/deployment.md`). A1 validates the data and filters the areas, and
-A3 ranks them by walking time because A2 has no forecast yet. Walking times
-come from `contextual_information_sources/walking_times.csv`, which also lists
-the supported destinations. The team confirmed the parking rules for the pilot,
-and they are not Cornell policy. See
-`docs/walking-skeleton.md` for the message-to-code mapping.
+On Windows, activate with `.venv\Scripts\activate`. `requirements.txt` pins
+the versions the team ran with. All data are simulated and already in the
+repository, so nothing else is downloaded.
 
-To walk through the same use case in a browser, run:
+The language model is optional. To use it, install
+[Ollama](https://ollama.com) and run `ollama pull qwen3:4b`. Without a running
+model, the app falls back to the six-field form, as `SPEC.md` specifies.
+
+## Running the Application
 
 ```bash
 python web_app.py
 ```
 
-Then open `http://127.0.0.1:8000`. The home page shows simulated live status for
-the three lots and refreshes every 30 seconds. Occupancy changes every 5 minutes,
-and each lot has its own page. This page is a supplementary feature. The Plan Your Trip popup shows what A1.1–A1.4 produce for the
-trip, then the A3 ranking, labeled as walking-time only until A2 exists.
+Then open `http://127.0.0.1:8000`. The home page shows simulated live status
+for the three pilot lots and refreshes every 30 seconds; occupancy changes
+every 5 minutes, and each lot has its own page. The Plan Your Trip popup walks
+the Cornell Driver through UC.1 Find Suitable Parking: A1 validates the data
+and keeps the lots the confirmed rules allow, A2 forecasts free spaces at the
+arrival time, A3 ranks the lots, and A4 shows a primary and a backup option
+with the reasons. The rules are the team's pilot rules, not Cornell policy.
 
-To use the language model, install [Ollama](https://ollama.com) and run:
+`python app.py` runs the same use case in the terminal and prints each step
+with its UC.1 message identifier (`docs/walking-skeleton.md`).
 
-```bash
-ollama pull qwen3:4b
-```
+## Handoff Tasks (SR-06)
 
-Without a running model, the app falls back to the six-field form, as
-`SPEC.md` specifies.
+SR-06 asks a teammate who did not write these steps to complete five tasks
+without help. Record each attempt, its outcome and any gap.
+
+1. **Start the product from a clean checkout.** Follow "Setting Up From a
+   Clean Checkout", then "Running the Application". Done when the home page
+   shows the three lots and Plan Your Trip returns two options.
+2. **Generate and replay simulated occupancy data.** The simulator is seeded
+   (seed 5151), so the same time always gives the same occupancy. Regenerate
+   the 15-minute series and check that it matches the committed file:
+
+   ```bash
+   python scripts/build_modeling_table.py --out /tmp/occupancy_15min.csv
+   cmp /tmp/occupancy_15min.csv data/simulated/occupancy_15min.csv && echo identical
+   ```
+
+   This takes about a minute. The running app replays the same simulator live.
+3. **Update a pilot-area eligibility rule and confirm its effect.** In
+   `cornell_transportation_and_parking_services/parking_rules.json`, set
+   `"allowed"` of rule `R-08` (Peterson Lot visitor zone) to `false`. Plan a
+   visitor trip to Lincoln Hall: Peterson Lot is no longer an option and is
+   listed under "Not shown". The table is read on every request, so no restart
+   is needed. Undo the change with
+   `git checkout -- cornell_transportation_and_parking_services/parking_rules.json`.
+4. **Run the documented test command:** `python -m pytest tests/ -v` (see
+   below for which tests are expected to fail).
+5. **Switch to the historical baseline and exercise the unavailable-data
+   fallback.** Stop the app and restart it with an environment variable:
+   - `PARKING_FORECAST=baseline python web_app.py`: every forecast comes from
+     the historical baseline and is labeled "For reference only".
+   - `PARKING_FORECAST=none python web_app.py`: no forecast is available, so the
+     options are ranked by walking time and each card shows "No forecast" with
+     the current count for reference.
+
+   Restart without the variable to return to the selected model (ALT-F2). On
+   Windows PowerShell, set it first with `$env:PARKING_FORECAST="baseline"`.
 
 ## Running the Acceptance Tests
 
@@ -55,9 +90,8 @@ python -m pytest tests/ -v
 ```
 
 `tests/test_spec_acceptance.py` contains 19 acceptance tests, one for each
-need-to-requirement trace in `SPEC.md`. Since 2026-11-26, 13 call the system
-or inspect repository records and pass. SR-05 passes once the team confirms
-the SPEC.md verification methods. Five stay red on purpose: SR-01, SR-06 and the user
+need-to-requirement trace in `SPEC.md`. 14 call the system or inspect
+repository records and pass. Five stay red on purpose: SR-01, SR-06 and the user
 studies of SR-09, SR-11 and SR-15 need people or a real pilot (SPEC.md,
 "Verification Methods").
 

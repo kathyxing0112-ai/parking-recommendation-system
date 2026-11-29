@@ -736,3 +736,30 @@ Later on 2026-11-03, further decisions from Katherine Xing:
 - Verification: full suite 320 passed, 7 failed (the seven deselected in `tests.yml`). With the
   open cells filled in a trial copy, SR-02 and SR-05 pass and 5 remain red.
 - Reviewed by: (pending)
+
+## 2026-11-29 — Katherine Xing — Claude Code (model: Claude Opus 5.5)
+
+- Purpose: record the team's confirmation of the verification methods, prepare the SR-06
+  handoff documentation, and make the arrival-time forecast the main figure on the
+  recommendation cards.
+- Prompt: Katherine confirmed the Verification Methods table with the SR-13 display evidence
+  added, asked for the README setup steps, the five SR-06 tasks and pinned dependencies, and
+  said the cards should lead with free spaces at arrival, with the current count only as a
+  reference.
+- Output:
+  - `SPEC.md`: Verification Methods confirmed 2026-11-29; SR-13 evidence adds the 2026-11-15
+    browser display timing. `tests.yml` no longer deselects SR-05.
+  - `README.md`: clean-checkout setup, current run description (A1–A4), and the five SR-06
+    handoff tasks. `requirements.txt` pins the versions the team ran with and adds numpy,
+    scipy, pandas and psutil.
+  - A2: `PARKING_FORECAST` (`model`, `baseline`, `none`) for SR-06 task 5, with a test in
+    `tests/test_a2_forecast.py`.
+  - `web/index.html`: the card's main figure is "About N free spaces when you arrive", then
+    "Likely between L and U free (80% chance)"; the current count is a small reference line.
+    Without a forecast the card shows "No forecast" and the current count for reference.
+- Verification: full suite 323 passed, 5 failed (SR-01, SR-06 and the three user studies, all
+  deselected in `tests.yml`). In the browser, a visitor trip to Lincoln Hall showed the new
+  cards; setting R-08 to not allowed removed Peterson Lot without a restart, and the rule file
+  was restored. `build_modeling_table.py` regenerated a file identical to
+  `data/simulated/occupancy_15min.csv`. The SR-06 tasks have not been run by a teammate.
+- Reviewed by: (pending)

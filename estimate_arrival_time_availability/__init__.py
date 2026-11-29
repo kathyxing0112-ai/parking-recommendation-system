@@ -23,12 +23,20 @@ How a forecast is made (SR-14), per eligible area with a current observation:
   - If the model's look-back inputs are missing, the baseline is used. If neither
     model nor baseline has valid inputs, the area gets no forecast ("unsupported").
 
+Operator switch (SR-06 task 5), read on every call from the PARKING_FORECAST
+environment variable:
+  - unset or "model": ALT-F2 as above;
+  - "baseline": the historical baseline for every lead time (T_c treated as 0);
+  - "none": no forecast for any area, as when forecast data are unavailable, so
+    A3 falls back to walking time and A4 shows current availability only.
+
 The model files in model/ are written by scripts/train_forecast.py from simulated
 weeks 1-10. Results describe the simulator, not Cornell lots.
 """
 
 import json
 import math
+import os
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
@@ -59,8 +67,14 @@ def estimate_arrival_time_availability(
     out: arrival_time_availability_estimates (A3, A4),
     forecast_validity_status (A3, A4).
     """
+    mode = os.environ.get("PARKING_FORECAST", "model")
+    if mode not in ("model", "baseline", "none"):
+        raise ValueError(f"PARKING_FORECAST must be model, baseline or none, not {mode!r}")
+    if mode == "none":
+        return {"arrival_time_availability_estimates": [],
+                "forecast_validity_status": {a["lot_id"]: "unsupported" for a in eligible_parking_areas}}
     model = _model()
-    t_c = model["manifest"]["t_c_minutes"]
+    t_c = 0 if mode == "baseline" else model["manifest"]["t_c_minutes"]
     grid = sorted({0, *(g for g in forecast_validity_criteria.get(
         "horizons_minutes", model["manifest"]["model_grid_minutes"]) if 0 <= g < t_c)})
     observed = {lot["lot_id"]: lot for lot in validated_parking_data}

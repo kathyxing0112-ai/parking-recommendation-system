@@ -116,7 +116,7 @@ The need and requirement identifiers below match the report: eight effective nee
 
 # Verification Methods
 
-**Status:** Proposed 2026-11-26 for team confirmation. After the team agrees, replace this line with "Confirmed by the team on" and the date; the SR-05 acceptance test passes only then. Keep the same methods in Innoslate.
+**Status:** Confirmed by the team on 2026-11-29. Keep the same methods in Innoslate.
 
 Methods follow the Lab Manual Chapter 14 list (Inspection, Analysis, Demonstration, Test, Modeling and Simulation). "Not run" marks a criterion the simulated pilot cannot verify; it is reported as a gap, not as passed.
 
@@ -134,7 +134,7 @@ Methods follow the Lab Manual Chapter 14 list (Inspection, Analysis, Demonstrati
 | SR-10 | SN-06, SN-08 | Test | Rule cases, `test_SN06_SR10`, `test_SN08_SR10` |
 | SR-11 | SN-07 | Analysis | 10-user task responses and times against the answer key |
 | SR-12 | SN-08 | Test | `test_SN08_SR12` |
-| SR-13 | SN-08 | Test | 30 timed requests, scoring and fallback cases, `test_SN08_SR13` |
+| SR-13 | SN-08 | Test | 30 timed requests, scoring and fallback cases, `test_SN08_SR13`; browser display timing, `docs/measurements/2026-11-15/display/summary.md` |
 | SR-14 | SN-08 | Test; Analysis | Validity cases and the single holdout record, `test_SN08_SR14` |
 | SR-15 | SN-07, SN-08 | Test; Analysis (user comprehension) | Explanation checks, `test_SN08_SR15`; 20 user explanations against the answer key |
 
