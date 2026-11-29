@@ -711,4 +711,4 @@ Later on 2026-11-03, further decisions from Katherine Xing:
 - Verification: `test_FR_1_4_4` passes. The full suite has 308 passed and 19 failed; the 19 are
   the acceptance placeholders in `tests/test_spec_acceptance.py`. One confirmed trip was checked
   in the browser.
-- Reviewed by: (pending)
+- Reviewed by: Bochao Liang
