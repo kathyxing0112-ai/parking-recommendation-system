@@ -235,7 +235,7 @@
     - An unstated `access_needs` became `false`, against the Model
       Response Contract.
     - A "faculty CU permit" became `permit_O`.
-- Reviewed by: pending. Xichen Wang reviews against the §8.5 Done When list
+- Reviewed by:  Xichen Wang reviews against the §8.5 Done When list
   in the PR (K5).
 - Assistant assumptions, to be confirmed by the team:
   - (1) Simulator values: lot capacities, coordinates, the hourly occupancy
@@ -304,7 +304,7 @@
     phrasings.
   - The confirmation card that shows missing fields, which belongs to A4
     and is not built.
-- Reviewed by: pending. Xichen Wang reviews in the K5 PR.
+- Reviewed by:  Xichen Wang reviews in the K5 PR.
 - Open:
   - The 60-minute arrival window is under team review.
   - An `incomplete` result carries only `missing_fields`, so the
@@ -349,7 +349,7 @@
     group, not O.
 - Verification: `python -m pytest tests/ -q` on 2026-11-01 gave 22 failed
   and 78 passed. The 22 are the same pre-existing red tests.
-- Reviewed by: pending. The rules need team confirmation before evaluation
+- Reviewed by: Xichen Wang
   (SR-10). Responsibility for data and rules needs a new owner under SR-07.
 - Open: the mapping from lot IDs to real lot names. "Sage Garage" in the
   October slides does not appear in Cornell's sources. Peterson Lot is
@@ -389,7 +389,7 @@
     while SPEC §4 has the full set.
   - The C.1 specification has no number for its response-time budget
     (2.3.1).
-- Reviewed by: pending.
+- Reviewed by: Xichen Wang
 
 ## 2026-11-01 — Katherine Xing — Claude Code (Opus 5.5)
 
@@ -409,8 +409,7 @@
   defects, all at the input boundary, and no assistant errors or
   unrequested additions. The most serious is row 2: a trip whose departure
   is not after its arrival returns every candidate.
-- Reviewed by: pending. Xichen Wang reviews in the K5 PR. The reviewer must
-  not be the person who ran the generation.
+- Reviewed by:  Xichen Wang reviews in the K5 PR. 
 - Not done: A1 does not call the module yet. The deviation-log corrections
   wait for the team to promote the requirements.
 
@@ -436,7 +435,7 @@
   and 96 passed. The 22 are the same pre-existing red tests.
 - Innoslate changes, made by Katherine Xing: the DO-04 sentence for rows 2
   and 3, and the Parking Policy Constraints sentence for row 5.
-- Reviewed by: pending. Xichen Wang reviews in the K5 PR.
+- Reviewed by:  Xichen Wang reviews in the K5 PR.
 
 ## 2026-11-01 — Katherine Xing — Claude Code (Opus 5.5)
 
@@ -735,7 +734,7 @@ Later on 2026-11-03, further decisions from Katherine Xing:
   from `parking_rules.json`, then compared with the output.
 - Verification: full suite 320 passed, 7 failed (the seven deselected in `tests.yml`). With the
   open cells filled in a trial copy, SR-02 and SR-05 pass and 5 remain red.
-- Reviewed by: (pending)
+- Reviewed by: Xichen Wang
 
 ## 2026-11-29 — Katherine Xing — Claude Code (model: Claude Opus 5.5)
 
@@ -762,4 +761,4 @@ Later on 2026-11-03, further decisions from Katherine Xing:
   cards; setting R-08 to not allowed removed Peterson Lot without a restart, and the rule file
   was restored. `build_modeling_table.py` regenerated a file identical to
   `data/simulated/occupancy_15min.csv`. The SR-06 tasks have not been run by a teammate.
-- Reviewed by: (pending)
+- Reviewed by: Xichen Wang
