@@ -11,5 +11,4 @@
 
 - Katherine Xing: Claude, codex
 - Bochao Liang: Claude, codex
-- Tingyu Huang: Claude, codex
-- Linzi Gong: Claude, codex
+- Xichen Wang: Claude, codex

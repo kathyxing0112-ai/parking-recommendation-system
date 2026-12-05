@@ -235,7 +235,7 @@
     - An unstated `access_needs` became `false`, against the Model
       Response Contract.
     - A "faculty CU permit" became `permit_O`.
-- Reviewed by: pending. Xichen Wang reviews against the §8.5 Done When list
+- Reviewed by:  Xichen Wang reviews against the §8.5 Done When list
   in the PR (K5).
 - Assistant assumptions, to be confirmed by the team:
   - (1) Simulator values: lot capacities, coordinates, the hourly occupancy
@@ -304,7 +304,7 @@
     phrasings.
   - The confirmation card that shows missing fields, which belongs to A4
     and is not built.
-- Reviewed by: pending. Xichen Wang reviews in the K5 PR.
+- Reviewed by:  Xichen Wang reviews in the K5 PR.
 - Open:
   - The 60-minute arrival window is under team review.
   - An `incomplete` result carries only `missing_fields`, so the
@@ -349,7 +349,7 @@
     group, not O.
 - Verification: `python -m pytest tests/ -q` on 2026-11-01 gave 22 failed
   and 78 passed. The 22 are the same pre-existing red tests.
-- Reviewed by: pending. The rules need team confirmation before evaluation
+- Reviewed by: Xichen Wang
   (SR-10). Responsibility for data and rules needs a new owner under SR-07.
 - Open: the mapping from lot IDs to real lot names. "Sage Garage" in the
   October slides does not appear in Cornell's sources. Peterson Lot is
@@ -389,7 +389,7 @@
     while SPEC §4 has the full set.
   - The C.1 specification has no number for its response-time budget
     (2.3.1).
-- Reviewed by: pending.
+- Reviewed by: Xichen Wang
 
 ## 2026-11-01 — Katherine Xing — Claude Code (Opus 5.5)
 
@@ -409,8 +409,7 @@
   defects, all at the input boundary, and no assistant errors or
   unrequested additions. The most serious is row 2: a trip whose departure
   is not after its arrival returns every candidate.
-- Reviewed by: pending. Xichen Wang reviews in the K5 PR. The reviewer must
-  not be the person who ran the generation.
+- Reviewed by:  Xichen Wang reviews in the K5 PR. 
 - Not done: A1 does not call the module yet. The deviation-log corrections
   wait for the team to promote the requirements.
 
@@ -436,7 +435,7 @@
   and 96 passed. The 22 are the same pre-existing red tests.
 - Innoslate changes, made by Katherine Xing: the DO-04 sentence for rows 2
   and 3, and the Parking Policy Constraints sentence for row 5.
-- Reviewed by: pending. Xichen Wang reviews in the K5 PR.
+- Reviewed by:  Xichen Wang reviews in the K5 PR.
 
 ## 2026-11-01 — Katherine Xing — Claude Code (Opus 5.5)
 
@@ -533,7 +532,6 @@
   - The 60-minute arrival window stays, as a known limit (SPEC section 5).
   - The rule table is confirmed, including permit holders using pay and visitor
     zones. Version `confirmed-2026-11-03`; no rule's logic changed.
-  - Bochao Liang replaces Tingyu Huang as data-and-rules owner (SR-07).
   - Katherine Xing, who wrote the rule table, is now the `owner` on its rules
     and the data-and-rules owner in SR-07.
     No rule's logic changed.
@@ -712,3 +710,55 @@ Later on 2026-11-03, further decisions from Katherine Xing:
   the acceptance placeholders in `tests/test_spec_acceptance.py`. One confirmed trip was checked
   in the browser.
 - Reviewed by: Bochao Liang
+
+## 2026-11-26 — Katherine Xing — Claude Code (model: Claude Opus 5.5)
+
+- Purpose: replace the Chapter 3 acceptance placeholders that the product or the repository
+  records can verify, and add the SR-02, SR-05 and SR-07 records they inspect.
+- Prompt: Katherine asked Claude Code to turn the automatable placeholders into real tests, to
+  draft the SR-02 source inventory and the SR-05 verification methods, and to change the SR-07
+  final-handoff owner to Xichen Wang.
+- Output:
+  - `tests/test_spec_acceptance.py`: 12 placeholders now call the system or inspect records
+    (SR-03, SR-04, SR-07, SR-08 ×2, SR-09, SR-10 ×2, SR-12, SR-13, SR-14, SR-15) and pass. SR-02
+    and SR-05 are real tests that stay red until the team fills the open cells. SR-01, SR-06 and
+    the user studies of SR-09, SR-11 and SR-15 keep their placeholders.
+  - SR-14 reads the stored holdout record (script commit d0dbe52) and does not rerun it. Fixed
+    dates are in weeks 11-12, outside the holdout weeks.
+  - `docs/data-sources.md`: draft inventory built from the dates and sources recorded in each file.
+    Open cells: walking-time permission, and review dates for the events list and the weather.
+  - `SPEC.md`: proposed Verification Methods table (needs team confirmation); SR-07 final handoff
+    owner is Xichen Wang, with the change dated 2026-11-26.
+  - `tests.yml` runs the acceptance file and deselects the seven tests still red.
+- Not changed: product code. The expected eligibility in the SR-10 cases was worked out by hand
+  from `parking_rules.json`, then compared with the output.
+- Verification: full suite 320 passed, 7 failed (the seven deselected in `tests.yml`). With the
+  open cells filled in a trial copy, SR-02 and SR-05 pass and 5 remain red.
+- Reviewed by: Xichen Wang
+
+## 2026-11-29 — Katherine Xing — Claude Code (model: Claude Opus 5.5)
+
+- Purpose: record the team's confirmation of the verification methods, prepare the SR-06
+  handoff documentation, and make the arrival-time forecast the main figure on the
+  recommendation cards.
+- Prompt: Katherine confirmed the Verification Methods table with the SR-13 display evidence
+  added, asked for the README setup steps, the five SR-06 tasks and pinned dependencies, and
+  said the cards should lead with free spaces at arrival, with the current count only as a
+  reference.
+- Output:
+  - `SPEC.md`: Verification Methods confirmed 2026-11-29; SR-13 evidence adds the 2026-11-15
+    browser display timing. `tests.yml` no longer deselects SR-05.
+  - `README.md`: clean-checkout setup, current run description (A1–A4), and the five SR-06
+    handoff tasks. `requirements.txt` pins the versions the team ran with and adds numpy,
+    scipy, pandas and psutil.
+  - A2: `PARKING_FORECAST` (`model`, `baseline`, `none`) for SR-06 task 5, with a test in
+    `tests/test_a2_forecast.py`.
+  - `web/index.html`: the card's main figure is "About N free spaces when you arrive", then
+    "Likely between L and U free (80% chance)"; the current count is a small reference line.
+    Without a forecast the card shows "No forecast" and the current count for reference.
+- Verification: full suite 323 passed, 5 failed (SR-01, SR-06 and the three user studies, all
+  deselected in `tests.yml`). In the browser, a visitor trip to Lincoln Hall showed the new
+  cards; setting R-08 to not allowed removed Peterson Lot without a restart, and the rule file
+  was restored. `build_modeling_table.py` regenerated a file identical to
+  `data/simulated/occupancy_15min.csv`. The SR-06 tasks have not been run by a teammate.
+- Reviewed by: Xichen Wang

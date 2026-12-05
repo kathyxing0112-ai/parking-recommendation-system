@@ -107,3 +107,20 @@ def test_missing_look_back_inputs_fall_back_to_the_baseline():
     estimates, status = forecast(first_day + timedelta(minutes=30), lots=lots)
     assert set(status.values()) == {"supported"}
     assert {e["method"] for e in estimates.values()} == {"historical_baseline"}
+
+
+def test_operator_can_switch_to_the_baseline_or_to_no_forecast(monkeypatch):
+    """SR-06 task 5: PARKING_FORECAST selects the historical baseline, or no forecast."""
+    arrival = NOW + timedelta(minutes=30)
+    monkeypatch.setenv("PARKING_FORECAST", "baseline")
+    estimates, status = forecast(arrival)
+    assert {e["method"] for e in estimates.values()} == {"historical_baseline"}
+    assert set(status.values()) == {"supported"}
+    monkeypatch.setenv("PARKING_FORECAST", "none")
+    estimates, status = forecast(arrival)
+    assert estimates == {} and set(status.values()) == {"unsupported"}
+    monkeypatch.setenv("PARKING_FORECAST", "lstm")
+    with pytest.raises(ValueError):
+        forecast(arrival)
+    monkeypatch.delenv("PARKING_FORECAST")
+    assert forecast(arrival)[0]["LOT-1"]["method"] == "lightgbm"

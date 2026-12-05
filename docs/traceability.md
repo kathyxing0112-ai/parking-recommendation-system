@@ -55,10 +55,11 @@ Output Requirements (report Section 3.3).
   `cornell_transportation_and_parking_services/` (X.C.4), and
   `cloud_and_network_infrastructure/` (X.C.5).
 - 1.4 Provide Parking Decision Support (A0) is the parent requirement and
-  has no test of its own. It is planned to be verified through the 1.4.1–1.4.6
-  tests and a future end-to-end test; the acceptance suite
-  `tests/test_spec_acceptance.py` does not yet call the system. Verification
-  of 1.4 is not complete.
+  has no test of its own. It is verified through the 1.4.1–1.4.6
+  tests and the acceptance suite `tests/test_spec_acceptance.py`, which runs
+  the whole A1–A4 flow since 2026-11-26. Verification of 1.4 is not complete:
+  SR-01, SR-06 and the user studies of SR-09, SR-11 and SR-15 are not run
+  (SPEC.md, "Verification Methods").
 - A1–A6 all have bodies. `.github/workflows/tests.yml` covers implemented
   behavior and must stay green; `.github/workflows/requirement-status.yml` runs the full suite and
   stays red until the remaining requirements are met.

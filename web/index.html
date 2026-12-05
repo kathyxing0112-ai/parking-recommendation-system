@@ -153,8 +153,10 @@
   .backup .why { background: var(--why-blue); }
   .fresh { margin: 0; font-size: 13px; color: var(--muted); }
   .stale { color: var(--amber); font-weight: 700; }
-  .forecast { margin: 6px 0 0; }
+  .count.none b { font-size: 26px; color: var(--body); }
+  .range { margin: 2px 0 0; font-size: 15px; font-weight: 700; color: var(--body); }
   .long-range { margin: 4px 0 0; font-size: 0.85em; color: var(--amber); }
+  .now { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
   .below { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 12px 2px 0; font-size: 14px; color: var(--body); }
 
   .a1 { padding: 0 20px 20px; }
@@ -517,15 +519,19 @@ function renderCard(option, outputs) {
               : "Closest lot the confirmed rules allow for your whole stay.")
     : `${scored ? "Second best balance." : "Longer walk."} Head here if ${esc(primaryName)} is full when you get there.`;
   const f = option.forecast;
-  const forecastLine = f
-    ? `<p class="forecast"><b>About ${esc(f.available_spaces)} free when you arrive</b> (80% range ${esc(f.interval_lower)}–${esc(f.interval_upper)})</p>
+  // The arrival-time forecast is what the driver needs, so it is the main figure;
+  // the count right now is only a reference.
+  const main = f
+    ? `<div class="count"><b>About ${esc(f.available_spaces)}</b><span>free spaces when you arrive</span></div>
+       <p class="range">Likely between ${esc(f.interval_lower)} and ${esc(f.interval_upper)} free (80% chance)</p>
        ${f.long_range ? `<p class="long-range">Arrival is 3 hours or more away, so this is the usual level for that day and time. For reference only: check again closer to arrival.</p>` : ""}`
-    : "";
+    : `<div class="count none"><b>No forecast</b><span>for your arrival time</span></div>`;
+  const now = `<p class="now">For reference: ${esc(option.available_spaces)} of ${esc(lot.capacity)} free right now${f ? "" : ". This can change before you arrive"}.</p>`;
   return `<article class="card ${esc(option.role)}">
     <div class="card-top"><span class="role">${esc(option.role.toUpperCase())}</span><span>${esc(option.walking_time_minutes)} min walk</span></div>
     <h3>${esc(name)}</h3>
-    <div class="count"><b>${esc(option.available_spaces)}</b><span>free of ${esc(lot.capacity)} right now</span></div>
-    ${forecastLine}
+    ${main}
+    ${now}
     <p class="why"><strong>Why:</strong> ${why}</p>
     <p class="fresh ${option.stale ? "stale" : ""}">${option.stale ? "Data is out of date. " : ""}Data updated ${secondsAgo(lot.observed_at)} s ago</p>
   </article>`;
