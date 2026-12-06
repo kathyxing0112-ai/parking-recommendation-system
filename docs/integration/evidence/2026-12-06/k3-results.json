@@ -1,0 +1,256 @@
+{
+  "environment": {
+    "recorded_at_utc": "2026-12-06T05:58:14+00:00",
+    "commit": "1ebfdc5",
+    "uncommitted_changes": false,
+    "python": "3.13.9",
+    "platform": "Darwin arm64",
+    "ollama": "0.40.13",
+    "model": {
+      "name": "qwen3:4b",
+      "digest": "359d7dd4bcda",
+      "quantization": "Q4_K_M"
+    }
+  },
+  "steps": [
+    {
+      "step": 0,
+      "name": "Stub baseline",
+      "tests": {
+        "selection": [
+          "tests/test_interface_contract.py"
+        ],
+        "summary": "15 passed in 0.06s",
+        "passed": 15,
+        "failed": 0,
+        "seconds": 0.2,
+        "ok": true
+      }
+    },
+    {
+      "step": 1,
+      "name": "INT-2 adapter <-> Qwen3",
+      "tests": {
+        "selection": [
+          "tests/test_model_adapter.py",
+          "tests/test_integration_containment.py"
+        ],
+        "summary": "64 passed in 1.48s",
+        "passed": 64,
+        "failed": 0,
+        "seconds": 1.7,
+        "ok": true
+      },
+      "live_model": {
+        "cases": [
+          {
+            "case": "full_request",
+            "status": "complete",
+            "missing_fields": [],
+            "expected": "complete",
+            "as_expected": true,
+            "seconds": 2.94
+          },
+          {
+            "case": "length_of_stay",
+            "status": "complete",
+            "missing_fields": [],
+            "expected": "complete",
+            "as_expected": true,
+            "seconds": 2.16
+          },
+          {
+            "case": "destination_only",
+            "status": "incomplete",
+            "missing_fields": [
+              "departure_time",
+              "vehicle_category",
+              "declared_eligibility"
+            ],
+            "expected": {
+              "missing": [
+                "arrival_time",
+                "departure_time",
+                "vehicle_category",
+                "declared_eligibility"
+              ]
+            },
+            "as_expected": false,
+            "seconds": 2.1
+          },
+          {
+            "case": "departure_not_stated",
+            "status": "incomplete",
+            "missing_fields": [
+              "departure_time"
+            ],
+            "expected": {
+              "missing": [
+                "departure_time"
+              ]
+            },
+            "as_expected": true,
+            "seconds": 1.96
+          },
+          {
+            "case": "unsupported_destination",
+            "status": "incomplete",
+            "missing_fields": [
+              "destination"
+            ],
+            "expected": {
+              "missing": [
+                "destination"
+              ]
+            },
+            "as_expected": true,
+            "seconds": 2.21
+          },
+          {
+            "case": "unapproved_permit",
+            "status": "incomplete",
+            "missing_fields": [
+              "declared_eligibility"
+            ],
+            "expected": {
+              "missing": [
+                "declared_eligibility"
+              ]
+            },
+            "as_expected": true,
+            "seconds": 2.39
+          }
+        ],
+        "as_expected": 5,
+        "total": 6
+      },
+      "model_unreachable": {
+        "status": "form_required",
+        "missing_fields": [
+          "destination",
+          "arrival_time",
+          "departure_time",
+          "vehicle_category",
+          "declared_eligibility",
+          "access_needs"
+        ],
+        "expected": "form_required with all six fields",
+        "seconds": 0.0,
+        "ok": true
+      }
+    },
+    {
+      "step": 2,
+      "name": "INT-3, INT-4 data, rules, A1",
+      "tests": {
+        "selection": [
+          "tests/test_data_access.py",
+          "tests/test_simulated_context.py",
+          "tests/test_rule_table.py",
+          "tests/test_a1_modules_independent.py",
+          "tests/test_eligibility_filter.py",
+          "tests/test_eligibility_filter_independent.py",
+          "tests/test_functional_requirements.py::test_FR_1_4_1_prepares_eligible_parking_information"
+        ],
+        "summary": "176 passed in 0.16s",
+        "passed": 176,
+        "failed": 0,
+        "seconds": 0.4,
+        "ok": true
+      }
+    },
+    {
+      "step": 3,
+      "name": "INT-5, INT-6 forecast and guard",
+      "tests": {
+        "selection": [
+          "tests/test_a2_forecast.py",
+          "tests/test_arrival_window.py",
+          "tests/test_r04_forecast_guard.py",
+          "tests/test_functional_requirements.py::test_FR_1_4_2_estimates_arrival_time_availability"
+        ],
+        "summary": "49 passed in 1.37s",
+        "passed": 49,
+        "failed": 0,
+        "seconds": 1.6,
+        "ok": true
+      }
+    },
+    {
+      "step": 4,
+      "name": "INT-7 rank and present; CLI",
+      "tests": {
+        "selection": [
+          "tests/test_functional_requirements.py::test_FR_1_4_3_ranks_parking_options",
+          "tests/test_functional_requirements.py::test_FR_1_4_3_tie_breaks_follow_sr13",
+          "tests/test_functional_requirements.py::test_FR_1_4_4_presents_parking_recommendations_and_status"
+        ],
+        "summary": "3 passed in 0.03s",
+        "passed": 3,
+        "failed": 0,
+        "seconds": 0.2,
+        "ok": true
+      },
+      "cli": {
+        "command": "python app.py",
+        "exit_code": 0,
+        "sequence_steps_reached": {
+          "UC.1.2": true,
+          "UC.1.14": true,
+          "UC.1.17": true,
+          "UC.1.21": true
+        },
+        "seconds": 4.0,
+        "ok": true
+      }
+    },
+    {
+      "step": 5,
+      "name": "INT-1 REST and front end",
+      "tests": {
+        "selection": [
+          "tests/test_stage_timing.py",
+          "tests/test_measure_uc1.py"
+        ],
+        "summary": "9 passed in 1.55s",
+        "passed": 9,
+        "failed": 0,
+        "seconds": 1.8,
+        "ok": true
+      },
+      "http": [
+        {
+          "command": "python scripts/measure_uc1.py --scenario 1 --runs 30 --http",
+          "folder": "docs/integration/evidence/2026-12-06/s1-http",
+          "exit_code": 0,
+          "seconds": 71.7,
+          "ok": true
+        },
+        {
+          "command": "python scripts/measure_uc1.py --scenario 2 --runs 30 --http",
+          "folder": "docs/integration/evidence/2026-12-06/s2-http",
+          "exit_code": 0,
+          "seconds": 2.3,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "name": "Seq #11-#16; INT-8 A5/A6 (contract level)",
+      "tests": {
+        "selection": [
+          "tests/test_functional_requirements.py::test_FR_1_4_5_authorizes_protected_data_operations",
+          "tests/test_functional_requirements.py::test_FR_1_4_6_applies_personal_data_retention_rules",
+          "tests/test_spec_acceptance.py::test_SN02_SR03_role_permissions_block_prohibited_operations",
+          "tests/test_spec_acceptance.py::test_SN02_SR04_pilot_trip_records_expire_within_24_hours"
+        ],
+        "summary": "4 passed in 1.70s",
+        "passed": 4,
+        "failed": 0,
+        "seconds": 2.0,
+        "ok": true
+      }
+    }
+  ]
+}
