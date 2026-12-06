@@ -762,3 +762,93 @@ Later on 2026-11-03, further decisions from Katherine Xing:
   was restored. `build_modeling_table.py` regenerated a file identical to
   `data/simulated/occupancy_15min.csv`. The SR-06 tasks have not been run by a teammate.
 - Reviewed by: Xichen Wang
+
+---
+
+## Chapter index (Chapter 13, task K4, 2026-12-06)
+
+The entries above stay in date order and are not edited. This index lists them
+by chapter. Each row takes its facts from the entry it points to: the date,
+tool, output and reviewer are copied as recorded, not reconstructed. "Line" is
+the entry's heading line in this file. New entries go above this index.
+
+Reviewer column:
+- **Self**: Katherine Xing reviewed a generation she also ran. Lab Manual p.20
+  asks for a reviewer who did not run the generation, so these entries have no
+  independent review.
+- **Not confirmed**: the entry names a reviewer in the future tense or in
+  brackets. See "Reviews still to confirm" below.
+- **Missing**: the entry has no "Reviewed by" line.
+
+Assumption column: **promoted** = an assumption or finding became a
+requirement, SPEC text or model text; **rejected** = generated output was
+removed or not adopted; **accepted** = kept as an assumption without changing
+a requirement. "—" means the entry records none.
+
+| # | Date | Ch | Tool and model | What was generated | Human reviewer (as recorded) | Assumptions and review outcome | Line |
+|---|---|---|---|---|---|---|---|
+| 1 | 2026-09-20 | 1 | Codex (model not recorded) | Repository scaffold, `README.md`, `docs/context.md` | Self | Accepted: unselected protocols and formats recorded as not yet specified. Rejected: unrequested functionality | 3 |
+| 2 | 2026-09-20 | 1 | Codex (model not recorded) | ADR-0001 toolchain | Self | Accepted: LLM explains recommendations (later superseded by ADR-0002). Rejected: Docker now, hosted API, larger models | 12 |
+| 3 | 2026-09-20 | 2 | Claude (model not recorded) | Walking-skeleton stubs, `app.py` | Self | Rejected: FastAPI/pydantic version, real filtering and ranking. Accepted: model as an internal component, package rename | 20 |
+| 4 | 2026-10-04 | 3 | Claude Code (Opus 5.5) | Critique of `SPEC.md` (no generation apart from two doc edits) | Self | Promoted: 12 SPEC revisions. Rejected: `access_needs` default `false` | 29 |
+| 5 | 2026-10-07 | 2, 3 | Claude (Opus 5.5) | Skeleton aligned to UC.1.1–UC.1.21; SPEC SR-13/SR-14 synced | Self | Accepted: driver-only actions left out of the skeleton | 51 |
+| 6 | 2026-10-18 | 4 | Claude Code (Opus 5.5) | A1–A6 module signatures, `docs/traceability.md` | Self | Accepted: parameter types, to be confirmed in Ch 7 | 61 |
+| 7 | 2026-10-18 | 5 | Claude Code (Opus 5.5) | One test per FR 1.4.1–1.4.6 | Self | Promoted: three-role matrix (SR-03), current-time and capacity text in Innoslate. Accepted: record shapes | 70 |
+| 8 | 2026-10-18 | 5 | Claude Code (Opus 5.5) | A5 body | Self | — | 80 |
+| 9 | 2026-10-18 | 5 | Claude Code (Opus 5.5) | A6 body | Self | Accepted: A5 role and operation names | 88 |
+| 10 | 2026-10-18 | 5 | Claude Code (Opus 5.5) | A3 body | Self | Accepted: `score`, `walking_time_minutes`, `ranking_basis` fields | 96 |
+| 11 | 2026-10-18 | 5 | Claude Code (Opus 5.5) | A3 fix for zero eligible areas | Self | — (test coverage gap) | 104 |
+| 12 | 2026-10-18 | 5 | Claude Code (Opus 5.5) | Fixes from PR #4 review (A5, A6, 1.4.4 test, traceability) | Self | Rejected: in-memory store, identity in A5. Accepted: session scope fields, to be confirmed in Ch 7 | 112 |
+| 13 | 2026-10-25 | 6 | Claude Code (Opus 5.5) | Entry-point enumeration, `docs/route-table.md` | Self | Rejected: orphan `inputs` payload (team decision). Promoted: P2 decision (b) into report and route table | 130 |
+| 14 | 2026-10-24 | 7 | Claude Code (Opus 5.5) | Added 1.4.1 and 1.4.3 test cases, `ch7-actual-results.md` | Self | — | 121 |
+| 15 | 2026-10-25 | 7 | Claude Code (Opus 5.5) | `contracts/api-v1.yaml`, stub generator, conformance test, ADR-0003 | Self | Accepted: control shapes from test fixtures, to be checked against the model | 140 |
+| 16 | 2026-10-28 | 8 | Claude Code (Opus 5.5) | Simulated X.C.2 feed, data access component, Qwen3 adapter, `live_model_check.py` | Not confirmed | Eight assumptions listed for team confirmation; several were decided in entries 17 and 25 | 165 |
+| 17 | 2026-11-01 | 8 | Claude Code (Opus 5.5) | Adapter rework from the team's Model Response Contract decisions | Not confirmed | Promoted: contract decisions already in SPEC. Accepted: harder phrasings left untested | 261 |
+| 18 | 2026-11-01 | 8 | Claude Code (Opus 5.5) | Draft rule table R-01–R-09, `test_rule_table.py` | Xichen Wang | Accepted and labeled: assumed permit zones, LOT-1 name, event closure | 315 |
+| 19 | 2026-11-01 | 9 | Claude Code (Opus 5.5) | Lot mapping applied; C.1.4 component prompt filled | Xichen Wang | Recorded for team review: three Innoslate inconsistencies | 359 |
+| 20 | 2026-11-01 | 9 | Claude Code (Opus 5.5) | C.1.4 eligibility filter and its tests (one generation) | Not confirmed | Six specification defects logged in `docs/deviation-log.md` | 394 |
+| 21 | 2026-11-01 | 9 | Claude Code (Opus 5.5) | C.1.4 corrections from deviation-log dispositions | Not confirmed | Promoted: deviation-log rows 2, 3, 5. Accepted: rows 4, 6. Row 1 replaced by a real test | 416 |
+| 22 | 2026-11-01 | 9 | Claude Code (Opus 5.5) | Check of a team member's five review points; adapter fix | Missing | Confirmed: process deviation (row 7), self-review, adapter defect | 440 |
+| 23 | 2026-11-01 | 9 | ChatGPT web, separate session (GPT-6.1 Sol) | Independent C.1.4 tests, `test_eligibility_filter_independent.py` | Xichen Wang | — | 470 |
+| 24 | 2026-11-03 | 9 | Claude Code (Opus 5.5) | A1.1–A1.3 modules, A1 body, CI split | Missing | Three assumptions for team confirmation (entry 25 resolves two) | 490 |
+| 25 | 2026-11-03 | 9 | Claude Code (Opus 5.5) | Team decisions for the Innoslate baseline recorded in SPEC and code | Xichen Wang | Promoted: SR-07 owners, prefill result, no trip storage, C.1 2.3.1 limit | 527 |
+| 26 | 2026-11-07 | 9 | ChatGPT (GPT-6.1 Sol) | Independent A1.1–A1.3 tests, `test_a1_modules_independent.py` | Xichen Wang | — | 619 |
+| 27 | 2026-11-09 to 11-15 | 10 | Claude Code (Opus 5.5) | Stage timing, measurement and comparison scripts, adapter warm-up | Not confirmed | Not delegated: the measured-vs-simulated explanation and decision | 636 |
+| 28 | 2026-11-16 to 11-22 | 11, 12 | Claude Code (Opus 5.5) | Forecast spike and backtest, ALT-F2 in A2, ADR-0004, `docs/risks.md`, R-04 guardrail | Not confirmed | Not delegated: T_c reading, weights and selection, risk ratings, Chronos license check | 665 |
+
+Entries after Chapter 12, kept for completeness:
+
+| # | Date | Work | Tool and model | Human reviewer (as recorded) | Line |
+|---|---|---|---|---|---|
+| 29 | 2026-11-03 | Browser page `web_app.py`, `web/index.html` (supplementary, PMC2 demo) | Claude Code (Opus 5.5) | Xichen Wang | 566 |
+| 30 | 2026-11-07 | Walking-time table to CSV | Claude Code (Opus 5.5) | Xichen Wang | 601 |
+| 31 | 2026-11-24 | A4 body | Claude Code (Opus 5.5) | Bochao Liang | 695 |
+| 32 | 2026-11-26 | Acceptance tests replacing Ch 3 placeholders; SR-02, SR-05 records | Claude Code (Opus 5.5) | Xichen Wang | 714 |
+| 33 | 2026-11-29 | Verification methods confirmed; README setup; SR-06 tasks | Claude Code (Opus 5.5) | Xichen Wang | 739 |
+
+### Reviews still to confirm
+
+These entries do not yet record a completed independent review. They are left
+as written until the named reviewer confirms; if no review took place, the
+entry will say so.
+
+| Entry | Line of "Reviewed by" | As recorded | Needs |
+|---|---|---|---|
+| 16 | 238 | "Xichen Wang reviews … in the PR (K5)" | Xichen Wang to confirm |
+| 17 | 307 | "Xichen Wang reviews in the K5 PR" | Xichen Wang to confirm |
+| 20 | 412 | "Xichen Wang reviews in the K5 PR" | Xichen Wang to confirm |
+| 21 | 438 | "Xichen Wang reviews in the K5 PR" | Xichen Wang to confirm |
+| 22 | — | No "Reviewed by" line | The team member who raised the five points, or "none" |
+| 24 | — | No "Reviewed by" line; the entry says review is not done | A reviewer who did not write the code, or "none" |
+| 27 | 662 | "(Xichen Wang)" | Xichen Wang to confirm |
+| 28 | 693 | "(Xichen Wang)" | Xichen Wang to confirm |
+
+### Thin records by chapter
+
+- **Chapters 1–7:** every entry is reviewed only by Katherine Xing, who also
+  ran the generations (entries 1–15). Entries 8–10 state this. No independent
+  review was recorded at the time, and none is added now.
+- **Chapters 1–2:** entries 1–3 do not record the model version.
+- **Chapter 6:** one entry. `docs/route-table.md` has not been updated since
+  the 2026-11-03 decision that no trip record is stored.
+- **Chapter 12:** no entry of its own; it shares entry 28 with Chapter 11.
