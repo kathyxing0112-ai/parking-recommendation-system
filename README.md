@@ -24,9 +24,38 @@ On Windows, activate with `.venv\Scripts\activate`. `requirements.txt` pins
 the versions the team ran with. All data are simulated and already in the
 repository, so nothing else is downloaded.
 
-The language model is optional. To use it, install
-[Ollama](https://ollama.com) and run `ollama pull qwen3:4b`. Without a running
-model, the app falls back to the six-field form, as `SPEC.md` specifies.
+**Data.** No database setup is needed. At startup the app creates an
+in-memory SQLite database from `parking_data_access/schema.sql` and fills it
+from the seeded parking simulator (`parking_availability_data_sources/`, seed
+5151). The forecast reads `data/simulated/occupancy_15min.csv` and the
+trained models in `estimate_arrival_time_availability/model/`. Walking times,
+the academic calendar, campus events and the parking rules are CSV and JSON
+files in the repository (`docs/data-sources.md`). No real Cornell data is
+used.
+
+**Language model (optional).** Trip messages are read by Qwen3 4B served by
+[Ollama](https://ollama.com) on the same machine:
+
+| Item | Value |
+|---|---|
+| Provider | Ollama, local server (team ran version 0.40.13) |
+| Model | `qwen3:4b` (Ollama model ID `359d7dd4bcda`), 4.0 B parameters |
+| Quantization | Q4_K_M (from `ollama show qwen3:4b`) |
+| Endpoint | `http://127.0.0.1:11434/api/chat` (loopback only) |
+
+To use it, install Ollama, then run `ollama pull qwen3:4b` and leave Ollama
+running. Without a running model the app falls back to the six-field form,
+as `SPEC.md` specifies, so every step below also works without it.
+`docs/deployment.md` describes the model settings.
+
+### GitHub Codespaces
+
+The repository includes `.devcontainer/devcontainer.json`. On GitHub, choose
+**Code → Codespaces → Create codespace on main**. The codespace starts with
+Python 3.13 and installs `requirements.txt` on its own, so skip the venv
+steps above and go straight to "Running the Application". Codespaces forwards
+port 8000, so open the forwarded address that the Ports tab shows. Ollama is
+not installed there, so the app uses the six-field form.
 
 ## Running the Application
 
