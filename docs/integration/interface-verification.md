@@ -17,6 +17,11 @@ record.
 | Command | `python scripts/integration_k3.py --runs 30` |
 | Raw output | `docs/integration/evidence/2026-12-06/`: `k3-results.json`, plus `s1-http/` and `s2-http/` (30 runs each: `runs.csv`, `stages.csv`, `summary.md`, `environment.json`) |
 
+After this run, D-03 was fixed in `a511544` (`web_app.py`, the chat-tab
+note and `tests/test_web_app_api.py`). The timings below are from `1ebfdc5`.
+The fix only adds a field check before the existing call, so the request path
+is otherwise unchanged.
+
 Model output is not written to disk (SR-04). For the live model cases the
 record keeps the adapter status, missing fields and verdict only.
 
@@ -29,7 +34,7 @@ record keeps the adapter status, missing fields and verdict only.
 | 2 | INT-3, INT-4 data, X.C.2–X.C.4, A1 | 176 passed (data access, context, rule table, A1 modules, both C.1.4 suites, FR 1.4.1) | — | Pass |
 | 3 | INT-5, INT-6 A2, forecast guard | 49 passed (A2, arrival window, R-04 guard, FR 1.4.2) | — | Pass |
 | 4 | INT-7 A3 → A4 → driver interface | 3 passed (FR 1.4.3 ×2, FR 1.4.4) | `python app.py` with the live model reached UC.1.2, UC.1.14, UC.1.17 and UC.1.21, exit 0, 4.0 s | Pass |
-| 5 | INT-1 REST API and front end | 9 passed (stage timing, HTTP harness) | 30 HTTP runs per scenario (below). Malformed request bodies: D-03 | Pass, with D-03 open |
+| 5 | INT-1 REST API and front end | 9 passed (stage timing, HTTP harness) | 30 HTTP runs per scenario (below). Malformed request bodies: D-03 | Pass; D-03 found here and fixed in `a511544` |
 | 6 | Seq #11–#16; INT-8 A5/A6 | 4 passed (FR 1.4.5, FR 1.4.6, SR-03, SR-04) | Seq #11–#16 ran in Step 4's CLI run | Pass at contract level; INT-8 not exercised |
 | 7 | Clean machine | — | Codespaces run by a teammate (X2) | Not run here |
 
@@ -76,7 +81,7 @@ driver.
 
 | ID | Contract / I² location | ① Format | ② Errors and missing data | ③ Timing | ④ Ownership | Result |
 |---|---|---|---|---|---|---|
-| INT-1 | No REST contract. Payloads follow `api-v1.yaml` E-01 and SPEC Data Contract §5. I²: *Driver Interaction* | Front end sends the six fields; A1.1 re-validates them on confirm | Invalid JSON → 400. Invalid confirmed values → `invalid_trip_request`, no options. Valid JSON missing `message` / `trip_request`, or of the wrong type → connection closed with no response (D-03) | Confirm 26.2 ms median warm (S1), 30 runs | `web_app.py` checks only that the body is JSON; A1.1 validates the trip; the page shows the error | Pass, D-03 open |
+| INT-1 | No REST contract. Payloads follow `api-v1.yaml` E-01 and SPEC Data Contract §5. I²: *Driver Interaction* | Front end sends the six fields; A1.1 re-validates them on confirm | Invalid JSON → 400. Invalid confirmed values → `invalid_trip_request`, no options. Valid JSON missing `message` / `trip_request`, or of the wrong type → connection closed with no response (D-03) | Confirm 26.2 ms median warm (S1), 30 runs | `web_app.py` checks the body (JSON, and since `a511544` the field and its type); A1.1 validates the trip; the page shows the error | Pass; D-03 fixed after the run |
 | INT-2 ★ | SPEC Model Response Contract, `docs/model-adapter.md`. I/O 308673 / 308674; no I² conduit | Adapter checks the six fields, types, supported values and times (55 cases in `test_model_adapter.py`) | Unreachable model → six-field form (live). Malformed, truncated, slow → form (tests). Well-formed but wrong → see next section | Model call 2229 ms median, 2728 ms max (30 runs, warm) | C.1.1 adapter validates; no retry; failure → six-field form; driver confirms at UC.1.3 | Pass; D-01 contained by layer 2 |
 | INT-3 | `api-v1.yaml` E-03 `SensorEvent`, E-07; SPEC §1, §3. I²: *Parking Availability Data Interface* | Data access and schema tests | Stale at > 120 s (119/120/121 s cases), bad records rejected, interrupted feed (tests) | 19.6 ms median (S1), 30 runs | C.1.2 reads; C.1.3 marks stale and rejects; A4 labels stale | Pass |
 | INT-4 | `api-v1.yaml` E-04, E-12; SPEC §4. I²: *Context Data Interface*, *Parking Policy Interface* | Rule-table shape test; walking times only indirectly | No confirmed rule → lot excluded; unsupported destination → missing / invalid | Context 0.52 ms, rules 0.15 ms median | X.C.3 / X.C.4 tables are read as is; C.1.4 applies rules | Pass |
