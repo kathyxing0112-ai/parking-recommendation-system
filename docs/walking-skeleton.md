@@ -1,5 +1,7 @@
 # Walking Skeleton — UC.1 Find Suitable Parking
 
+> **Note, 2026-12-06 (Chapter 13, K6):** this file records the Lab 2 walking skeleton and is kept as written. UC.1.12 now has a forecast (A2, PR #16) and A4 has a body (PR #20), so the "Scope and Placeholders" section no longer describes the build. See `docs/adr/0005-model-build-divergence.md`.
+
 This increment builds the walking skeleton for UC.1, the use case that delivers
 the main value of the system-of-interest: a Cornell Driver obtaining ranked
 parking recommendations for a planned trip and rechecking the selected option

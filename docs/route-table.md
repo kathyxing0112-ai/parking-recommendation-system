@@ -1,5 +1,7 @@
 # Route Table — Endpoint-to-Use-Case Audit
 
+> **Note, 2026-12-06 (Chapter 13, K6):** this file records the Lab 6 audit and is kept as written. E6 now reaches A1 to A4 through E3, not only A1 and A3. See `docs/adr/0005-model-build-divergence.md`.
+
 Lab 6 audit (Lab Manual §6.4). This table lists every user-triggered entry point in
 the application and the use case it serves.
 
