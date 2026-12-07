@@ -818,9 +818,10 @@ Later on 2026-11-03, further decisions from Katherine Xing:
   model on 2026-12-06. X2 (Xichen Wang, Codespaces, `182e178`) passed without
   the model.
 - Reviewed by: Xichen Wang approved PRs #22 (K1), #23 (K2), #24 (K4) and #25
-  (K3) on 2026-12-06. K5 and K6 (PR #26) are not reviewed yet. This entry was
-  drafted by Claude Code from the session; Katherine Xing checks it before
-  merging.
+  (K3) on 2026-12-06, and PR #27 (K5) on 2026-12-07. Bochao Liang reviewed
+  PR #26 (K6) on 2026-12-07; his three corrections were applied in `e944c5d`,
+  and he and Xichen Wang approved it on 2026-12-07. This entry was drafted by
+  Claude Code from the session; Katherine Xing checks it before merging.
 
 ---
 
