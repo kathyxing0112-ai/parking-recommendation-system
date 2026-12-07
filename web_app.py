@@ -46,10 +46,18 @@ class DriverRequestHandler(BaseHTTPRequestHandler):
             self._send_json(400, {"error": "The request was not valid JSON."})
             return
         if self.path == "/api/interpret":  # UC.1.1 -> UC.1.2
-            self._send_json(200, driver_interface.submit_trip_request(body["message"]))
+            message = body.get("message") if isinstance(body, dict) else None
+            if not isinstance(message, str):
+                self._send_json(400, {"error": "The request needs a 'message' text."})
+                return
+            self._send_json(200, driver_interface.submit_trip_request(message))
         elif self.path == "/api/confirm":  # UC.1.3 -> UC.1.14
+            trip_request = body.get("trip_request") if isinstance(body, dict) else None
+            if not isinstance(trip_request, dict):
+                self._send_json(400, {"error": "The request needs a 'trip_request' object."})
+                return
             with STORE_LOCK:
-                result = driver_interface.confirm_trip_requirements(body["trip_request"])
+                result = driver_interface.confirm_trip_requirements(trip_request)
             self._send_json(200, result)
         else:
             self._send_json(404, {"error": "not found"})
