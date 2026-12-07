@@ -467,7 +467,7 @@ function renderReply(bubble, result) {
   } else if (result.status === "incomplete") {
     bubble.innerHTML = `<p>Here's what I understood so far:</p>${tripChips(trip)}
       <p class="still">Still needed: ${result.missing_fields.map((f) => esc(FIELD_NAMES[f])).join(", ")}</p>
-      ${result.missing_fields.some((f) => f.endsWith("_time")) ? '<p class="time-rule">Arrival must be within the next 60 minutes, and both times on the same day.</p>' : ""}
+      ${result.missing_fields.some((f) => f.endsWith("_time")) ? '<p class="time-rule">Arrival must be no more than 72 hours from now, and departure must be after arrival.</p>' : ""}
       <div class="bubble-actions"><button class="btn" data-do="edit">Complete in form</button></div>`;
   } else {
     bubble.innerHTML = `<p>I couldn't read that, so please use the form.</p>
