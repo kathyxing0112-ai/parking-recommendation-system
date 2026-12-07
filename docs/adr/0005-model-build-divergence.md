@@ -6,6 +6,10 @@ Proposed for team review (Chapter 13, task K6, 2026-12-06). The model updates
 in the last column of each table are proposals for Bochao Liang (B4). The team
 confirms them before they are made.
 
+Revised 2026-12-07 after Bochao Liang's review in PR #26, checked against the
+2026-12-07 export: item 6 now names the INT-8 action CH13.B3.6b, item 8 cites
+PR #20, and item 9 is reconciled.
+
 ## Context
 
 Chapter 13 integrated UC.1 end to end (`docs/integration/`). Some decisions made
@@ -14,7 +18,11 @@ afterwards. This record lists every known place where the model and the
 build disagree, so that a reader can tell which one to trust.
 
 - **Model baseline:** Innoslate export `5151 Team Project (9).xml`, saved
-  2026-12-05 23:50. Entity IDs below are from that export.
+  2026-12-05 23:50. Entity IDs below are from that export. Items 6, 8 and 9
+  were rechecked against `5151 Team Project (10).xml`, created 2026-12-07
+  20:21 UTC. The other entities cited keep their IDs and names there, except
+  that CH13.B3.6 (325140) is renamed "CLI selection and recheck". 326067,
+  326068 and 326074 appear only in the 2026-12-07 export.
 - **Build baseline:** branch `ch13-k3-integration` at `6fa0b7e` (main
   `4be1cda` plus the K3 integration commits, PR #25).
 - **Sources:** ADR-0002 to ADR-0004, `docs/deviation-log.md`, `docs/risks.md`,
@@ -83,8 +91,8 @@ A change to a flow's fields still starts in the model and then in
 |---|---|
 | Changed | The pilot stores no trip records (team decision 2026-11-03). A6 lists records authorized for deletion and deletes nothing itself. Nothing in the product calls A5 or A6. INT-8 was checked at contract level only and is marked not exercised (`docs/integration/interface-verification.md`). |
 | Why | `docs/trip-record-data.md`; SR-04. |
-| Stale entities | A6 Apply Personal Data Retention Rules (264237): its description is the A1.3 text ("Data freshness is calculated relative to the request submission time…"), copied by mistake. CH13.B3.6 (325140) does not yet say INT-8 is not exercised. SYS.2 (230526) and Personal Record Disposition Result (264274) already describe the no-storage pilot and need no change. |
-| Proposed model update | Replace the A6 description with what A6 does. Add "INT-8 not exercised, contract level only" to CH13.B3.6. |
+| Stale entities | A6 Apply Personal Data Retention Rules (264237): its description is the A1.3 text ("Data freshness is calculated relative to the request submission time…"), copied by mistake. INT-8 is already marked in the model: CH13.B3.6b INT-8 not exercised, contract-level only (326068), performed by C.5 and C.6, generates CH13.B3.IO.8 INT-8 scope record (326074). CH13.B3.6 (325140) is the CLI selection and recheck action and needs no change. SYS.2 (230526) and Personal Record Disposition Result (264274) already describe the no-storage pilot and need no change. |
+| Proposed model update | Replace the A6 description with what A6 does. |
 
 ### 7. The Driver Interaction is a loopback REST API and a browser page
 
@@ -99,19 +107,15 @@ A change to a flow's fields still starts in the model and then in
 
 | | |
 |---|---|
-| Changed | The build is the local single-machine form (ALT.1). Since 2026-11-24 (A4, PR #14), `smart_parking_service` calls A1 to A4 in order. X.C.5 Cloud and Network Infrastructure is a placeholder package with no caller. |
+| Changed | The build is the local single-machine form (ALT.1). Since 2026-11-29 (A4, PR #20, which closed issue #14), `smart_parking_service` calls A1 to A4 in order. X.C.5 Cloud and Network Infrastructure is a placeholder package with no caller. |
 | Why | Hosting beyond the local pilot was not in the Chapter 13 scope. |
 | Stale entities | DEC.1 Pilot Physical Architecture Selection (289322): Open, which is still correct. ALT.1 Local Single-Machine Architecture (289324) says the walking-skeleton service "is not fully wired through the contract functions", which is no longer true. X.C.5 (183864): no description. |
 | Proposed model update | Keep DEC.1 open. Update the ALT.1 sentence on wiring. |
 
-### 9. INT-2 has I/Os but no conduit
+### 9. INT-2 conduit (reconciled 2026-12-07)
 
-| | |
-|---|---|
-| Changed | INT-2, C.1.1 adapter ↔ Qwen3, was integrated first and verified live in K3. |
-| Why | K0 decision: test the adapter directly at Step 1. |
-| Stale entities | Model inference request (308673) and Model inference response (308674) exist, but no conduit joins C.1.1 Trip Request Interpretation Module (281092) and C.1.1.1 Local Language Model Runtime (311212). C.1.1 has no description. |
-| Proposed model update | Add the conduit C.1.1 ↔ C.1.1.1 and attach 308673 and 308674 to it (B4). If it is not added, say so in the report. |
+Moved to "Already reconciled" below. The number is kept so that references to
+items 6, 8 and 10 stay valid.
 
 ### 10. The model may fill in a value the driver did not state (D-01)
 
@@ -127,13 +131,14 @@ A change to a flow's fields still starts in the model and then in
 These decisions changed the build earlier, and the model was updated at the time.
 Listed so that the record is complete.
 
-| Decision | Model entity, as in the 2026-12-05 export |
+| Decision | Model entity (2026-12-05 export unless stated) |
 |---|---|
 | ADR-0002: Qwen3 only interprets the trip request | C.1.1.1 Local Language Model Runtime (311212) |
 | ADR-0003: E-01 is an object with `message` and `submitted_at` | Trip Information and Parking Request (222121) |
 | ADR-0003: E-21 carries `trip_summary` and `advisory_notice` | Ranked Parking Recommendations (222138) |
 | Deviation log rows 2 and 3: invalid interval or non-Boolean `access_needs` → no areas | DO-04 Eligible Parking Area Output (287347) |
 | Deviation log row 5: equal start and end time is an invalid rule window | Parking Policy Constraints (222137) |
+| Item 9, K0 decision: INT-2 (C.1.1 adapter ↔ Qwen3) integrated first. Added after the 2026-12-05 export, present in the 2026-12-07 export | INT-2 Local Model Inference Interface conduit (326067): connects C.1.1 (281092) and C.1.1.1 (311212), transfers Model inference request (308673) and response (308674) |
 
 ## Repository documents that describe an older build
 
@@ -141,14 +146,14 @@ These files are kept as the record of their chapter. A dated note at the top of
 each now points to this ADR. They were not rewritten.
 
 - `docs/walking-skeleton.md` says UC.1.12 has no forecast and A4 has no body.
-  Both have since been implemented (A2 in PR #16, A4 in PR #14).
+  Both have since been implemented (A2 in PR #16, A4 in PR #20).
 - `docs/route-table.md` lists E6 (the browser page) as reaching A1 and A3. It
   reaches A1 to A4 through E3.
 
 ## Consequences
 
 - Until Bochao updates the model, a reader should use this ADR and the B2 table,
-  not the model, for items 1–4, 6, 7 and 9.
+  not the model, for items 1–4, 6, 7 and 10.
 - B2 column K should cite this ADR for the C.0 row (items 3 and 7) and the A6
   row (item 6), as its draft notes already ask.
 - Items 5 and 8 remain open after Chapter 13.
