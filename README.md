@@ -8,6 +8,8 @@ The system uses these inputs to evaluate eligible parking options, estimate thei
 
 The system provides decision support only. It does not reserve parking spaces or control physical parking operations.
 
+New to this project? Start with the [handover package](docs/handover.md): install, operation, data dependencies and known limits on one page.
+
 ## Setting Up From a Clean Checkout
 
 Needs Python 3.13 and git. From a terminal:
