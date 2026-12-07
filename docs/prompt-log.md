@@ -763,6 +763,66 @@ Later on 2026-11-03, further decisions from Katherine Xing:
   `data/simulated/occupancy_15min.csv`. The SR-06 tasks have not been run by a teammate.
 - Reviewed by: Xichen Wang
 
+## 2026-12-05 to 2026-12-06 — Katherine Xing — Claude Code (model: Claude Opus 5.5)
+
+- Purpose: Chapter 13 implementation and integration, Katherine's tasks K1–K6,
+  and checks of teammates' Chapter 13 drafts.
+- Prompt: Katherine gave the team's task table and the V3 integration proposal,
+  and asked Claude Code to do each K task on its own branch, with no push or
+  merge unless she said so and no reconstructed records. She asked it to check
+  Bochao Liang's B1–B5 drafts and Innoslate exports and Xichen Wang's X1 draft,
+  and later to read the X2 record in the team folder.
+- Output:
+  - K1 (PR #22): `docs/integration/inventory.md`, the build inventory and
+    INT-1 to INT-8.
+  - K2 (PR #23): `.devcontainer/devcontainer.json`, and the data, model and
+    Codespaces sections of `README.md`.
+  - K3 (PR #25): `scripts/integration_k3.py`,
+    `tests/test_integration_containment.py`, the run evidence in
+    `docs/integration/evidence/2026-12-06/`, `interface-verification.md` and
+    `defects.md` (D-01 to D-03). Later, at Katherine's request: the D-03 fix in
+    `web_app.py` with `tests/test_web_app_api.py`, and the "times are
+    required" note on the chat tab.
+  - K4 (PR #24): the chapter index of this log.
+  - K5: `docs/demo-script.md`, and the D-04 fix (outdated time rule on the chat
+    tab), found while walking through the script.
+  - K6 (PR #26): `docs/adr/0005-model-build-divergence.md`, and dated notes in
+    `docs/walking-skeleton.md` and `docs/route-table.md`.
+  - Review lists for Bochao Liang's drafts (the B4 list) and for X1.
+- Decided by the team, not delegated:
+  - INT-2 is integrated first, rather than the interface with the highest
+    risk score (R-04): the K0 decision.
+  - INT-8 is marked "not exercised", because no trip record is stored.
+  - D-01 is accepted as a residual risk, contained by driver confirmation at
+    UC.1.3.
+  - D-03 and D-04 are fixed, and the D-04 fix goes on the K5 branch.
+- Rejected or corrected:
+  - Item 6 of the B4 list asked Bochao Liang to renumber the repeated 1.3.x
+    requirements. That was wrong. The two sets belong to two requirement
+    documents (SoI Requirements and the C.1 Component Specification), so the
+    repeated numbers are correct. The assistant had not traced them to their
+    source before advising. The item was withdrawn, and Bochao Liang had made
+    no change from it.
+  - Two test names in `integration_k3.py` were guessed. They were corrected
+    before the run, and every selection was checked to collect.
+  - The first `.devcontainer` setup chained `pip install` after an
+    `apt-get update` that fails in that image. A Docker pre-check found it
+    (D-02), and it was fixed before the PR.
+  - The assistant's edited copies of Bochao Liang's drafts were discarded. He
+    edits his own files.
+- Assistant assumptions: the proposed defect classes in `defects.md` and the
+  proposed model updates in ADR-0005 are for the team to confirm (X5, B4).
+- Verification: full suite 339 passed and 5 failed (the five known acceptance
+  gaps) on the K3, K5 and K6 branches. The K3 run used Ollama 0.40.13 and
+  `qwen3:4b`. The demo script's browser paths were walked through with the
+  model on 2026-12-06. X2 (Xichen Wang, Codespaces, `182e178`) passed without
+  the model.
+- Reviewed by: Xichen Wang approved PRs #22 (K1), #23 (K2), #24 (K4) and #25
+  (K3) on 2026-12-06, and PR #27 (K5) on 2026-12-07. Bochao Liang reviewed
+  PR #26 (K6) on 2026-12-07; his three corrections were applied in `e944c5d`,
+  and he and Xichen Wang approved it on 2026-12-07. This entry was drafted by
+  Claude Code from the session; Katherine Xing checks it before merging.
+
 ---
 
 ## Chapter index (Chapter 13, task K4, 2026-12-06)
@@ -816,7 +876,7 @@ a requirement. "—" means the entry records none.
 | 27 | 2026-11-09 to 11-15 | 10 | Claude Code (Opus 5.5) | Stage timing, measurement and comparison scripts, adapter warm-up | Not confirmed | Not delegated: the measured-vs-simulated explanation and decision | 636 |
 | 28 | 2026-11-16 to 11-22 | 11, 12 | Claude Code (Opus 5.5) | Forecast spike and backtest, ALT-F2 in A2, ADR-0004, `docs/risks.md`, R-04 guardrail | Not confirmed | Not delegated: T_c reading, weights and selection, risk ratings, Chronos license check | 665 |
 
-Entries after Chapter 12, kept for completeness:
+Entries after Chapter 12, and Chapter 13:
 
 | # | Date | Work | Tool and model | Human reviewer (as recorded) | Line |
 |---|---|---|---|---|---|
@@ -825,6 +885,7 @@ Entries after Chapter 12, kept for completeness:
 | 31 | 2026-11-24 | A4 body | Claude Code (Opus 5.5) | Bochao Liang | 695 |
 | 32 | 2026-11-26 | Acceptance tests replacing Ch 3 placeholders; SR-02, SR-05 records | Claude Code (Opus 5.5) | Xichen Wang | 714 |
 | 33 | 2026-11-29 | Verification methods confirmed; README setup; SR-06 tasks | Claude Code (Opus 5.5) | Xichen Wang | 739 |
+| 34 | 2026-12-05 to 12-06 | Chapter 13 K1–K6: inventory, devcontainer, integration run, this index, demo script, ADR-0005; review lists for B1–B5 and X1 | Claude Code (Opus 5.5) | Xichen Wang for K1–K4 (PRs #22–#25); K5 and K6 not yet | 766 |
 
 ### Reviews still to confirm
 
