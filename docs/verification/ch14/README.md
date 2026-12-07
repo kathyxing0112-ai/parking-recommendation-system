@@ -1,0 +1,79 @@
+# Chapter 14 verification results (K2, K3)
+
+Criteria: [`../ch14-success-criteria.md`](../ch14-success-criteria.md),
+committed at 5f6fc78 (2026-12-07 18:36:52 −05:00), before any run below.
+
+| Item | Value |
+|---|---|
+| Release commit under test | 5f6fc78 (main at 7d93bee + the criteria file; no product code changed) |
+| Run | 2026-12-07, 18:37–18:44 −05:00 |
+| Machine | Apple M4, 16 GB, macOS 26.7.3 |
+| Python | 3.13.9 |
+| Browser | Chromium 156 (Claude desktop app browser pane), page `http://localhost:8000` |
+| Model | Ollama with `qwen3:4b` loaded (100% GPU). The checks below use confirmed structured input, so the model is not on their path. |
+| Data | Simulated only (seed 5151). Holdout weeks 13–15 **not rerun**. |
+
+Files in this folder:
+
+| File | What it holds |
+|---|---|
+| `results.json` | Counts per VR from `scripts/ch14_verification.py` (SR-08, DO-07, 1.4.4, 1.4.2/DO-05 cases, SR-14 registered record, NFR.1, NFR.2) |
+| `nfr1_display.csv` | 30 browser runs: request to both cards painted |
+| `nfr2_refresh.csv` | Automatic refreshes of the live status page |
+| `pytest-summary.txt`, `pytest-junit.xml` | Full test suite on the release commit |
+
+Reproduce: `python -m pytest tests/ -q`, then `python scripts/ch14_verification.py`
+(it reads the two CSV files; the browser timings come from
+`scripts/measure_display.js` and a fetch logger on `/api/live`).
+
+## Test suite
+
+`python -m pytest tests/`: **339 passed, 5 failed.** The five failures are the
+placeholders SR-01, SR-06, SR-09 (user part), SR-11 and SR-15 (user part).
+None of them is one of the eight VRs. They are the same five that stay red in
+`requirement-status.yml` on main.
+
+## Results against the criteria
+
+| VR | Method | Activity | Result | Criterion | Verdict |
+|---|---|---|---|---|---|
+| SR-08 | Test + Analysis (operating product, simulated feed) | 250 nominal decisions; 60 s and 150 s delayed feeds (20 each); interrupted feed (4 decisions); NFR.2 refresh intervals | **250/250** fresh (1.000); one-sided 95% lower bound 0.988 (descriptive). Oldest nominal observation 29 s. 60 s delay: all current. 150 s delay: all stale. Interruption: current, current, stale, stale (0, 90, 121, 600 s). **0** stale observations shown as current. Display intervals: see NFR.2. | ≥ 238/250; all display intervals ≤ 60 s; 0 stale shown as current | **Pass** |
+| 1.4.4 | Test | Presentation fixture: 2 options, 1 option, 0 options; status-only recheck through the service with forecast and ranking calls counted | 3/3 presentation cases match the expected order, with status, last-observed time, explanation and advisory. Recheck: same lot (LOT-1), 200 observations all from LOT-1, newest 15 s old, **0** forecast calls, **0** ranking calls. | All cases correct; recheck same lot, validated, 0 forecast/ranking calls; no browser pass without browser evidence | **Pass (service / CLI).** Browser recheck: **Not Run**, because the page has no recheck control (NC-3). |
+| NFR.2 | Test | Live page left open 18:38–18:43, each automatic refresh logged from the `/api/live` response (no manual reload) | 11 refreshes, **10 intervals**, 29.97–30.21 s, max **30.21 s**; 10/10 ≤ 60 s. Each refresh carried a new source time, 30 s apart. | Every interval ≤ 60 s, ≥ 10 intervals | **Pass** |
+| DO-07 | Test | Observation ages 119, 120, 121 s; interrupted feed (121 s); invalid timestamp on LOT-1; page template inspected | 119 s and 120 s: 2/2 options current. 121 s and interrupted: 2/2 stale. Every option has an explanation and a last-observed time. Invalid timestamp: LOT-1 marked stale and not returned. **0** "reserved"/"guaranteed" claims in explanations. The advisory says spaces are *not* reserved or guaranteed. Page template puts "Data is out of date." next to the update time. | All five cases flagged correctly; 0 claims; driver-visible output captured | **Pass on module output and page template.** A browser capture of a stale card was **Not Run** (NC-4). |
+| SR-14 | Test + Analysis (modeling and simulation) | Validity tests (`test_SN08_SR14`, R-04 guard tests); registered single holdout (dc69b21) | Validity tests pass. Holdout, weighted all day: MAE **6.26** vs baseline **9.95**; 80% interval coverage **0.776**; suitability **100/100** (lower bound 0.970). Secondary: unweighted all-day coverage 0.714, daytime weighted 0.714, Thanksgiving break 0.181, leads 6–24 h 0.703 and 24–72 h 0.692. | MAE ≤ baseline; coverage 0.75–0.85; ≥ 85/100 | **Pass** on the registered primary checks. Secondary shortfalls recorded as **NC-1**. |
+| 1.4.2 | Test | `test_FR_1_4_2` (two-lot fixture) plus invalid-timestamp, zero-capacity and not-eligible cases | Supported LOT-1 gets an estimate; stale LOT-3 is "unsupported" with no number. Invalid timestamp and zero capacity: "unsupported", no number. Not eligible: no estimate. **0** unsupported numerical outputs. | Every supported lot estimated; every unsupported lot identified, no number | **Pass** |
+| NFR.1 | Test with latency analysis (operating product) | 30 browser requests R01–R30, 2 s apart, confirmed form input, request to both cards painted | 30/30 showed 2 cards. Median **0.43 s**, p95 **1.00 s**, max **1.05 s**; **30/30 ≤ 5 s** (lower bound 0.905, descriptive). Server response 30–61 ms. | 30/30 ≤ 5 s, max ≤ 5 s | **Pass.** See the measurement note below. |
+| DO-05 | Test + Analysis | Forecast cases above; R-04 guard tests; SR-14 registered coverage | Every supported estimate has interval level 0.8 and 0 ≤ lower ≤ estimate ≤ upper ≤ capacity. 0 numbers for unsupported lots. Coverage as under SR-14. | Structural checks all hold; 0 unsupported numbers | **Pass** on structure. Coverage gaps are under NC-1. |
+
+**Statistical analyses (Manual: at least two):** SR-08 freshness proportion
+with an exact binomial bound (operating product on the simulated feed), and
+SR-14 holdout MAE and coverage (modeling and simulation). NFR.1 adds a latency
+analysis on the operating product.
+
+**Measurement note, NFR.1.** The browser pane was not on screen during the
+run, so Chromium limited painting to about once per second. That is why many
+paint times sit near 1.0 s. The page work itself (request to cards written)
+took 32–63 ms. The paint times are therefore an upper bound, and all 30 are
+far below 5 s. A rerun with the page in front would give lower numbers. It
+would not change the verdict.
+
+## Non-conformances and observations
+
+The dispositions are proposals for the team to confirm. No requirement or
+criterion was changed.
+
+| ID | VR | Finding | Proposed disposition |
+|---|---|---|---|
+| NC-1 | SR-14, DO-05 | Primary checks pass, but coverage of the 80% interval is below 0.75 for unweighted all-day (0.714), daytime (0.714), Thanksgiving break days (0.181), and leads of 6–24 h (0.703) and 24–72 h (0.692). Event-window MAE is about 59 spaces. | **Accept for the pilot and report as a known limit** (handover §4). The registered scope was fixed before the run (d0dbe52), so it is not widened now. Future work: a break- and event-aware baseline, deferred by the team on 2026-11-22. |
+| NC-2 | SR-14 (as delivered) | The simulated history ends on 2026-12-06. From 2026-12-07 on, the live product has no look-back inputs, so every live forecast uses the historical baseline instead of LightGBM. The card does not say so. The holdout result describes ALT-F2 as evaluated, not today's live output. | **Defer, and record in the handover** (§3, §4). Fixing it means extending `occupancy_15min.csv` past 12-06. The team decides whether that is worth doing before the demo. |
+| NC-3 | 1.4.4 | The status-only recheck exists only in the terminal flow (`app.py`). The web page has no recheck control. The recheck output carries observations but no freshness label. | **Accept as a known limit.** The criterion is met at service level. The browser recheck stays Not Run. |
+| NC-4 | DO-07 | The stale-card display was checked in the module output and the page template. A screenshot of a stale card in the browser was not taken, because the live feed is always fresh. | **Accept.** The evidence is module output plus template inspection, stated as such. |
+
+## SR-14 registration record
+
+SR-14 criteria in `SPEC.md` at dfc3b76 (2026-11-22 01:20:58). Holdout
+forecasts frozen at 92303d0 (01:22:59). Evaluation scope and metrics at
+d0dbe52 (18:36:23). Single result at dc69b21 (18:36:57). Both 92303d0 (what
+was predicted) and d0dbe52 (how it is scored) precede the result. Nothing was
+rerun for Chapter 14.

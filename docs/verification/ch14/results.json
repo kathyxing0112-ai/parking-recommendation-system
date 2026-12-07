@@ -1,0 +1,264 @@
+{
+  "run_at": "2026-12-07T18:43:59-05:00",
+  "commit": "5f6fc788b71ee3b7d2d728c3753c76c2c22a81f2",
+  "environment": {
+    "python": "3.13.9",
+    "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O"
+  },
+  "SR-08": {
+    "nominal_decisions": 250,
+    "fresh_decisions": 250,
+    "fresh_share": 1.0,
+    "one_sided_95_lower_bound": 0.9880885802850193,
+    "max_observation_age_seconds_nominal": 29.0,
+    "delayed_60s": {
+      "decisions": 20,
+      "all_current": true
+    },
+    "delayed_150s": {
+      "decisions": 20,
+      "all_stale": true
+    },
+    "interrupted": [
+      [
+        "current"
+      ],
+      [
+        "current"
+      ],
+      [
+        "stale"
+      ],
+      [
+        "stale"
+      ]
+    ],
+    "stale_observations_shown_as_current": 0,
+    "threshold": "fresh >= 238/250; zero stale shown as current; display intervals from NFR.2"
+  },
+  "DO-07": {
+    "age_119s": {
+      "options": 2,
+      "with_explanation": 2,
+      "with_last_observed_at": 2,
+      "stale_flag_correct": 2,
+      "claims_in_explanations": 0,
+      "advisory_notice": "Advice only: spaces are not reserved or guaranteed, and availability can change before you arrive."
+    },
+    "age_120s": {
+      "options": 2,
+      "with_explanation": 2,
+      "with_last_observed_at": 2,
+      "stale_flag_correct": 2,
+      "claims_in_explanations": 0,
+      "advisory_notice": "Advice only: spaces are not reserved or guaranteed, and availability can change before you arrive."
+    },
+    "age_121s": {
+      "options": 2,
+      "with_explanation": 2,
+      "with_last_observed_at": 2,
+      "stale_flag_correct": 2,
+      "claims_in_explanations": 0,
+      "advisory_notice": "Advice only: spaces are not reserved or guaranteed, and availability can change before you arrive."
+    },
+    "interrupted_feed_121s": {
+      "options": 2,
+      "with_explanation": 2,
+      "with_last_observed_at": 2,
+      "stale_flag_correct": 2,
+      "claims_in_explanations": 0
+    },
+    "invalid_timestamp_LOT-1": {
+      "LOT-1_freshness": "stale",
+      "LOT-1_returned_as_option": false,
+      "options": 2,
+      "with_explanation": 2,
+      "with_last_observed_at": 2,
+      "stale_flag_correct": 2,
+      "claims_in_explanations": 0
+    },
+    "page_shows_stale_label_next_to_update_time": true
+  },
+  "1.4.4": {
+    "two_options": {
+      "expected_order": [
+        "LOT-1",
+        "LOT-2"
+      ],
+      "returned_order": [
+        "LOT-1",
+        "LOT-2"
+      ],
+      "matches": true,
+      "every_option_has_status_and_explanation": true,
+      "advisory_notice": true
+    },
+    "one_option": {
+      "expected_order": [
+        "LOT-1"
+      ],
+      "returned_order": [
+        "LOT-1"
+      ],
+      "matches": true,
+      "every_option_has_status_and_explanation": true,
+      "advisory_notice": true
+    },
+    "no_option": {
+      "expected_order": [],
+      "returned_order": [],
+      "matches": true,
+      "every_option_has_status_and_explanation": true,
+      "advisory_notice": true
+    },
+    "status_only_recheck": {
+      "selected_lot": "LOT-1",
+      "rechecked_lot": "LOT-1",
+      "same_lot": true,
+      "every_observation_from_selected_lot": true,
+      "observations": 200,
+      "newest_observation_age_seconds": 6.4,
+      "forecast_calls_during_recheck": 0,
+      "ranking_calls_during_recheck": 0,
+      "freshness_label_in_recheck_output": false,
+      "path": "CLI / service (app.py UC.1.18-UC.1.21); the web page has no recheck control"
+    }
+  },
+  "1.4.2 / DO-05 forecast cases": [
+    {
+      "case": "supported LOT-1 + stale LOT-3",
+      "validity_status": {
+        "LOT-1": "supported",
+        "LOT-3": "unsupported"
+      },
+      "estimated_lots": [
+        "LOT-1"
+      ],
+      "unsupported_with_number": [],
+      "interval_structure_ok": {
+        "LOT-1": true
+      },
+      "interval_level": [
+        0.8
+      ]
+    },
+    {
+      "case": "invalid timestamp",
+      "validity_status": {
+        "LOT-1": "unsupported"
+      },
+      "estimated_lots": [],
+      "unsupported_with_number": [],
+      "interval_structure_ok": {},
+      "interval_level": []
+    },
+    {
+      "case": "non-positive capacity",
+      "validity_status": {
+        "LOT-1": "unsupported"
+      },
+      "estimated_lots": [],
+      "unsupported_with_number": [],
+      "interval_structure_ok": {},
+      "interval_level": []
+    },
+    {
+      "case": "not eligible",
+      "validity_status": {},
+      "estimated_lots": [],
+      "unsupported_with_number": [],
+      "interval_structure_ok": {},
+      "interval_level": []
+    }
+  ],
+  "SR-14": {
+    "source": "docs/measurements/ch11/holdout/results.json (single run, dc69b21; not rerun)",
+    "script_commit": "d0dbe52baacfbcffe37ee56d172578f621f4578b",
+    "primary_checks": {
+      "MAE not above the baseline (weighted, all day)": {
+        "alt_f2": 6.261345704221842,
+        "baseline": 9.951288365897693,
+        "met": true
+      },
+      "80% interval coverage within 0.75-0.85 (weighted, all day)": {
+        "coverage": 0.7761259922550181,
+        "met": true
+      },
+      "primary option has a free space on arrival, at least 85 of 100 trips": {
+        "successes": 100,
+        "trips": 100,
+        "met": true
+      }
+    },
+    "suitability_one_sided_95_lower_bound": 0.9704869503929601,
+    "secondary_scopes": {
+      "all day": {
+        "n": 61740,
+        "weighted_coverage": 0.7761259922550181,
+        "mae_f2": 9.406219630709426,
+        "mae_baseline": 10.12824748947198,
+        "coverage": 0.7136540330417881
+      },
+      "daytime": {
+        "n": 30930,
+        "weighted_coverage": 0.7141454179197548,
+        "mae_f2": 14.845974781765277,
+        "mae_baseline": 16.043355965082444,
+        "coverage": 0.6671193016488846
+      },
+      "ordinary days": {
+        "n": 51764,
+        "weighted_coverage": 0.8330387837701713,
+        "mae_f2": 4.908585117069778,
+        "mae_baseline": 5.063750869330036,
+        "coverage": 0.808013291090333
+      },
+      "ordinary days, daytime": {
+        "n": 25598,
+        "weighted_coverage": 0.7794006537520994,
+        "mae_f2": 6.980271896241894,
+        "mae_baseline": 7.177787327134933,
+        "coverage": 0.7719353074458942
+      },
+      "Thanksgiving break days": {
+        "n": 9288,
+        "mae_f2": 30.764965546942292,
+        "mae_baseline": 34.23600344530577,
+        "coverage": 0.18055555555555555
+      },
+      "event windows": {
+        "n": 688,
+        "mae_f2": 59.457848837209305,
+        "mae_baseline": 65.71802325581395,
+        "coverage": 0.811046511627907
+      }
+    }
+  },
+  "NFR.1": {
+    "requests": 30,
+    "median_ms": 430.6,
+    "p95_nearest_rank_ms": 998.9,
+    "max_ms": 1047.9,
+    "within_5s_with_two_cards": 30,
+    "one_sided_95_lower_bound": 0.9049661471446959
+  },
+  "NFR.2": {
+    "refreshes": 11,
+    "intervals": 10,
+    "intervals_s": [
+      30.011,
+      30.092,
+      30.089,
+      30.093,
+      30.097,
+      30.21,
+      29.971,
+      30.086,
+      29.985,
+      30.031
+    ],
+    "max_interval_s": 30.21,
+    "within_60s": 10,
+    "distinct_source_times": 11
+  }
+}
