@@ -32,6 +32,7 @@ and leave it running. Without it, the product still works through the
 six-field form.
 
 No install? Use GitHub Codespaces ([README → GitHub Codespaces](../README.md#github-codespaces)).
+It installs `requirements.txt` on its own, so skip the venv and pip commands above.
 Ollama is not available there, so it runs in form-only mode.
 
 | Item | Version the team ran |

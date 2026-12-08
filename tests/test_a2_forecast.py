@@ -10,6 +10,7 @@ import pytest
 
 import estimate_arrival_time_availability as a2
 import parking_data_access
+from present_parking_recommendations_and_status import _explanation
 from rank_parking_options import _is_valid_estimate
 
 NOW = datetime.fromisoformat("2026-10-07T10:30:00-04:00")      # Wednesday, week 7
@@ -124,3 +125,26 @@ def test_operator_can_switch_to_the_baseline_or_to_no_forecast(monkeypatch):
         forecast(arrival)
     monkeypatch.delenv("PARKING_FORECAST")
     assert forecast(arrival)[0]["LOT-1"]["method"] == "lightgbm"
+
+
+@pytest.mark.parametrize("mode, lead, expected", [
+    ("model", 30, None),                               # LightGBM range: no reference-only note
+    ("model", 200, "Arrival is 3 h or more away"),
+    ("baseline", 30, "The historical baseline is in use"),
+    ("baseline", 200, "Arrival is 3 h or more away"),
+])
+def test_reference_only_note_gives_the_true_reason(monkeypatch, mode, lead, expected):
+    """X4 round 1: in the baseline mode a 30-minute arrival was told it was 3 h or more away."""
+    if mode == "baseline":
+        monkeypatch.setenv("PARKING_FORECAST", "baseline")
+    else:
+        monkeypatch.delenv("PARKING_FORECAST", raising=False)
+    estimate = forecast(NOW + timedelta(minutes=lead))[0]["LOT-1"]
+    option = {"lot_id": "LOT-1", "walking_time_minutes": 5, "ranking_basis": "score"}
+    text = _explanation(option, {"declared_eligibility": "visitor"}, 30, estimate)
+    if expected is None:
+        assert "reference only" not in text
+    else:
+        assert expected in text and "reference only" in text
+    if lead < 180:
+        assert "3 h" not in text

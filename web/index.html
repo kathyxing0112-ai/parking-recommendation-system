@@ -524,7 +524,7 @@ function renderCard(option, outputs) {
   const main = f
     ? `<div class="count"><b>About ${esc(f.available_spaces)}</b><span>free spaces when you arrive</span></div>
        <p class="range">Likely between ${esc(f.interval_lower)} and ${esc(f.interval_upper)} free (80% chance)</p>
-       ${f.long_range ? `<p class="long-range">Arrival is 3 hours or more away, so this is the usual level for that day and time. For reference only: check again closer to arrival.</p>` : ""}`
+       ${f.long_range ? `<p class="long-range">${f.lead_minutes >= 180 ? "Arrival is 3 hours or more away, so this" : "This"} is the usual level for that day and time${f.lead_minutes >= 180 ? "" : " (historical baseline)"}. For reference only: check again closer to arrival.</p>` : ""}`
     : `<div class="count none"><b>No forecast</b><span>for your arrival time</span></div>`;
   const now = `<p class="now">For reference: ${esc(option.available_spaces)} of ${esc(lot.capacity)} free right now${f ? "" : ". This can change before you arrive"}.</p>`;
   return `<article class="card ${esc(option.role)}">
