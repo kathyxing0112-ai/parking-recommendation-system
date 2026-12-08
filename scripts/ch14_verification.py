@@ -47,6 +47,10 @@ from tests.test_spec_acceptance import (  # noqa: E402
 
 OUT = ROOT / "docs" / "verification" / "ch14"
 EXPECTED_1_4_2 = OUT / "expected" / "1_4_2_expected.json"
+AGE_NOTE = ("The age is how long before the recheck the feed last reported. The simulated feed reports every "
+            "30 s, so this value falls between 0 and 30 s depending on the moment the recheck runs; it differs "
+            "between runs without any change in the product. The limit is 120 s (stale_after_seconds); every value "
+            "in this range is within it.")
 CLAIM_WORDS = ("reserved", "guaranteed", "guarantee", "reserve")
 
 
@@ -206,6 +210,8 @@ def fr_1_4_4() -> dict:
         "every_observation_from_selected_lot": all(o["lot_id"] == selected for o in status["observations"]),
         "observations": len(status["observations"]),
         "newest_observation_age_seconds": round((now - newest).total_seconds(), 1),
+        "newest_observation_within_120s": (now - newest).total_seconds() <= STALE_AFTER,
+        "newest_observation_age_note": AGE_NOTE,
         "forecast_calls_during_recheck": after["forecast"] - before["forecast"],
         "ranking_calls_during_recheck": after["rank"] - before["rank"],
         "freshness_label_in_recheck_output": "stale" in status or "freshness" in status,

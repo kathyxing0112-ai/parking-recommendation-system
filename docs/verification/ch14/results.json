@@ -1,11 +1,15 @@
 {
-  "run_at": "2026-12-07T18:43:59-05:00",
-  "commit": "5f6fc788b71ee3b7d2d728c3753c76c2c22a81f2",
+  "written_at": "2026-12-07T22:45:45-05:00",
+  "written_by_commit": "532f12e44bb1fed4b704aa58ca16342624652a51",
+  "kind": "record",
   "environment": {
     "python": "3.13.9",
     "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O"
   },
   "SR-08": {
+    "source_commit": "532f12e44bb1fed4b704aa58ca16342624652a51",
+    "collected_at": "2026-12-07T22:45:45-05:00",
+    "evidence_file": "computed by this script",
     "nominal_decisions": 250,
     "fresh_decisions": 250,
     "fresh_share": 1.0,
@@ -37,6 +41,9 @@
     "threshold": "fresh >= 238/250; zero stale shown as current; display intervals from NFR.2"
   },
   "DO-07": {
+    "source_commit": "532f12e44bb1fed4b704aa58ca16342624652a51",
+    "collected_at": "2026-12-07T22:45:45-05:00",
+    "evidence_file": "computed by this script",
     "age_119s": {
       "options": 2,
       "with_explanation": 2,
@@ -80,6 +87,9 @@
     "page_shows_stale_label_next_to_update_time": true
   },
   "1.4.4": {
+    "source_commit": "532f12e44bb1fed4b704aa58ca16342624652a51",
+    "collected_at": "2026-12-07T22:45:45-05:00",
+    "evidence_file": "computed by this script",
     "two_options": {
       "expected_order": [
         "LOT-1",
@@ -117,61 +127,104 @@
       "same_lot": true,
       "every_observation_from_selected_lot": true,
       "observations": 200,
-      "newest_observation_age_seconds": 6.4,
+      "newest_observation_age_seconds": 22.4,
+      "newest_observation_within_120s": true,
+      "newest_observation_age_note": "The age is how long before the recheck the feed last reported. The simulated feed reports every 30 s, so this value falls between 0 and 30 s depending on the moment the recheck runs; it differs between runs without any change in the product. The limit is 120 s (stale_after_seconds); every value in this range is within it.",
       "forecast_calls_during_recheck": 0,
       "ranking_calls_during_recheck": 0,
       "freshness_label_in_recheck_output": false,
       "path": "CLI / service (app.py UC.1.18-UC.1.21); the web page has no recheck control"
     }
   },
-  "1.4.2 / DO-05 forecast cases": [
-    {
-      "case": "supported LOT-1 + stale LOT-3",
-      "validity_status": {
-        "LOT-1": "supported",
-        "LOT-3": "unsupported"
+  "1.4.2 / DO-05 forecast cases": {
+    "source_commit": "532f12e44bb1fed4b704aa58ca16342624652a51",
+    "collected_at": "2026-12-07T22:45:45-05:00",
+    "evidence_file": "computed by this script",
+    "cases": [
+      {
+        "case": "supported LOT-1 + stale LOT-3",
+        "validity_status": {
+          "LOT-1": "supported",
+          "LOT-3": "unsupported"
+        },
+        "estimated_lots": [
+          "LOT-1"
+        ],
+        "estimates": {
+          "LOT-1": {
+            "available_spaces": 25,
+            "interval_lower": 19,
+            "interval_upper": 27,
+            "interval_level": 0.8,
+            "method": "lightgbm"
+          }
+        },
+        "unsupported_with_number": [],
+        "interval_structure_ok": {
+          "LOT-1": true
+        },
+        "interval_level": [
+          0.8
+        ]
       },
-      "estimated_lots": [
-        "LOT-1"
-      ],
-      "unsupported_with_number": [],
-      "interval_structure_ok": {
-        "LOT-1": true
+      {
+        "case": "invalid timestamp",
+        "validity_status": {
+          "LOT-1": "unsupported"
+        },
+        "estimated_lots": [],
+        "estimates": {},
+        "unsupported_with_number": [],
+        "interval_structure_ok": {},
+        "interval_level": []
       },
-      "interval_level": [
-        0.8
-      ]
+      {
+        "case": "non-positive capacity",
+        "validity_status": {
+          "LOT-1": "unsupported"
+        },
+        "estimated_lots": [],
+        "estimates": {},
+        "unsupported_with_number": [],
+        "interval_structure_ok": {},
+        "interval_level": []
+      },
+      {
+        "case": "not eligible",
+        "validity_status": {},
+        "estimated_lots": [],
+        "estimates": {},
+        "unsupported_with_number": [],
+        "interval_structure_ok": {},
+        "interval_level": []
+      }
+    ]
+  },
+  "1.4.2 expected-value comparison": {
+    "source_commit": "532f12e44bb1fed4b704aa58ca16342624652a51",
+    "collected_at": "2026-12-07T22:45:45-05:00",
+    "evidence_file": "computed by this script",
+    "expected_file": "docs/verification/ch14/expected/1_4_2_expected.json",
+    "expected": {
+      "available_spaces": 25,
+      "interval_lower": 19,
+      "interval_upper": 27,
+      "interval_level": 0.8
     },
-    {
-      "case": "invalid timestamp",
-      "validity_status": {
-        "LOT-1": "unsupported"
-      },
-      "estimated_lots": [],
-      "unsupported_with_number": [],
-      "interval_structure_ok": {},
-      "interval_level": []
+    "observed": {
+      "available_spaces": 25,
+      "interval_lower": 19,
+      "interval_upper": 27,
+      "interval_level": 0.8
     },
-    {
-      "case": "non-positive capacity",
-      "validity_status": {
-        "LOT-1": "unsupported"
-      },
-      "estimated_lots": [],
-      "unsupported_with_number": [],
-      "interval_structure_ok": {},
-      "interval_level": []
-    },
-    {
-      "case": "not eligible",
-      "validity_status": {},
-      "estimated_lots": [],
-      "unsupported_with_number": [],
-      "interval_structure_ok": {},
-      "interval_level": []
-    }
-  ],
+    "estimate_matches_expected": true,
+    "validity_status_matches_expected": true,
+    "unsupported_with_number": 0
+  },
   "SR-14": {
+    "source_commit": "dc69b21",
+    "collected_at": "2026-11-22T18:36:57-05:00",
+    "evidence_file": "docs/measurements/ch11/holdout/results.json",
     "source": "docs/measurements/ch11/holdout/results.json (single run, dc69b21; not rerun)",
     "script_commit": "d0dbe52baacfbcffe37ee56d172578f621f4578b",
     "primary_checks": {
@@ -235,17 +288,78 @@
     }
   },
   "NFR.1": {
+    "evidence_file": "docs/verification/ch14/nfr1_display.csv",
+    "source_commit": "532f12e; product code as at 5f6fc78",
+    "collected_at": "2026-12-07T22:44:10-05:00 to 22:45:12-05:00",
+    "status": "rerun used for the NFR.1 verdict: browser pane on screen; expected pair from scripts/ch14_nfr1_oracle.py before each request",
+    "requests": 30,
+    "median_ms": 87.5,
+    "p95_nearest_rank_ms": 89.6,
+    "max_ms": 469.0,
+    "correct_pair_recorded": true,
+    "correct_pair_shown": 30,
+    "results_visible": 30,
+    "correct_visible_within_5s": 30,
+    "one_sided_95_lower_bound": 0.9049661471446959
+  },
+  "NFR.2": {
+    "evidence_file": "docs/verification/ch14/nfr2_refresh.csv",
+    "source_commit": "532f12e (logger fix applied in the page; committed with the rerun); product code as at 5f6fc78",
+    "collected_at": "2026-12-07T22:38:16-05:00 to 22:43:16-05:00",
+    "status": "rerun used for the NFR.2 verdict: browser pane on screen, page visible throughout",
+    "refreshes": 11,
+    "response_intervals_s": [
+      30.002,
+      30.021,
+      29.995,
+      29.999,
+      30.021,
+      29.972,
+      30.019,
+      30.009,
+      30.007,
+      30.01
+    ],
+    "distinct_source_times": 11,
+    "display_time_recorded": true,
+    "display_intervals": 10,
+    "display_intervals_s": [
+      30.002,
+      30.018,
+      29.985,
+      30.002,
+      30.019,
+      29.985,
+      30.019,
+      30.002,
+      30.002,
+      30.018
+    ],
+    "max_display_interval_s": 30.019,
+    "within_60s": 10
+  },
+  "NFR.1 first attempt": {
+    "evidence_file": "docs/verification/ch14/nfr1_display_attempt1.csv",
+    "source_commit": "5f6fc78",
+    "collected_at": "2026-12-07, within the run window 18:37-18:44 -05:00 (no per-row time was recorded)",
+    "status": "first attempt, insufficient evidence: expected and shown primary/backup lots not recorded; browser pane not on screen (PR #29 review)",
     "requests": 30,
     "median_ms": 430.6,
     "p95_nearest_rank_ms": 998.9,
     "max_ms": 1047.9,
-    "within_5s_with_two_cards": 30,
-    "one_sided_95_lower_bound": 0.9049661471446959
+    "correct_pair_recorded": false,
+    "correct_pair_shown": 0,
+    "results_visible": 30,
+    "correct_visible_within_5s": 0,
+    "one_sided_95_lower_bound": 0.0
   },
-  "NFR.2": {
+  "NFR.2 first attempt": {
+    "evidence_file": "docs/verification/ch14/nfr2_refresh_attempt1.csv",
+    "source_commit": "5f6fc78",
+    "collected_at": "2026-12-07T18:38:22-05:00 to 18:43:23-05:00",
+    "status": "first attempt, insufficient evidence: only /api/live response times were logged, not the time the page showed the new status; browser pane not on screen (PR #29 review)",
     "refreshes": 11,
-    "intervals": 10,
-    "intervals_s": [
+    "response_intervals_s": [
       30.011,
       30.092,
       30.089,
@@ -257,8 +371,8 @@
       29.985,
       30.031
     ],
-    "max_interval_s": 30.21,
-    "within_60s": 10,
-    "distinct_source_times": 11
+    "distinct_source_times": 11,
+    "display_time_recorded": false,
+    "note": "only API response times were logged; display refresh not established"
   }
 }

@@ -1,14 +1,14 @@
 {
-  "written_at": "2026-12-07T21:58:34-05:00",
-  "written_by_commit": "c76b415dbb028b35f8e8e1671ac272c45ab4b914",
+  "written_at": "2026-12-07T23:21:21-05:00",
+  "written_by_commit": "532f12e44bb1fed4b704aa58ca16342624652a51",
   "kind": "replay",
   "environment": {
     "python": "3.13.9",
     "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O"
   },
   "SR-08": {
-    "source_commit": "c76b415dbb028b35f8e8e1671ac272c45ab4b914",
-    "collected_at": "2026-12-07T21:58:34-05:00",
+    "source_commit": "532f12e44bb1fed4b704aa58ca16342624652a51",
+    "collected_at": "2026-12-07T23:21:21-05:00",
     "evidence_file": "computed by this script",
     "nominal_decisions": 250,
     "fresh_decisions": 250,
@@ -41,8 +41,8 @@
     "threshold": "fresh >= 238/250; zero stale shown as current; display intervals from NFR.2"
   },
   "DO-07": {
-    "source_commit": "c76b415dbb028b35f8e8e1671ac272c45ab4b914",
-    "collected_at": "2026-12-07T21:58:34-05:00",
+    "source_commit": "532f12e44bb1fed4b704aa58ca16342624652a51",
+    "collected_at": "2026-12-07T23:21:21-05:00",
     "evidence_file": "computed by this script",
     "age_119s": {
       "options": 2,
@@ -87,8 +87,8 @@
     "page_shows_stale_label_next_to_update_time": true
   },
   "1.4.4": {
-    "source_commit": "c76b415dbb028b35f8e8e1671ac272c45ab4b914",
-    "collected_at": "2026-12-07T21:58:34-05:00",
+    "source_commit": "532f12e44bb1fed4b704aa58ca16342624652a51",
+    "collected_at": "2026-12-07T23:21:21-05:00",
     "evidence_file": "computed by this script",
     "two_options": {
       "expected_order": [
@@ -127,7 +127,9 @@
       "same_lot": true,
       "every_observation_from_selected_lot": true,
       "observations": 200,
-      "newest_observation_age_seconds": 11.4,
+      "newest_observation_age_seconds": 28.1,
+      "newest_observation_within_120s": true,
+      "newest_observation_age_note": "The age is how long before the recheck the feed last reported. The simulated feed reports every 30 s, so this value falls between 0 and 30 s depending on the moment the recheck runs; it differs between runs without any change in the product. The limit is 120 s (stale_after_seconds); every value in this range is within it.",
       "forecast_calls_during_recheck": 0,
       "ranking_calls_during_recheck": 0,
       "freshness_label_in_recheck_output": false,
@@ -135,8 +137,8 @@
     }
   },
   "1.4.2 / DO-05 forecast cases": {
-    "source_commit": "c76b415dbb028b35f8e8e1671ac272c45ab4b914",
-    "collected_at": "2026-12-07T21:58:34-05:00",
+    "source_commit": "532f12e44bb1fed4b704aa58ca16342624652a51",
+    "collected_at": "2026-12-07T23:21:21-05:00",
     "evidence_file": "computed by this script",
     "cases": [
       {
@@ -199,8 +201,8 @@
     ]
   },
   "1.4.2 expected-value comparison": {
-    "source_commit": "c76b415dbb028b35f8e8e1671ac272c45ab4b914",
-    "collected_at": "2026-12-07T21:58:34-05:00",
+    "source_commit": "532f12e44bb1fed4b704aa58ca16342624652a51",
+    "collected_at": "2026-12-07T23:21:21-05:00",
     "evidence_file": "computed by this script",
     "expected_file": "docs/verification/ch14/expected/1_4_2_expected.json",
     "expected": {
@@ -286,16 +288,55 @@
     }
   },
   "NFR.1": {
-    "status": "Not Run",
-    "evidence_file": "nfr1_display.csv",
-    "source_commit": null,
-    "collected_at": null
+    "evidence_file": "docs/verification/ch14/nfr1_display.csv",
+    "source_commit": "532f12e; product code as at 5f6fc78",
+    "collected_at": "2026-12-07T22:44:10-05:00 to 22:45:12-05:00",
+    "status": "rerun used for the NFR.1 verdict: browser pane on screen; expected pair from scripts/ch14_nfr1_oracle.py before each request",
+    "requests": 30,
+    "median_ms": 87.5,
+    "p95_nearest_rank_ms": 89.6,
+    "max_ms": 469.0,
+    "correct_pair_recorded": true,
+    "correct_pair_shown": 30,
+    "results_visible": 30,
+    "correct_visible_within_5s": 30,
+    "one_sided_95_lower_bound": 0.9049661471446959
   },
   "NFR.2": {
-    "status": "Not Run",
-    "evidence_file": "nfr2_refresh.csv",
-    "source_commit": null,
-    "collected_at": null
+    "evidence_file": "docs/verification/ch14/nfr2_refresh.csv",
+    "source_commit": "532f12e (logger fix applied in the page; committed with the rerun); product code as at 5f6fc78",
+    "collected_at": "2026-12-07T22:38:16-05:00 to 22:43:16-05:00",
+    "status": "rerun used for the NFR.2 verdict: browser pane on screen, page visible throughout",
+    "refreshes": 11,
+    "response_intervals_s": [
+      30.002,
+      30.021,
+      29.995,
+      29.999,
+      30.021,
+      29.972,
+      30.019,
+      30.009,
+      30.007,
+      30.01
+    ],
+    "distinct_source_times": 11,
+    "display_time_recorded": true,
+    "display_intervals": 10,
+    "display_intervals_s": [
+      30.002,
+      30.018,
+      29.985,
+      30.002,
+      30.019,
+      29.985,
+      30.019,
+      30.002,
+      30.002,
+      30.018
+    ],
+    "max_display_interval_s": 30.019,
+    "within_60s": 10
   },
   "NFR.1 first attempt": {
     "evidence_file": "docs/verification/ch14/nfr1_display_attempt1.csv",

@@ -10,6 +10,8 @@
 //   lots_text           the lot list text the driver saw after the refresh
 //   updated_text, visibility, focused
 // Read window.__nfr2 after at least 11 refreshes (10 intervals).
+// Install it right after loading the page; the first refresh is logged when
+// the page next writes the lot list.
 //
 // NFR.1  await measureCorrectDisplay(REQUESTS, {runs: 30, gapMs: 2000}) runs
 // each request through the page's own search() path, as
@@ -20,27 +22,32 @@
 //                                       painted on the page
 
 function startRefreshLog() {
+  // A refresh counts as shown when the lot list is rewritten with data whose
+  // newest observation time differs from the one shown before. The response
+  // time is matched by that observation time, not by order, so a response
+  // and a repaint are never paired with the wrong refresh.
   window.__nfr2 = [];
-  const pending = [];
+  const receivedAt = {};
+  let lastShown = null;
   const nativeFetch = window.fetch;
   window.fetch = async (...args) => {
     const response = await nativeFetch(...args);
     if (String(args[0]).endsWith("/api/live")) {
       const received = Date.now();
-      response.clone().json().then((body) => {
-        pending.push({ received_epoch_ms: received, source_as_of: body.rounds[body.rounds.length - 1].as_of });
-      });
+      response.clone().json().then((body) => { receivedAt[body.rounds[body.rounds.length - 1].as_of] = received; });
     }
     return response;
   };
   const nextPaint = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   new MutationObserver(async () => {
-    const shown = pending.shift();
-    if (!shown) return;
+    const asOf = live && live.rounds[live.rounds.length - 1].as_of;  // the data the page just rendered
+    if (!asOf || asOf === lastShown) return;
+    lastShown = asOf;
     await nextPaint();
     window.__nfr2.push({
-      ...shown,
+      received_epoch_ms: receivedAt[asOf] ?? null,
       displayed_epoch_ms: Date.now(),
+      source_as_of: asOf,
       lots_text: document.getElementById("lots").innerText.replace(/\s+/g, " ").slice(0, 160),
       updated_text: document.getElementById("updated-text").textContent,
       visibility: document.visibilityState,
