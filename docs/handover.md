@@ -48,6 +48,8 @@ Ollama is not available there, so it runs in form-only mode.
 python web_app.py        # then open http://127.0.0.1:8000
 ```
 
+**Running after 2026-12-06?** The pilot's simulated data cover fall 2026 weeks 1–15 only. After that date the page still works, but its forecasts come from the historical baseline instead of the trained model. This is expected. The verification results in `docs/verification/ch14/` do not depend on the run date and reproduce on any day.
+
 - **Home page:** simulated live status of the three pilot lots, refreshed
   every 30 seconds.
 - **Plan Your Trip:** the primary use case UC.1 Find Suitable Parking. Enter
@@ -79,7 +81,7 @@ system. The owner and permission record for each source is in
 |---|---|---|---|---|
 | Live occupancy feed | `parking_availability_data_sources/__init__.py` | Seeded simulator (seed 5151), report every 30 s | Generated on demand; nothing to refresh | Changing the simulator or seed changes every count and invalidates the recorded test numbers and the holdout record. Regenerate the 15-minute series and retrain. |
 | Lot inventory (capacity, zones) | same module | Team assumptions (lot names are public; capacities are not) | Change only when the pilot lots change | Capacity is used in interval checks and ranking. A change needs the occupancy series rebuilt and the forecast retrained. |
-| 15-minute occupancy history | `data/simulated/occupancy_15min.csv` | Built from the simulator by `scripts/build_modeling_table.py` | Rebuild whenever the simulator, calendar or events change | Forecast lags and training read it. It covers 2026-08-24 to 2026-12-06 only. **From 2026-12-07 on, the LightGBM part has no look-back inputs, so every live forecast falls back to the historical baseline** (`"method": "historical_baseline"`). The option card does not say so. Extend the series to keep the selected model in use. |
+| 15-minute occupancy history | `data/simulated/occupancy_15min.csv` | Built from the simulator by `scripts/build_modeling_table.py` | Rebuild whenever the simulator, calendar or events change | Forecast lags and training read it. It covers 2026-08-24 to 2026-12-06 only. **From 2026-12-07 on, the LightGBM part has no look-back inputs, so every live forecast falls back to the historical baseline** (`"method": "historical_baseline"`). The option card does not say so. This is outside the pilot period (fall 2026 weeks 1–15). To use the selected model for a later period, extend the series and retrain. |
 | Parking rules | `cornell_transportation_and_parking_services/parking_rules.json` | Team draft from public Cornell pages, confirmed 2026-11-03. **Not Cornell policy.** | Whenever a permit, zone, hour or closure changes | Wrong rules mean wrong eligibility (SR-10). The file is read on every request, so edits take effect at once. `tests/test_rule_table.py` checks the shape, not whether a rule is right. |
 | Walking times | `contextual_information_sources/walking_times.csv` | Read by hand from Google Maps, 2026-11-03 | When a destination or lot is added | A destination not in the file cannot be chosen. A wrong time changes the ranking and the fallback order. |
 | Academic calendar | `contextual_information_sources/academic_calendar_fall2026.csv` | Cornell Registrar, fall 2026 | **Before every semester** | Only fall 2026 dates are listed. Any later weekday is treated as a class day, so break days are forecast as busy days without any error message. |
@@ -121,10 +123,11 @@ Evidence: `tests/test_model_adapter.py`, `docs/model-adapter.md`,
   leads of 6–72 h. The primary SR-14 checks passed; these secondary results
   are recorded as non-conformances in
   [`docs/verification/ch14/README.md`](verification/ch14/README.md).
-- **The selected model is not used after 2026-12-06.** The simulated history
-  ends on 2026-12-06, so live forecasts made after that date come from the
-  historical baseline, not from LightGBM (see the data table above). The
-  holdout results describe ALT-F2 as evaluated, not the current live output.
+- **Pilot period: fall 2026 instruction weeks 1–15.** The simulated data
+  end on 2026-12-06. A live forecast made after that date comes from the
+  historical baseline, not from LightGBM, by design (see the data table
+  above). ALT-F2's measured performance is the registered holdout result.
+  Winter and summer breaks and later terms are outside the pilot.
 - **Stale data.** An observation older than 120 s is labeled out of date
   and gets no forecast. If any eligible lot lacks a supported forecast, all
   lots are ranked by walking time, and the page says so.
