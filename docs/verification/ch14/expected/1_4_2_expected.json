@@ -1,0 +1,102 @@
+{
+  "vr": "1.4.2 Estimate Arrival Time Availability (264294)",
+  "computed_at": "2026-12-07T21:57:43-05:00",
+  "method": "independent of estimate_arrival_time_availability; inputs rebuilt with scripts/spike_forecast.py helpers from data/simulated/occupancy_15min.csv; ALT-F2 rules from ADR-0004 and manifest.json",
+  "fixture": {
+    "lot_id": "LOT-1",
+    "occupied": 60,
+    "capacity": 100,
+    "observed_at": "2026-10-02T10:29:30-04:00",
+    "arrival_time": "2026-10-02T11:00:00-04:00",
+    "lead_minutes": 30.5,
+    "grid_leads_used": [
+      30,
+      45
+    ]
+  },
+  "expected_unrounded": {
+    "available_spaces": 24.9599,
+    "interval_lower": 19.8035,
+    "interval_upper": 26.5794
+  },
+  "expected": {
+    "available_spaces": 25,
+    "interval_lower": 19,
+    "interval_upper": 27,
+    "interval_level": 0.8
+  },
+  "expected_validity_status": {
+    "LOT-1": "supported",
+    "LOT-3": "unsupported"
+  },
+  "comparison_rule": "the product's available_spaces, interval_lower, interval_upper and interval_level equal the expected values exactly",
+  "occupied_points_by_lead": {
+    "0": [
+      60.0,
+      60.0,
+      60.0
+    ],
+    "30": [
+      73.4329,
+      74.9504,
+      80.1957
+    ],
+    "45": [
+      73.0624,
+      77.6391,
+      80.2185
+    ]
+  },
+  "model_inputs_by_lead": {
+    "30": {
+      "lot_code": 0.0,
+      "lead": 30.0,
+      "origin_minute": 615.0,
+      "rate_now": 0.6,
+      "lag_15": 0.825,
+      "lag_30": 0.83,
+      "lag_60": 0.795,
+      "rolling_mean_1h": 0.8224999999999999,
+      "same_time_last_week": 0.985,
+      "target_last_week": 1.0,
+      "target_minute": 645.0,
+      "event_flag": 0.0,
+      "day_of_week": 4.0,
+      "is_class_day": 1.0,
+      "is_break": 0.0,
+      "is_weekend": 0.0,
+      "temp_c": 11.0,
+      "precipitation_probability": 0.0,
+      "snow_flag": 0.0,
+      "origin_profile": 0.9789999999999999,
+      "target_profile": 0.9720000000000001,
+      "dev_now": -0.3789999999999999,
+      "dev_1h": -0.15649999999999997
+    },
+    "45": {
+      "lot_code": 0.0,
+      "lead": 45.0,
+      "origin_minute": 615.0,
+      "rate_now": 0.6,
+      "lag_15": 0.825,
+      "lag_30": 0.83,
+      "lag_60": 0.795,
+      "rolling_mean_1h": 0.8224999999999999,
+      "same_time_last_week": 0.985,
+      "target_last_week": 0.995,
+      "target_minute": 660.0,
+      "event_flag": 0.0,
+      "day_of_week": 4.0,
+      "is_class_day": 1.0,
+      "is_break": 0.0,
+      "is_weekend": 0.0,
+      "temp_c": 11.0,
+      "precipitation_probability": 0.0,
+      "snow_flag": 0.0,
+      "origin_profile": 0.9789999999999999,
+      "target_profile": 0.9640000000000001,
+      "dev_now": -0.3789999999999999,
+      "dev_1h": -0.15649999999999997
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# LightGBM cannot read its model files with CRLF line endings (found on a Windows checkout in the PR #29 review).
+estimate_arrival_time_availability/model/*.txt -text
