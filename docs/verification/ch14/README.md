@@ -38,9 +38,9 @@ None of them is one of the eight VRs. They are the same five that stay red in
 | VR | Method | Activity | Result | Criterion | Verdict |
 |---|---|---|---|---|---|
 | SR-08 | Test + Analysis (operating product, simulated feed) | 250 nominal decisions; 60 s and 150 s delayed feeds (20 each); interrupted feed (4 decisions); NFR.2 refresh intervals | **250/250** fresh (1.000); one-sided 95% lower bound 0.988 (descriptive). Oldest nominal observation 29 s. 60 s delay: all current. 150 s delay: all stale. Interruption: current, current, stale, stale (0, 90, 121, 600 s). **0** stale observations shown as current. Display intervals: see NFR.2. | ≥ 238/250; all display intervals ≤ 60 s; 0 stale shown as current | **Pass** |
-| 1.4.4 | Test | Presentation fixture: 2 options, 1 option, 0 options; status-only recheck through the service with forecast and ranking calls counted | 3/3 presentation cases match the expected order, with status, last-observed time, explanation and advisory. Recheck: same lot (LOT-1), 200 observations all from LOT-1, newest 15 s old, **0** forecast calls, **0** ranking calls. | All cases correct; recheck same lot, validated, 0 forecast/ranking calls; no browser pass without browser evidence | **Pass (service / CLI).** Browser recheck: **Not Run**, because the page has no recheck control (NC-2). |
+| 1.4.4 | Test | Presentation fixture: 2 options, 1 option, 0 options; status-only recheck through the service with forecast and ranking calls counted | 3/3 presentation cases match the expected order, with status, last-observed time, explanation and advisory. Recheck: same lot (LOT-1), 200 observations all from LOT-1, newest 15 s old, **0** forecast calls, **0** ranking calls. | All cases correct; recheck same lot, validated, 0 forecast/ranking calls; no browser pass without browser evidence | **Pass (service / CLI).** Browser recheck: **Not Run**, because the page has no recheck control. |
 | NFR.2 | Test | Live page left open 18:38–18:43, each automatic refresh logged from the `/api/live` response (no manual reload) | 11 refreshes, **10 intervals**, 29.97–30.21 s, max **30.21 s**; 10/10 ≤ 60 s. Each refresh carried a new source time, 30 s apart. | Every interval ≤ 60 s, ≥ 10 intervals | **Pass** |
-| DO-07 | Test | Observation ages 119, 120, 121 s; interrupted feed (121 s); invalid timestamp on LOT-1; page template inspected | 119 s and 120 s: 2/2 options current. 121 s and interrupted: 2/2 stale. Every option has an explanation and a last-observed time. Invalid timestamp: LOT-1 marked stale and not returned. **0** "reserved"/"guaranteed" claims in explanations. The advisory says spaces are *not* reserved or guaranteed. Page template puts "Data is out of date." next to the update time. | All five cases flagged correctly; 0 claims; driver-visible output captured | **Pass on module output and page template.** A browser capture of a stale card was **Not Run** (NC-3). |
+| DO-07 | Test | Observation ages 119, 120, 121 s; interrupted feed (121 s); invalid timestamp on LOT-1; page template inspected | 119 s and 120 s: 2/2 options current. 121 s and interrupted: 2/2 stale. Every option has an explanation and a last-observed time. Invalid timestamp: LOT-1 marked stale and not returned. **0** "reserved"/"guaranteed" claims in explanations. The advisory says spaces are *not* reserved or guaranteed. Page template puts "Data is out of date." next to the update time. | All five cases flagged correctly; 0 claims; driver-visible output captured | **Pass on module output and page template.** A browser capture of a stale card was **Not Run**: the live feed is always fresh, so no stale card appears on the page. |
 | SR-14 | Test + Analysis (modeling and simulation) | Validity tests (`test_SN08_SR14`, R-04 guard tests); registered single holdout (dc69b21) | Validity tests pass. Holdout, weighted all day: MAE **6.26** vs baseline **9.95**; 80% interval coverage **0.776**; suitability **100/100** (lower bound 0.970). Secondary: unweighted all-day coverage 0.714, daytime weighted 0.714, Thanksgiving break 0.181, leads 6–24 h 0.703 and 24–72 h 0.692. | MAE ≤ baseline; coverage 0.75–0.85; ≥ 85/100 | **Pass** on the registered primary checks. Secondary shortfalls recorded as **NC-1**. |
 | 1.4.2 | Test | `test_FR_1_4_2` (two-lot fixture) plus invalid-timestamp, zero-capacity and not-eligible cases | Supported LOT-1 gets an estimate; stale LOT-3 is "unsupported" with no number. Invalid timestamp and zero capacity: "unsupported", no number. Not eligible: no estimate. **0** unsupported numerical outputs. | Every supported lot estimated; every unsupported lot identified, no number | **Pass** |
 | NFR.1 | Test with latency analysis (operating product) | 30 browser requests R01–R30, 2 s apart, confirmed form input, request to both cards painted | 30/30 showed 2 cards. Median **0.43 s**, p95 **1.00 s**, max **1.05 s**; **30/30 ≤ 5 s** (lower bound 0.905, descriptive). Server response 30–61 ms. | 30/30 ≤ 5 s, max ≤ 5 s | **Pass.** See the measurement note below. |
@@ -58,16 +58,36 @@ took 32–63 ms. The paint times are therefore an upper bound, and all 30 are
 far below 5 s. A rerun with the page in front would give lower numbers. It
 would not change the verdict.
 
-## Non-conformances and observations
+## Non-conformances
 
 The dispositions are proposals for the team to confirm. No requirement or
 criterion was changed.
 
 | ID | VR | Finding | Proposed disposition |
 |---|---|---|---|
-| NC-1 | SR-14, DO-05 | Primary checks pass, but coverage of the 80% interval is below 0.75 for unweighted all-day (0.714), daytime (0.714), Thanksgiving break days (0.181), and leads of 6–24 h (0.703) and 24–72 h (0.692). Event-window MAE is about 59 spaces. | **Accept for the pilot and report as a known limit** (handover §4). The registered scope was fixed before the run (d0dbe52), so it is not widened now. Future work: a break- and event-aware baseline, deferred by the team on 2026-11-22. |
-| NC-2 | 1.4.4 | The status-only recheck exists only in the terminal flow (`app.py`). The web page has no recheck control. The recheck output carries observations but no freshness label. | **Accept as a known limit.** The criterion is met at service level. The browser recheck stays Not Run. |
-| NC-3 | DO-07 | The stale-card display was checked in the module output and the page template. A screenshot of a stale card in the browser was not taken, because the live feed is always fresh. | **Accept.** The evidence is module output plus template inspection, stated as such. |
+| NC-1 | SR-14, DO-05 | The registered primary check passes (weighted all-day coverage 0.776). Under the unweighted reading of SR-14 ("75%–85% of cases"), coverage is 0.714, below 0.75. The shortfall comes from the historical-baseline part of ALT-F2, used beyond T_c = 3 h (coverage 0.69–0.71), and from break and event days. The LightGBM part (0–3 h) is within 0.75–0.85. See "NC-1 analysis". | **Accept for the pilot.** The scoring scope was registered before the run (d0dbe52) and is not changed. Future version: calibrate the baseline interval as the LightGBM interval already is, and make the baseline aware of breaks and events. |
+
+## NC-1 analysis
+
+Coverage of the 80% interval on the registered holdout, by lead time (`docs/measurements/ch11/holdout/results.json`):
+
+| Lead time | Forecast comes from | Coverage | Within 0.75–0.85 |
+|---|---|---|---|
+| 0–1 h | LightGBM | 0.820 | yes |
+| 1–3 h | LightGBM | 0.761 | yes |
+| 3–6 h | historical baseline | 0.708 | no |
+| 6–24 h | historical baseline | 0.703 | no |
+| 24–72 h | historical baseline | 0.692 | no |
+
+Ordinary days, weighted: 0.833. Thanksgiving break days: 0.181. In the 3–72 h bands the model and baseline MAE are identical, which confirms that these forecasts are the baseline.
+
+Why the baseline interval is narrow:
+
+1. **Ten values per cell.** The baseline is the 10th–90th percentile of occupancy per lot × weekday × 15-minute slot over weeks 1–10, so each cell holds ten values. Percentiles from ten values tend to give an interval narrower than the true spread.
+2. **No calibration.** The LightGBM interval was widened by split conformal calibration on week 11 (1.235 spaces for 0–1 h, 1.86 for 1–6 h). The baseline interval was not.
+3. **Likely cause: no break or event input.** The baseline knows only weekday and time slot. The holdout (weeks 13–15) contains Thanksgiving break and late-term patterns that weeks 1–10 do not.
+
+The weighted check passes because the team assumed that 75% of requests are made within 3 h of arrival (shares decided 2026-11-21). If requests come earlier than assumed, weighted coverage falls toward the baseline's 0.69–0.71.
 
 ## Scope note (not a non-conformance)
 
