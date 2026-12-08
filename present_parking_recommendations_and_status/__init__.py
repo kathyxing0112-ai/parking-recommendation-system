@@ -104,7 +104,11 @@ def _explanation(option: dict, trip: dict, available_now: int, estimate: dict | 
                  f"(80% range {estimate['interval_lower']}-{estimate['interval_upper']}). "
                  "Ranked by walking time, forecast free spaces and forecast certainty.")
         if estimate["long_range"]:
-            text += " Arrival is 3 h or more away, so the forecast is the usual level for that day and time: for reference only."
+            # long_range is set when the lead reaches T_c. The baseline mode sets
+            # T_c to 0, so give the 3 h reason only when the arrival really is 3 h away.
+            reason = ("Arrival is 3 h or more away, so the forecast" if estimate["lead_minutes"] >= 180
+                      else "The historical baseline is in use, so the forecast")
+            text += f" {reason} is the usual level for that day and time: for reference only."
         return text
     return text + " A forecast is unavailable for at least one eligible lot, so options are ranked by walking time."
 
