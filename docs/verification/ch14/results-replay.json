@@ -1,0 +1,337 @@
+{
+  "written_at": "2026-12-07T21:58:34-05:00",
+  "written_by_commit": "c76b415dbb028b35f8e8e1671ac272c45ab4b914",
+  "kind": "replay",
+  "environment": {
+    "python": "3.13.9",
+    "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O"
+  },
+  "SR-08": {
+    "source_commit": "c76b415dbb028b35f8e8e1671ac272c45ab4b914",
+    "collected_at": "2026-12-07T21:58:34-05:00",
+    "evidence_file": "computed by this script",
+    "nominal_decisions": 250,
+    "fresh_decisions": 250,
+    "fresh_share": 1.0,
+    "one_sided_95_lower_bound": 0.9880885802850193,
+    "max_observation_age_seconds_nominal": 29.0,
+    "delayed_60s": {
+      "decisions": 20,
+      "all_current": true
+    },
+    "delayed_150s": {
+      "decisions": 20,
+      "all_stale": true
+    },
+    "interrupted": [
+      [
+        "current"
+      ],
+      [
+        "current"
+      ],
+      [
+        "stale"
+      ],
+      [
+        "stale"
+      ]
+    ],
+    "stale_observations_shown_as_current": 0,
+    "threshold": "fresh >= 238/250; zero stale shown as current; display intervals from NFR.2"
+  },
+  "DO-07": {
+    "source_commit": "c76b415dbb028b35f8e8e1671ac272c45ab4b914",
+    "collected_at": "2026-12-07T21:58:34-05:00",
+    "evidence_file": "computed by this script",
+    "age_119s": {
+      "options": 2,
+      "with_explanation": 2,
+      "with_last_observed_at": 2,
+      "stale_flag_correct": 2,
+      "claims_in_explanations": 0,
+      "advisory_notice": "Advice only: spaces are not reserved or guaranteed, and availability can change before you arrive."
+    },
+    "age_120s": {
+      "options": 2,
+      "with_explanation": 2,
+      "with_last_observed_at": 2,
+      "stale_flag_correct": 2,
+      "claims_in_explanations": 0,
+      "advisory_notice": "Advice only: spaces are not reserved or guaranteed, and availability can change before you arrive."
+    },
+    "age_121s": {
+      "options": 2,
+      "with_explanation": 2,
+      "with_last_observed_at": 2,
+      "stale_flag_correct": 2,
+      "claims_in_explanations": 0,
+      "advisory_notice": "Advice only: spaces are not reserved or guaranteed, and availability can change before you arrive."
+    },
+    "interrupted_feed_121s": {
+      "options": 2,
+      "with_explanation": 2,
+      "with_last_observed_at": 2,
+      "stale_flag_correct": 2,
+      "claims_in_explanations": 0
+    },
+    "invalid_timestamp_LOT-1": {
+      "LOT-1_freshness": "stale",
+      "LOT-1_returned_as_option": false,
+      "options": 2,
+      "with_explanation": 2,
+      "with_last_observed_at": 2,
+      "stale_flag_correct": 2,
+      "claims_in_explanations": 0
+    },
+    "page_shows_stale_label_next_to_update_time": true
+  },
+  "1.4.4": {
+    "source_commit": "c76b415dbb028b35f8e8e1671ac272c45ab4b914",
+    "collected_at": "2026-12-07T21:58:34-05:00",
+    "evidence_file": "computed by this script",
+    "two_options": {
+      "expected_order": [
+        "LOT-1",
+        "LOT-2"
+      ],
+      "returned_order": [
+        "LOT-1",
+        "LOT-2"
+      ],
+      "matches": true,
+      "every_option_has_status_and_explanation": true,
+      "advisory_notice": true
+    },
+    "one_option": {
+      "expected_order": [
+        "LOT-1"
+      ],
+      "returned_order": [
+        "LOT-1"
+      ],
+      "matches": true,
+      "every_option_has_status_and_explanation": true,
+      "advisory_notice": true
+    },
+    "no_option": {
+      "expected_order": [],
+      "returned_order": [],
+      "matches": true,
+      "every_option_has_status_and_explanation": true,
+      "advisory_notice": true
+    },
+    "status_only_recheck": {
+      "selected_lot": "LOT-1",
+      "rechecked_lot": "LOT-1",
+      "same_lot": true,
+      "every_observation_from_selected_lot": true,
+      "observations": 200,
+      "newest_observation_age_seconds": 11.4,
+      "forecast_calls_during_recheck": 0,
+      "ranking_calls_during_recheck": 0,
+      "freshness_label_in_recheck_output": false,
+      "path": "CLI / service (app.py UC.1.18-UC.1.21); the web page has no recheck control"
+    }
+  },
+  "1.4.2 / DO-05 forecast cases": {
+    "source_commit": "c76b415dbb028b35f8e8e1671ac272c45ab4b914",
+    "collected_at": "2026-12-07T21:58:34-05:00",
+    "evidence_file": "computed by this script",
+    "cases": [
+      {
+        "case": "supported LOT-1 + stale LOT-3",
+        "validity_status": {
+          "LOT-1": "supported",
+          "LOT-3": "unsupported"
+        },
+        "estimated_lots": [
+          "LOT-1"
+        ],
+        "estimates": {
+          "LOT-1": {
+            "available_spaces": 25,
+            "interval_lower": 19,
+            "interval_upper": 27,
+            "interval_level": 0.8,
+            "method": "lightgbm"
+          }
+        },
+        "unsupported_with_number": [],
+        "interval_structure_ok": {
+          "LOT-1": true
+        },
+        "interval_level": [
+          0.8
+        ]
+      },
+      {
+        "case": "invalid timestamp",
+        "validity_status": {
+          "LOT-1": "unsupported"
+        },
+        "estimated_lots": [],
+        "estimates": {},
+        "unsupported_with_number": [],
+        "interval_structure_ok": {},
+        "interval_level": []
+      },
+      {
+        "case": "non-positive capacity",
+        "validity_status": {
+          "LOT-1": "unsupported"
+        },
+        "estimated_lots": [],
+        "estimates": {},
+        "unsupported_with_number": [],
+        "interval_structure_ok": {},
+        "interval_level": []
+      },
+      {
+        "case": "not eligible",
+        "validity_status": {},
+        "estimated_lots": [],
+        "estimates": {},
+        "unsupported_with_number": [],
+        "interval_structure_ok": {},
+        "interval_level": []
+      }
+    ]
+  },
+  "1.4.2 expected-value comparison": {
+    "source_commit": "c76b415dbb028b35f8e8e1671ac272c45ab4b914",
+    "collected_at": "2026-12-07T21:58:34-05:00",
+    "evidence_file": "computed by this script",
+    "expected_file": "docs/verification/ch14/expected/1_4_2_expected.json",
+    "expected": {
+      "available_spaces": 25,
+      "interval_lower": 19,
+      "interval_upper": 27,
+      "interval_level": 0.8
+    },
+    "observed": {
+      "available_spaces": 25,
+      "interval_lower": 19,
+      "interval_upper": 27,
+      "interval_level": 0.8
+    },
+    "estimate_matches_expected": true,
+    "validity_status_matches_expected": true,
+    "unsupported_with_number": 0
+  },
+  "SR-14": {
+    "source_commit": "dc69b21",
+    "collected_at": "2026-11-22T18:36:57-05:00",
+    "evidence_file": "docs/measurements/ch11/holdout/results.json",
+    "source": "docs/measurements/ch11/holdout/results.json (single run, dc69b21; not rerun)",
+    "script_commit": "d0dbe52baacfbcffe37ee56d172578f621f4578b",
+    "primary_checks": {
+      "MAE not above the baseline (weighted, all day)": {
+        "alt_f2": 6.261345704221842,
+        "baseline": 9.951288365897693,
+        "met": true
+      },
+      "80% interval coverage within 0.75-0.85 (weighted, all day)": {
+        "coverage": 0.7761259922550181,
+        "met": true
+      },
+      "primary option has a free space on arrival, at least 85 of 100 trips": {
+        "successes": 100,
+        "trips": 100,
+        "met": true
+      }
+    },
+    "suitability_one_sided_95_lower_bound": 0.9704869503929601,
+    "secondary_scopes": {
+      "all day": {
+        "n": 61740,
+        "weighted_coverage": 0.7761259922550181,
+        "mae_f2": 9.406219630709426,
+        "mae_baseline": 10.12824748947198,
+        "coverage": 0.7136540330417881
+      },
+      "daytime": {
+        "n": 30930,
+        "weighted_coverage": 0.7141454179197548,
+        "mae_f2": 14.845974781765277,
+        "mae_baseline": 16.043355965082444,
+        "coverage": 0.6671193016488846
+      },
+      "ordinary days": {
+        "n": 51764,
+        "weighted_coverage": 0.8330387837701713,
+        "mae_f2": 4.908585117069778,
+        "mae_baseline": 5.063750869330036,
+        "coverage": 0.808013291090333
+      },
+      "ordinary days, daytime": {
+        "n": 25598,
+        "weighted_coverage": 0.7794006537520994,
+        "mae_f2": 6.980271896241894,
+        "mae_baseline": 7.177787327134933,
+        "coverage": 0.7719353074458942
+      },
+      "Thanksgiving break days": {
+        "n": 9288,
+        "mae_f2": 30.764965546942292,
+        "mae_baseline": 34.23600344530577,
+        "coverage": 0.18055555555555555
+      },
+      "event windows": {
+        "n": 688,
+        "mae_f2": 59.457848837209305,
+        "mae_baseline": 65.71802325581395,
+        "coverage": 0.811046511627907
+      }
+    }
+  },
+  "NFR.1": {
+    "status": "Not Run",
+    "evidence_file": "nfr1_display.csv",
+    "source_commit": null,
+    "collected_at": null
+  },
+  "NFR.2": {
+    "status": "Not Run",
+    "evidence_file": "nfr2_refresh.csv",
+    "source_commit": null,
+    "collected_at": null
+  },
+  "NFR.1 first attempt": {
+    "evidence_file": "docs/verification/ch14/nfr1_display_attempt1.csv",
+    "source_commit": "5f6fc78",
+    "collected_at": "2026-12-07, within the run window 18:37-18:44 -05:00 (no per-row time was recorded)",
+    "status": "first attempt, insufficient evidence: expected and shown primary/backup lots not recorded; browser pane not on screen (PR #29 review)",
+    "requests": 30,
+    "median_ms": 430.6,
+    "p95_nearest_rank_ms": 998.9,
+    "max_ms": 1047.9,
+    "correct_pair_recorded": false,
+    "correct_pair_shown": 0,
+    "results_visible": 30,
+    "correct_visible_within_5s": 0,
+    "one_sided_95_lower_bound": 0.0
+  },
+  "NFR.2 first attempt": {
+    "evidence_file": "docs/verification/ch14/nfr2_refresh_attempt1.csv",
+    "source_commit": "5f6fc78",
+    "collected_at": "2026-12-07T18:38:22-05:00 to 18:43:23-05:00",
+    "status": "first attempt, insufficient evidence: only /api/live response times were logged, not the time the page showed the new status; browser pane not on screen (PR #29 review)",
+    "refreshes": 11,
+    "response_intervals_s": [
+      30.011,
+      30.092,
+      30.089,
+      30.093,
+      30.097,
+      30.21,
+      29.971,
+      30.086,
+      29.985,
+      30.031
+    ],
+    "distinct_source_times": 11,
+    "display_time_recorded": false,
+    "note": "only API response times were logged; display refresh not established"
+  }
+}

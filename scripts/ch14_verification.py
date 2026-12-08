@@ -4,16 +4,25 @@ The criteria are in docs/verification/ch14-success-criteria.md and were
 committed before this script was run. This script does not add product
 behavior. It drives the same code paths as the acceptance tests
 (tests/test_spec_acceptance.py helpers) and the functional-requirement
-fixtures, and writes the counts to docs/verification/ch14/results.json.
+fixtures, and writes the counts to docs/verification/ch14/.
 
 The browser timings (NFR.1, NFR.2) are taken in the browser and saved by hand
 to docs/verification/ch14/nfr1_display.csv and nfr2_refresh.csv; this script
-reads them if they exist. SR-14 uses the registered single holdout record
-(docs/measurements/ch11/holdout/results.json); the holdout is NOT rerun.
+reads them if they exist. Where and when each browser file was collected is in
+docs/verification/ch14/evidence.json. SR-14 uses the registered single holdout
+record (docs/measurements/ch11/holdout/results.json); the holdout is NOT rerun.
+1.4.2 compares against the predetermined values in
+docs/verification/ch14/expected/1_4_2_expected.json
+(scripts/ch14_expected_1_4_2.py, committed before the comparison).
 
-Usage: python scripts/ch14_verification.py
+Every VR entry carries its own source commit and collection time.
+
+Usage:
+    python scripts/ch14_verification.py            # replay: writes results-replay.json
+    python scripts/ch14_verification.py --record   # the verification record: writes results.json
 """
 
+import argparse
 import csv
 import json
 import platform
@@ -37,6 +46,7 @@ from tests.test_spec_acceptance import (  # noqa: E402
 )
 
 OUT = ROOT / "docs" / "verification" / "ch14"
+EXPECTED_1_4_2 = OUT / "expected" / "1_4_2_expected.json"
 CLAIM_WORDS = ("reserved", "guaranteed", "guarantee", "reserve")
 
 
@@ -225,6 +235,8 @@ def _forecast_case(name, lots_data, freshness, eligible):
     structural = {lot: (0 <= e["interval_lower"] <= e["available_spaces"] <= e["interval_upper"] <= capacity[lot])
                   for lot, e in estimates.items()}
     return {"case": name, "validity_status": status, "estimated_lots": sorted(estimates),
+            "estimates": {lot: {k: e[k] for k in ("available_spaces", "interval_lower", "interval_upper",
+                                                  "interval_level", "method")} for lot, e in estimates.items()},
             "unsupported_with_number": sorted(lot for lot in estimates if status.get(lot) != "supported"),
             "interval_structure_ok": structural,
             "interval_level": sorted({e.get("interval_level") for e in estimates.values()} - {None})}
@@ -244,6 +256,22 @@ def forecasts() -> list[dict]:
                       {"LOT-1": "current"}, ["LOT-1"]),
         forecast_case("not eligible", [{"lot_id": "LOT-1", **base}], {"LOT-1": "current"}, []),
     ]
+
+
+def fr_1_4_2(cases: list[dict]) -> dict:
+    """Compare the supported fixture lot with the predetermined expected value."""
+    expected = json.loads(EXPECTED_1_4_2.read_text())
+    case = next(c for c in cases if c["case"] == "supported LOT-1 + stale LOT-3")
+    lot = expected["fixture"]["lot_id"]
+    observed = {k: case.get("estimates", {}).get(lot, {}).get(k) for k in expected["expected"]}
+    return {
+        "expected_file": str(EXPECTED_1_4_2.relative_to(ROOT)),
+        "expected": expected["expected"],
+        "observed": observed,
+        "estimate_matches_expected": observed == expected["expected"],
+        "validity_status_matches_expected": case.get("validity_status") == expected["expected_validity_status"],
+        "unsupported_with_number": sum(len(c.get("unsupported_with_number", [])) for c in cases),
+    }
 
 
 # ------------------------------------------------------------------ SR-14 (registered holdout, not rerun)
@@ -274,46 +302,80 @@ def read_csv(name):
         return list(csv.DictReader(file))
 
 
-def nfr1() -> dict:
-    rows = read_csv("nfr1_display.csv")
+def browser_source(name: str) -> dict:
+    """Commit and collection time of a browser evidence file, from evidence.json."""
+    evidence = json.loads((OUT / "evidence.json").read_text()) if (OUT / "evidence.json").exists() else {}
+    return evidence.get(name, {"evidence_file": name, "source_commit": None, "collected_at": None})
+
+
+def nfr1(name: str = "nfr1_display.csv") -> dict:
+    """A request counts only if the expected primary and backup are shown, results visible, within 5 s."""
+    rows = read_csv(name)
     if not rows:
-        return {"status": "Not Run"}
+        return {"status": "Not Run", **browser_source(name)}
     times = sorted(float(r["display_ms"]) for r in rows)
-    ok = sum(float(r["display_ms"]) <= 5000 and int(r["cards"]) >= 2 for r in rows)
     n = len(rows)
-    return {"requests": n, "median_ms": (times[n // 2 - 1] + times[n // 2]) / 2 if n % 2 == 0 else times[n // 2],
+    pair_recorded = all(r.get("expected_primary") and r.get("shown_primary") for r in rows)
+    correct = [pair_recorded and r["shown_primary"] == r["expected_primary"]
+               and r["shown_backup"] == r["expected_backup"] for r in rows]
+    ok = sum(c and float(r["display_ms"]) <= 5000 and r["results_visible"].lower() == "true"
+             for c, r in zip(correct, rows))
+    return {**browser_source(name), "requests": n,
+            "median_ms": (times[n // 2 - 1] + times[n // 2]) / 2 if n % 2 == 0 else times[n // 2],
             "p95_nearest_rank_ms": times[max(0, -(-95 * n // 100) - 1)], "max_ms": times[-1],
-            "within_5s_with_two_cards": ok, "one_sided_95_lower_bound": lower_bound(ok, n)}
+            "correct_pair_recorded": pair_recorded, "correct_pair_shown": sum(correct),
+            "results_visible": sum(r["results_visible"].lower() == "true" for r in rows),
+            "correct_visible_within_5s": ok, "one_sided_95_lower_bound": lower_bound(ok, n)}
 
 
-def nfr2() -> dict:
-    rows = read_csv("nfr2_refresh.csv")
+def nfr2(name: str = "nfr2_refresh.csv") -> dict:
+    """Display refresh intervals from the time the new status was shown, not the API response time."""
+    rows = read_csv(name)
     if not rows:
-        return {"status": "Not Run"}
-    t = [int(r["rendered_epoch_ms"]) for r in rows]
-    intervals = [(b - a) / 1000 for a, b in zip(t, t[1:])]
-    sources = sorted({r["source_as_of"] for r in rows})
-    return {"refreshes": len(rows), "intervals": len(intervals), "intervals_s": intervals,
-            "max_interval_s": max(intervals) if intervals else None,
-            "within_60s": sum(i <= 60 for i in intervals), "distinct_source_times": len(sources)}
+        return {"status": "Not Run", **browser_source(name)}
+    gaps = lambda t: [(b - a) / 1000 for a, b in zip(t, t[1:])]  # noqa: E731
+    response = gaps([int(r["received_epoch_ms"]) for r in rows])
+    result = {**browser_source(name), "refreshes": len(rows),
+              "response_intervals_s": response,
+              "distinct_source_times": len({r["source_as_of"] for r in rows})}
+    if "displayed_epoch_ms" not in rows[0]:
+        return {**result, "display_time_recorded": False,
+                "note": "only API response times were logged; display refresh not established"}
+    shown = gaps([int(r["displayed_epoch_ms"]) for r in rows])
+    return {**result, "display_time_recorded": True, "display_intervals": len(shown), "display_intervals_s": shown,
+            "max_display_interval_s": max(shown) if shown else None, "within_60s": sum(i <= 60 for i in shown)}
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--record", action="store_true",
+                        help="write the verification record results.json instead of results-replay.json")
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+    now = datetime.now().astimezone().isoformat(timespec="seconds")
+    here = {"source_commit": commit, "collected_at": now, "evidence_file": "computed by this script"}
+    cases = forecasts()
+    holdout = {"source_commit": "dc69b21", "collected_at": "2026-11-22T18:36:57-05:00",
+               "evidence_file": "docs/measurements/ch11/holdout/results.json"}
     results = {
-        "run_at": datetime.now().astimezone().isoformat(timespec="seconds"),
-        "commit": commit,
+        "written_at": now,
+        "written_by_commit": commit,
+        "kind": "record" if args.record else "replay",
         "environment": {"python": platform.python_version(), "os": platform.platform()},
-        "SR-08": sr08(),
-        "DO-07": do07(),
-        "1.4.4": fr_1_4_4(),
-        "1.4.2 / DO-05 forecast cases": forecasts(),
-        "SR-14": sr14(),
+        "SR-08": {**here, **sr08()},
+        "DO-07": {**here, **do07()},
+        "1.4.4": {**here, **fr_1_4_4()},
+        "1.4.2 / DO-05 forecast cases": {**here, "cases": cases},
+        "1.4.2 expected-value comparison": {**here, **fr_1_4_2(cases)},
+        "SR-14": {**holdout, **sr14()},
         "NFR.1": nfr1(),
         "NFR.2": nfr2(),
+        "NFR.1 first attempt": nfr1("nfr1_display_attempt1.csv"),
+        "NFR.2 first attempt": nfr2("nfr2_refresh_attempt1.csv"),
     }
-    (OUT / "results.json").write_text(json.dumps(results, indent=2, default=str) + "\n")
+    out = OUT / ("results.json" if args.record else "results-replay.json")
+    out.write_text(json.dumps(results, indent=2, default=str) + "\n")
     print(json.dumps(results, indent=2, default=str))
 
 

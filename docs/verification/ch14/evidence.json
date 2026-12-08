@@ -1,0 +1,14 @@
+{
+  "nfr1_display_attempt1.csv": {
+    "evidence_file": "docs/verification/ch14/nfr1_display_attempt1.csv",
+    "source_commit": "5f6fc78",
+    "collected_at": "2026-12-07, within the run window 18:37-18:44 -05:00 (no per-row time was recorded)",
+    "status": "first attempt, insufficient evidence: expected and shown primary/backup lots not recorded; browser pane not on screen (PR #29 review)"
+  },
+  "nfr2_refresh_attempt1.csv": {
+    "evidence_file": "docs/verification/ch14/nfr2_refresh_attempt1.csv",
+    "source_commit": "5f6fc78",
+    "collected_at": "2026-12-07T18:38:22-05:00 to 18:43:23-05:00",
+    "status": "first attempt, insufficient evidence: only /api/live response times were logged, not the time the page showed the new status; browser pane not on screen (PR #29 review)"
+  }
+}

@@ -18,13 +18,17 @@ Files in this folder:
 | File | What it holds |
 |---|---|
 | `results.json` | Counts per VR from `scripts/ch14_verification.py` (SR-08, DO-07, 1.4.4, 1.4.2/DO-05 cases, SR-14 registered record, NFR.1, NFR.2) |
-| `nfr1_display.csv` | 30 browser runs: request to both cards painted |
-| `nfr2_refresh.csv` | Automatic refreshes of the live status page |
+| `results-replay.json` | Output of a replay run of the same script; it never overwrites `results.json`. Each VR entry names its source commit and collection time |
+| `expected/1_4_2_expected.json` | Predetermined 1.4.2 estimate for the supported fixture lot, from `scripts/ch14_expected_1_4_2.py` (committed at c76b415, before the comparison) |
+| `evidence.json` | Source commit and collection time of each browser evidence file |
+| `nfr1_display_attempt1.csv` | First NFR.1 attempt, 30 browser runs. Insufficient evidence: the expected and shown primary and backup lots were not recorded, and the browser pane was not on screen |
+| `nfr2_refresh_attempt1.csv` | First NFR.2 attempt. Insufficient evidence: only `/api/live` response times were logged, not the time the page showed the new status |
 | `pytest-summary.txt`, `pytest-junit.xml` | Full test suite on the release commit |
 
-Reproduce: `python -m pytest tests/ -q`, then `python scripts/ch14_verification.py`
-(it reads the two CSV files; the browser timings come from
-`scripts/measure_display.js` and a fetch logger on `/api/live`).
+Reproduce: `python -m pytest tests/ -q`, then `python scripts/ch14_verification.py`.
+It writes `results-replay.json` and reads the browser CSV files; the browser
+timings come from `scripts/measure_display.js` and a logger on the live page.
+`--record` writes the verification record `results.json` instead.
 
 ## Test suite
 
@@ -33,12 +37,18 @@ placeholders SR-01, SR-06, SR-09 (user part), SR-11 and SR-15 (user part).
 None of them is one of the eight VRs. They are the same five that stay red in
 `requirement-status.yml` on main.
 
+## Defects found during verification
+
+| Found by | Defect | Fix | Check |
+|---|---|---|---|
+| B. Liang, independent Windows run (PR #29 review) | On a clean Windows checkout with `core.autocrlf=true`, Git converts the LightGBM model files to CRLF line endings, and LightGBM 4.7.0 fails with `Model format error`. Reproduced on macOS by converting `short_q10.txt` to CRLF. | `.gitattributes` keeps `estimate_arrival_time_availability/model/*.txt` unconverted (c76b415). | Clean Windows checkout to be repeated by B. Liang. |
+
 ## Results against the criteria
 
 | VR | Method | Activity | Result | Criterion | Verdict |
 |---|---|---|---|---|---|
 | SR-08 | Test + Analysis (operating product, simulated feed) | 250 nominal decisions; 60 s and 150 s delayed feeds (20 each); interrupted feed (4 decisions); NFR.2 refresh intervals | **250/250** fresh (1.000); one-sided 95% lower bound 0.988 (descriptive). Oldest nominal observation 29 s. 60 s delay: all current. 150 s delay: all stale. Interruption: current, current, stale, stale (0, 90, 121, 600 s). **0** stale observations shown as current. Display intervals: see NFR.2. | ≥ 238/250; all display intervals ≤ 60 s; 0 stale shown as current | **Pass** |
-| 1.4.4 | Test | Presentation fixture: 2 options, 1 option, 0 options; status-only recheck through the service with forecast and ranking calls counted | 3/3 presentation cases match the expected order, with status, last-observed time, explanation and advisory. Recheck: same lot (LOT-1), 200 observations all from LOT-1, newest 15 s old, **0** forecast calls, **0** ranking calls. | All cases correct; recheck same lot, validated, 0 forecast/ranking calls; no browser pass without browser evidence | **Pass (service / CLI).** Browser recheck: **Not Run**, because the page has no recheck control. |
+| 1.4.4 | Test | Presentation fixture: 2 options, 1 option, 0 options; status-only recheck through the service with forecast and ranking calls counted | 3/3 presentation cases match the expected order, with status, last-observed time, explanation and advisory. Recheck: same lot (LOT-1), 200 observations all from LOT-1, newest 6.4 s old, **0** forecast calls, **0** ranking calls. | All cases correct; recheck same lot, validated, 0 forecast/ranking calls; no browser pass without browser evidence | **Pass (service / CLI).** Browser recheck: **Not Run**, because the page has no recheck control. |
 | NFR.2 | Test | Live page left open 18:38–18:43, each automatic refresh logged from the `/api/live` response (no manual reload) | 11 refreshes, **10 intervals**, 29.97–30.21 s, max **30.21 s**; 10/10 ≤ 60 s. Each refresh carried a new source time, 30 s apart. | Every interval ≤ 60 s, ≥ 10 intervals | **Pass** |
 | DO-07 | Test | Observation ages 119, 120, 121 s; interrupted feed (121 s); invalid timestamp on LOT-1; page template inspected | 119 s and 120 s: 2/2 options current. 121 s and interrupted: 2/2 stale. Every option has an explanation and a last-observed time. Invalid timestamp: LOT-1 marked stale and not returned. **0** "reserved"/"guaranteed" claims in explanations. The advisory says spaces are *not* reserved or guaranteed. Page template puts "Data is out of date." next to the update time. | All five cases flagged correctly; 0 claims; driver-visible output captured | **Pass on module output and page template.** A browser capture of a stale card was **Not Run**: the live feed is always fresh, so no stale card appears on the page. |
 | SR-14 | Test + Analysis (modeling and simulation) | Validity tests (`test_SN08_SR14`, R-04 guard tests); registered single holdout (dc69b21) | Validity tests pass. Holdout, weighted all day: MAE **6.26** vs baseline **9.95**; 80% interval coverage **0.776**; suitability **100/100** (lower bound 0.970). Secondary: unweighted all-day coverage 0.714, daytime weighted 0.714, Thanksgiving break 0.181, leads 6–24 h 0.703 and 24–72 h 0.692. | MAE ≤ baseline; coverage 0.75–0.85; ≥ 85/100 | **Pass** on the registered primary checks. Secondary shortfalls recorded as **NC-1**. |
