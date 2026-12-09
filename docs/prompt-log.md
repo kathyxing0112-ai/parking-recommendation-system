@@ -890,8 +890,10 @@ Later on 2026-11-03, further decisions from Katherine Xing:
   libomp, natural-language input passed with Ollama 0.40.21 and `qwen3:4b`.
 - Reviewed by: Bochao Liang requested changes on PR #29 on 2026-12-08 and
   approved the reruns (`a6392e8`) the same day, including a clean Windows
-  checkout. Xichen Wang approved and merged PR #30 on 2026-12-08. PR #31 was
-  approved and merged from the KKKathyXing account on 2026-12-09. This entry
+  checkout. Xichen Wang approved and merged PR #30 on 2026-12-08, and
+  reviewed, approved and merged PR #31 on 2026-12-09. Her computer was out of
+  service, so she did this on an iPad signed in to Katherine Xing's second
+  account, and GitHub records the PR #31 approval under KKKathyXing. This entry
   was drafted by Claude Code from the session; Katherine Xing checks it
   before merging.
 
@@ -958,7 +960,7 @@ Entries after Chapter 12, Chapter 13 and Chapter 14:
 | 32 | 2026-11-26 | Acceptance tests replacing Ch 3 placeholders; SR-02, SR-05 records | Claude Code (Opus 5.5) | Xichen Wang | 714 |
 | 33 | 2026-11-29 | Verification methods confirmed; README setup; SR-06 tasks | Claude Code (Opus 5.5) | Xichen Wang | 739 |
 | 34 | 2026-12-05 to 12-06 | Chapter 13 K1–K6: inventory, devcontainer, integration run, this index, demo script, ADR-0005; review lists for B1–B5 and X1 | Claude Code (Opus 5.5) | Xichen Wang for K1–K4 (PRs #22–#25) and K5 (PR #27); Bochao Liang and Xichen Wang for K6 (PR #26) | 766 |
-| 35 | 2026-12-07 to 12-09 | Chapter 14 K0–K6: task sheet, criteria commit, verification and NC-1 analysis, handover package, PR #29 review fixes and browser reruns, X3 questionnaire, X4 fixes (PRs #30, #31) | Claude Code (Opus 5.5) | Bochao Liang (PR #29); Xichen Wang (PR #30); PR #31 from the KKKathyXing account | 826 |
+| 35 | 2026-12-07 to 12-09 | Chapter 14 K0–K6: task sheet, criteria commit, verification and NC-1 analysis, handover package, PR #29 review fixes and browser reruns, X3 questionnaire, X4 fixes (PRs #30, #31) | Claude Code (Opus 5.5) | Bochao Liang (PR #29); Xichen Wang (PRs #30, #31; #31 recorded under the KKKathyXing account) | 826 |
 
 ### Reviews still to confirm
 
