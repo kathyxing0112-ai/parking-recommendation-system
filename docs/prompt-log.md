@@ -823,6 +823,78 @@ Later on 2026-11-03, further decisions from Katherine Xing:
   and he and Xichen Wang approved it on 2026-12-07. This entry was drafted by
   Claude Code from the session; Katherine Xing checks it before merging.
 
+## 2026-12-07 to 2026-12-09 — Katherine Xing — Claude Code (model: Claude Opus 5.5)
+
+- Purpose: Chapter 14 verification, validation and transition, Katherine's
+  tasks K0–K6, the fixes from the PR #29 review and from the X4 clean-machine
+  test, and checks of teammates' Chapter 14 drafts.
+- Prompt: Katherine gave the Chapter 14 Lab Manual section, the rubric and
+  the team's earlier records, and asked Claude Code to draft the task sheet,
+  run the verification on the product, write the handover package, answer
+  the PR #29 review and the X4 findings, and check the X3, X4, X5 and B6
+  drafts in the team folder. Edits were listed for her approval before they
+  were made; no push or merge without her word; no reconstructed records; the
+  SR-14 holdout is not rerun.
+- Output:
+  - K0: the task sheet `Team26_Ch14_分工表.xlsx` (team folder, not in the
+    repository).
+  - K2 and K3 (PR #29): `docs/verification/ch14-success-criteria.md` (Xichen
+    Wang's X1 criteria, committed before any result), `scripts/ch14_verification.py`,
+    `docs/verification/ch14/` (results, evidence, README, NC-1 analysis).
+  - K4 (PR #29): `docs/handover.md` and the README link to it.
+  - PR #29 review fixes: `.gitattributes` (LF for the LightGBM model files),
+    `scripts/ch14_expected_1_4_2.py` (expected value computed without the
+    product's forecast module), `scripts/ch14_nfr1_oracle.py` and
+    `scripts/ch14_browser_loggers.js`, the NFR.1 and NFR.2 browser reruns,
+    per-VR source commits, and the "Defects found during verification" section.
+  - X3 support: a fillable Chinese questionnaire page for the two proxies
+    (kept outside the repository), and a summary for Xichen Wang with
+    English translations of the proxies' answers, drafted by the assistant.
+  - X4 fixes: PR #30 (the baseline-mode note gave a wrong 3-hour reason; the
+    handover did not say Codespaces installs the packages) and PR #31 (Python
+    3.13 install hint; `brew install libomp` on macOS).
+  - Review notes on the team drafts: in X3, NFR.2 maximum 30.21 s should be
+    30.019 s, and the browser recheck is "not applicable", not "Not Run"; NC-1
+    is "accepted" in the repository but "pending" in B6, X3 and X5.
+- Decided by the team, not delegated:
+  - NC-1 is the only non-conformance; the 2026-12-06 data end is a pilot
+    scope note.
+  - 1.4.2 is compared with a value computed in advance (option A), and NFR.1
+    and NFR.2 are rerun in the same PR rather than a new one.
+  - Two outside students act as proxies for SN-05 and SN-08, on Katherine's
+    computer; their answers are kept verbatim. Feedback is not invented.
+  - The five failing acceptance tests stay failing until their studies are
+    done.
+- Rejected or corrected:
+  - The first NFR.2 logger paired each response with the next repaint (a
+    reading about 30 s late). It was replaced with one that matches by
+    observation time; the attempt is kept in `evidence.json`.
+  - The second NFR.2 attempt stopped at 9 intervals because the browser pane
+    was hidden; it is kept as attempt 2 and was rerun with the page in front.
+  - Re-recording changed the 1.4.4 recheck age from 6.4 s to 22.4 s. It
+    depends on when the recheck runs, so a note explaining this was added to
+    the README and to `results.json`.
+  - The English questionnaire said a stale card shows the last observed time;
+    the page shows seconds since the update. The Chinese version was corrected.
+    Its question 4 was rewritten twice because the proxies found it too
+    abstract, and an answering assumption was added to questionnaire A.
+- Assistant assumptions: the macOS libomp gap stayed hidden because the
+  team's Mac uses Anaconda, which ships the library (seen in the LightGBM
+  library links, not tested on a second Mac). The cause of `.venv-1` in
+  Codespaces was not confirmed.
+- Verification: full suite 343 passed and 5 failed (the five known
+  acceptance gaps) on `80192ac`. After PR #30, the Chapter 14 replay gave the
+  same result for every VR as `results.json`. X4 (Xichen Wang): round 1 in
+  Codespaces on `eebb4e2`, 339 passed and 5 failed, form only; round 2 on a
+  local Mac on `0ba11cc`, 343 passed and 5 failed after Python 3.13 and
+  libomp, natural-language input passed with Ollama 0.40.21 and `qwen3:4b`.
+- Reviewed by: Bochao Liang requested changes on PR #29 on 2026-12-08 and
+  approved the reruns (`a6392e8`) the same day, including a clean Windows
+  checkout. Xichen Wang approved and merged PR #30 on 2026-12-08. PR #31 was
+  approved and merged from the KKKathyXing account on 2026-12-09. This entry
+  was drafted by Claude Code from the session; Katherine Xing checks it
+  before merging.
+
 ---
 
 ## Chapter index (Chapter 13, task K4, 2026-12-06)
@@ -876,7 +948,7 @@ a requirement. "—" means the entry records none.
 | 27 | 2026-11-09 to 11-15 | 10 | Claude Code (Opus 5.5) | Stage timing, measurement and comparison scripts, adapter warm-up | Not confirmed | Not delegated: the measured-vs-simulated explanation and decision | 636 |
 | 28 | 2026-11-16 to 11-22 | 11, 12 | Claude Code (Opus 5.5) | Forecast spike and backtest, ALT-F2 in A2, ADR-0004, `docs/risks.md`, R-04 guardrail | Not confirmed | Not delegated: T_c reading, weights and selection, risk ratings, Chronos license check | 665 |
 
-Entries after Chapter 12, and Chapter 13:
+Entries after Chapter 12, Chapter 13 and Chapter 14:
 
 | # | Date | Work | Tool and model | Human reviewer (as recorded) | Line |
 |---|---|---|---|---|---|
@@ -885,7 +957,8 @@ Entries after Chapter 12, and Chapter 13:
 | 31 | 2026-11-24 | A4 body | Claude Code (Opus 5.5) | Bochao Liang | 695 |
 | 32 | 2026-11-26 | Acceptance tests replacing Ch 3 placeholders; SR-02, SR-05 records | Claude Code (Opus 5.5) | Xichen Wang | 714 |
 | 33 | 2026-11-29 | Verification methods confirmed; README setup; SR-06 tasks | Claude Code (Opus 5.5) | Xichen Wang | 739 |
-| 34 | 2026-12-05 to 12-06 | Chapter 13 K1–K6: inventory, devcontainer, integration run, this index, demo script, ADR-0005; review lists for B1–B5 and X1 | Claude Code (Opus 5.5) | Xichen Wang for K1–K4 (PRs #22–#25); K5 and K6 not yet | 766 |
+| 34 | 2026-12-05 to 12-06 | Chapter 13 K1–K6: inventory, devcontainer, integration run, this index, demo script, ADR-0005; review lists for B1–B5 and X1 | Claude Code (Opus 5.5) | Xichen Wang for K1–K4 (PRs #22–#25) and K5 (PR #27); Bochao Liang and Xichen Wang for K6 (PR #26) | 766 |
+| 35 | 2026-12-07 to 12-09 | Chapter 14 K0–K6: task sheet, criteria commit, verification and NC-1 analysis, handover package, PR #29 review fixes and browser reruns, X3 questionnaire, X4 fixes (PRs #30, #31) | Claude Code (Opus 5.5) | Bochao Liang (PR #29); Xichen Wang (PR #30); PR #31 from the KKKathyXing account | 826 |
 
 ### Reviews still to confirm
 
