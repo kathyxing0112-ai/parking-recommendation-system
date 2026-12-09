@@ -11,6 +11,17 @@ does not reserve spaces, control any gate or sign, or use real Cornell data.
 ## 1. Install
 
 Follow [README → Setting Up From a Clean Checkout](../README.md#setting-up-from-a-clean-checkout).
+
+Before you start:
+
+- **Python 3.13.** If `python3.13` is not found, install it from
+  [python.org](https://www.python.org/downloads/) or with
+  `brew install python@3.13`. Other Python versions are not tested.
+- **macOS only: OpenMP.** Run `brew install libomp` (requires
+  [Homebrew](https://brew.sh)). LightGBM needs it; without it the forecast
+  model cannot load and about 40 tests fail with
+  `Library not loaded: @rpath/libomp.dylib`.
+
 In short:
 
 ```bash
@@ -135,6 +146,8 @@ Evidence: `tests/test_model_adapter.py`, `docs/model-adapter.md`,
 - **The status recheck is terminal-only.** The web page has no pre-arrival
   recheck. The terminal recheck returns the newest observations for the
   selected lot without a freshness label.
+- **Tested on Python 3.13 only.** CI runs Python 3.13. Python 3.14 and
+  older versions were not tested.
 - **Simulated data only.** No result here shows real-world accuracy.
 - **No hosting.** It runs on one machine. X.C.5 Cloud and Network
   Infrastructure was not built (DEC.1 open, ADR-0005).
