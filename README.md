@@ -12,7 +12,15 @@ New to this project? Start with the [handover package](docs/handover.md): instal
 
 ## Setting Up From a Clean Checkout
 
-Needs Python 3.13 and git. From a terminal:
+Needs Python 3.13 and git. If `python3.13` is not found, install Python 3.13
+from [python.org](https://www.python.org/downloads/) or with
+`brew install python@3.13`; other Python versions are not tested.
+
+**macOS only:** LightGBM needs the OpenMP library. Run `brew install libomp`
+(requires [Homebrew](https://brew.sh)) before `pip install`. Without it, the
+forecast model cannot load (`Library not loaded: @rpath/libomp.dylib`).
+
+From a terminal:
 
 ```bash
 git clone https://github.com/kathyxing0112-ai/parking-recommendation-system.git
