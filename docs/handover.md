@@ -33,9 +33,9 @@ pip install -r requirements.txt
 python -m pytest tests/ -q
 ```
 
-The tests should end with **5 failed** and everything else passing. The five
-failures are placeholders for work that needs people or a real pilot (SR-01,
-SR-06 and the SR-09, SR-11 and SR-15 user studies). They are expected
+The tests should end with **1 failed** and everything else passing. The
+failure is the placeholder for work that needs a real pilot (SR-01). It is
+expected
 ([README → Running the Acceptance Tests](../README.md#running-the-acceptance-tests)).
 
 Optional: install [Ollama](https://ollama.com), run `ollama pull qwen3:4b`,
@@ -166,8 +166,8 @@ Points a maintainer needs on day one:
   ([`docs/trip-record-data.md`](trip-record-data.md)). The SQLite database is
   in memory and disappears when the app stops.
 - **Before every merge**, run `python -m pytest tests/`. `tests.yml` in CI must
-  stay green. `requirement-status.yml` stays red until the five placeholder
-  requirements are met.
+  stay green. `requirement-status.yml` stays red until the SR-01 placeholder
+  requirement is met.
 - **To retire:** stop `web_app.py` and Ollama, and run `ollama rm qwen3:4b`
   if nothing else uses it. Keep the repository at the final tag, because it
   holds the verification evidence.
