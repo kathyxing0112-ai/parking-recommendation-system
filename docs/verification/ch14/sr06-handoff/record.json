@@ -1,0 +1,17 @@
+{
+  "requirement": "SR-06",
+  "runner": "Henry Lin",
+  "runner_is_author": false,
+  "date": "2026-12-09",
+  "computer": "macOS 26.7",
+  "python": "3.13",
+  "version": "tag ch14-submission (a53b08a)",
+  "observer": "Katherine Xing",
+  "tasks": [
+    {"task": 1, "name": "Start the product from a clean checkout", "start": "9:35", "end": "9:45", "result": "independent", "issues": "None"},
+    {"task": 2, "name": "Generate and replay simulated occupancy data", "start": "9:48", "end": "9:50", "result": "independent", "issues": "None"},
+    {"task": 3, "name": "Update a pilot-area eligibility rule and confirm its effect", "start": "9:50", "end": "9:58", "result": "independent", "issues": "Two files with the same name parking_rules.json appeared locally; one seemed redundant."},
+    {"task": 4, "name": "Run the documented test command", "start": "9:59", "end": "10:16", "result": "independent", "issues": "Suggested putting the expected-failure explanation directly under task 4 and reminding the user to open a new terminal and activate the environment before running the tests. Passed/failed counts were not written on the form."},
+    {"task": 5, "name": "Switch to the historical baseline and exercise the unavailable-data fallback", "start": "10:17", "end": "10:23", "result": "independent", "issues": "None"}
+  ]
+}

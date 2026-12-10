@@ -2,10 +2,11 @@
 
 Each test corresponds to one need-to-requirement acceptance criterion. The
 Chapter 3 placeholders were replaced on 2026-11-26 where the criterion can be
-checked by the product or by inspecting repository records. Five placeholders
-stay red because their criteria need people or a real pilot (SR-01, SR-06, and
-the user studies of SR-09, SR-11 and SR-15); SPEC.md "Verification Methods"
-says how each is verified instead.
+checked by the product or by inspecting repository records. One placeholder
+stays red because its criterion needs a real pilot (SR-01); SPEC.md
+"Verification Methods" says how it would be verified. The SR-09, SR-11 and
+SR-15 user studies and the SR-06 handoff were run on 2026-12-09; their tests
+read the stored records in docs/verification/ch14/.
 
 Fixed dates are in simulated weeks 11-12 (2026-11-02 to 2026-11-15), inside the
 confirmed rule table's dates and outside the holdout weeks 13-15. The SR-14
@@ -15,6 +16,7 @@ holdout result is read from its stored record; the holdout is never rerun.
 import csv
 import json
 import re
+import statistics
 import threading
 import time
 from datetime import datetime, timedelta, timezone
@@ -189,7 +191,9 @@ def assert_no_older_observation_is_current(results):
 # ------------------------------------------------------------------ SN-01
 
 def test_SN01_SR01_mobility_value_against_static_baseline():
-    assert False, "SR-01: pilot comparison and search-time improvement not implemented"
+    assert False, ("SR-01: not run. The matched baseline/pilot search-time comparison needs "
+                   "real drivers on real parking tasks, outside the simulated pilot (SPEC.md, "
+                   "Verification Methods)")
 
 
 # ------------------------------------------------------------------ SN-02
@@ -326,7 +330,16 @@ def test_SN03_SR05_requirements_baseline_is_traceable():
 # ------------------------------------------------------------------ SN-04
 
 def test_SN04_SR06_handoff_tasks_complete_without_author_help():
-    assert False, "SR-06: five-task independent handoff not implemented"
+    """SR-06 (Demonstration): someone who did not author the handoff
+    instructions completes all five core tasks from the documentation without
+    author help (target 5/5). Reads the signed 2026-12-09 handoff record."""
+    record = json.loads((ROOT / "docs" / "verification" / "ch14" / "sr06-handoff" / "record.json")
+                        .read_text(encoding="utf-8"))
+    assert record["runner_is_author"] is False
+    assert record["runner"] not in {"Katherine Xing"}
+    tasks = {task["task"]: task["result"] for task in record["tasks"]}
+    assert sorted(tasks) == [1, 2, 3, 4, 5]
+    assert all(result == "independent" for result in tasks.values()), tasks
 
 
 def test_SN04_SR07_each_pilot_activity_has_an_owner():
@@ -464,16 +477,59 @@ def test_SN07_SR08_drivers_see_fresh_parking_status():
     assert "setInterval(refreshLive, REFRESH_MS)" in page()
 
 
+USER_STUDIES = ROOT / "docs" / "verification" / "ch14" / "user-studies"
+
+
+def user_study(study: str) -> tuple[dict, dict]:
+    """Responses of one user study, scored against the answer key:
+    {participant: {item: (answer, correct, seconds)}} and the key itself."""
+    key = json.loads((USER_STUDIES / "answer-key.json").read_text(encoding="utf-8"))[study]
+    scored: dict = {}
+    with (USER_STUDIES / "responses.csv").open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if row["study"] == study:
+                seconds = float(row["seconds"]) if row["seconds"] else None
+                scored.setdefault(row["participant"], {})[row["item"]] = (
+                    row["answer"], row["answer"] == key[row["item"]], seconds)
+    for answers in scored.values():
+        assert set(answers) == set(key), answers
+    return scored, key
+
+
 def test_SN07_SR09_drivers_recognize_stale_status():
-    assert False, "SR-09: driver stale-information recognition not evaluated"
+    """SR-09 (Analysis, user recognition): at least 9 of 10 test users judge
+    all four screens correctly, two stale and two fresh."""
+    scored, key = user_study("SR-09")
+    assert len(scored) == 10
+    assert sorted(set(key.values())) == ["不能，数据已经过期", "能，数据是最新的"]
+    recognized = [p for p, answers in scored.items() if all(ok for _, ok, _ in answers.values())]
+    assert len(recognized) >= 9, recognized
 
 
 def test_SN07_SR11_drivers_interpret_parking_information():
-    assert False, "SR-11: usability task success not evaluated"
+    """SR-11 (Analysis): at least 10 users attempt the five agreed tasks
+    (availability, forecast uncertainty, eligibility, freshness); at least 85%
+    of all attempts match the answer key, and each task's median time is at
+    most 60 s. Every participant who took part is counted."""
+    scored, key = user_study("SR-11")
+    assert len(scored) >= 10
+    attempts = [ok for answers in scored.values() for _, ok, _ in answers.values()]
+    assert len(attempts) == 5 * len(scored)
+    assert sum(attempts) >= 0.85 * len(attempts), sum(attempts)
+    for task in key:
+        times = [answers[task][2] for answers in scored.values()]
+        assert None not in times, task
+        assert statistics.median(times) <= 60, (task, statistics.median(times))
 
 
 def test_SN07_SR15_drivers_understand_recommendation_reasons():
-    assert False, "SR-15: explanation comprehension not evaluated"
+    """SR-15 (Analysis, user comprehension): in the two agreed scenarios
+    (forecast-based ranking and the no-forecast fallback), at least 85% of 20
+    user explanations give the reason the ranking logic actually used."""
+    scored, _ = user_study("SR-15")
+    explanations = [ok for answers in scored.values() for _, ok, _ in answers.values()]
+    assert len(explanations) == 20
+    assert sum(explanations) >= 0.85 * len(explanations), sum(explanations)
 
 
 # ------------------------------------------------------------------ SN-08
