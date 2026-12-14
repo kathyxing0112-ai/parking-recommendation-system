@@ -9,6 +9,10 @@
 
 ## Coding Assistants
 
-- Katherine Xing: Claude, codex
-- Bochao Liang: Claude, codex
-- Xichen Wang: Claude, codex
+- Katherine Xing: Claude, Codex, ChatGPT
+- Bochao Liang: Claude, Codex
+- Xichen Wang: Claude, Codex
+
+Versions changed during the semester, so no single version is listed here. The
+tool and model behind each generation are recorded with it in
+`docs/prompt-log.md`.

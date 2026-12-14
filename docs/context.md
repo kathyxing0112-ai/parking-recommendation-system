@@ -44,7 +44,7 @@ The system provides decision support only.
   - Ranked parking recommendations
   - Expected parking availability
   - Supporting parking information
-- Interface form: Web-based user input and displayed recommendations
+- Interface form: Web page (`web/index.html`) served by `web_app.py` over local HTTP, and a terminal version (`app.py`)
 
 ### X.C.2 Parking Availability Data Sources
 
@@ -55,7 +55,7 @@ The system provides decision support only.
   - Historical parking information, when available
 - Information leaving the SoI:
   - Parking-data request, if required by the data source
-- Interface form: Not yet specified in the current model or report
+- Interface form: In the pilot, a seeded simulator in the same process (`parking_availability_data_sources/`), read through `parking_data_access/`. Record shapes: `contracts/api-v1.yaml` E-03 and E-07
 - Interface name: Parking Availability Data Interface
 
 ### X.C.3 Contextual Information Sources
@@ -67,7 +67,7 @@ The system provides decision support only.
   - Environmental or trip-related context
 - Information leaving the SoI:
   - Context-data request, if required by the source
-- Interface form: Not yet specified in the current model or report
+- Interface form: In the pilot, CSV files in the repository for walking times, the academic calendar and campus events, and a seeded weather simulation (`contextual_information_sources/`). Record shape: `contracts/api-v1.yaml` E-04
 - Interface name: Context Data Interface
 
 ### X.C.4 Cornell Transportation and Parking Services
@@ -81,7 +81,7 @@ The system provides decision support only.
   - Relevant operational information
 - Information leaving the SoI:
   - Policy-information request, if required by the source
-- Interface form: Not yet specified in the current model or report
+- Interface form: In the pilot, the team's rule table `cornell_transportation_and_parking_services/parking_rules.json`, which is not Cornell policy. Record shape: `contracts/api-v1.yaml` E-12
 - Interface name: Parking Policy Interface
 
 ### X.C.5 Cloud and Network Infrastructure
@@ -93,7 +93,7 @@ The system provides decision support only.
   - Network communication
   - Technical infrastructure services
   - Supporting system data
-- Interface form: Cloud and network services; specific technology is not yet defined
+- Interface form: None in the pilot. The product runs on one machine; hosting is still an open decision (DEC.1, ADR-0005)
 - Interface name: Hosting and Network Interface
 
 ### ENV.C.1 Cornell Campus Parking Environment
@@ -114,4 +114,9 @@ The system boundary focuses on functions directly responsible for providing park
 
 ## Current Interface Limitations
 
-The current system model identifies the logical information crossing each boundary, but it does not yet define the detailed technical interface formats for all external sources. Items such as API protocols, JSON schemas, authentication methods, update frequencies, and error behavior will be specified in later system-development activities.
+Updated 2026-12-14 to the final build. The interface forms above are those of
+the local pilot, which uses simulated or team-made data only. No live Cornell
+system is connected, so protocols, authentication and update agreements with
+real data owners are not defined. `docs/data-sources.md` records the owner and
+permission for each source, and `docs/integration/interface-verification.md`
+records the interface checks.

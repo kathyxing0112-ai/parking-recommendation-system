@@ -3,12 +3,12 @@
 # Needs and Acceptance Criteria
 
 **Product:** Cornell Smart Parking Availability and Recommendation System  
-**Specification status:** Draft for team review, based on *Stakeholder Needs Analysis and Requirements Definition*, SYSEN 5151 Team 26, October 2026.  
-**Scope:** Three pilot parking areas using explicitly labeled simulated occupancy data. This specification defines intended behavior and evaluation methods; it does not claim that the behavior has been implemented or that simulated outcomes demonstrate real-world parking performance.
+**Specification status:** Final for the simulated pilot (2026-12-14), based on *Stakeholder Needs Analysis and Requirements Definition*, SYSEN 5151 Team 26, October 2026.  
+**Scope:** Three pilot parking areas using explicitly labeled simulated occupancy data. This specification defines the required behavior and how it is evaluated. Results are in `docs/verification/ch14/`. Simulated outcomes do not demonstrate real-world parking performance.
 
 The need and requirement identifiers below match the report: eight effective needs (SN-01–SN-08), fifteen distinct stakeholder requirements (SR-01–SR-15), and nineteen need-to-requirement trace relationships. When an SR supports multiple needs, the same underlying behavior and evidence are used for both traces.
 
-## SN-01 — Campus Mobility Value
+## SN-01 — Mobility Value
 
 **Stakeholder:** Administration / Project Sponsor  
 **Need:** “We need evidence that the system provides measurable value for campus mobility.”  
@@ -20,7 +20,7 @@ The need and requirement identifiers below match the report: eight effective nee
 
 **Preliminary MOE:** Percentage reduction in median parking-search time against the static-information baseline. **Evidence:** matched-task records, baseline and pilot medians, calculation, and sponsor review.
 
-## SN-02 — Data Governance and Security
+## SN-02 — Data Governance and Policy
 
 **Stakeholder:** Administration / Project Sponsor  
 **Need:** “We need data governance, cybersecurity, privacy, and applicable university policy concerns to be addressed.”  
@@ -45,7 +45,7 @@ The need and requirement identifiers below match the report: eight effective nee
 - **SR-05:** A versioned Innoslate stakeholder-requirements baseline and a versioned `SPEC.md` identify every requirement's source need and verification method. Every pull request that changes a requirement reviews these traces and criteria; ambiguities that block the proposed change are resolved before merge. The team retains the reviewed versions and decisions.
 
 **Preliminary MOE:** Count of development decisions blocked by unresolved requirement ambiguity or missing requirement information during reviews of requirement-changing pull requests; target: **zero** requirement-changing pull requests merged while a blocking ambiguity remains unresolved. **Evidence:** baseline versions, pull-request reviews, and resolution records.
-## SN-04 — System Maintainability and Handoff
+## SN-04 — Maintainability and Handoff
 
 **Stakeholder:** Project Development & Operations Team  
 **Need:** “We need a maintainable system with clear testing, deployment, handoff, and maintenance responsibilities.”  
@@ -58,7 +58,7 @@ The need and requirement identifiers below match the report: eight effective nee
 
 **Preliminary MOEs:** Percentage of agreed handoff tasks completed independently, target **5/5** (SR-06); count of pilot activities delayed because no responsible owner can be identified, target **zero** (SR-07). **Evidence:** checklist, independent task record, and dated responsibility matrix.
 
-## SN-05 — Reliable and Current Parking Information
+## SN-05 — Accurate and Current Parking Information
 
 **Stakeholder:** Cornell Transportation & Parking Services  
 **Need:** “We need parking information used by the system to be reliable and sufficiently current to support parking decisions.”  
@@ -71,7 +71,7 @@ The need and requirement identifiers below match the report: eight effective nee
 
 **Preliminary MOEs:** Percentage of simulated decisions supported by observations within the 120-second freshness limit (SR-08); percentage of users correctly identifying stale information (SR-09). **Evidence:** update/observation timestamps, interruption cases, interface captures, and user responses. SR-08 and SR-09 also support SN-07 through the same checks.
 
-## SN-06 — Parking Policy and Operations Compliance
+## SN-06 — Parking Policy and Eligibility
 
 **Stakeholder:** Cornell Transportation & Parking Services  
 **Need:** “We need recommendations to remain consistent with Cornell parking rules, permit eligibility, and operating policies.”  
@@ -83,7 +83,7 @@ The need and requirement identifiers below match the report: eight effective nee
 
 **Preliminary MOE:** Percentage of evaluated returned options consistent with confirmed rules and declared eligibility. **Evidence:** rule-table version, scenario inputs, expected outcomes, and returned results. SR-10 also supports SN-08 through the same check.
 
-## SN-07 — Clear and Reliable Parking Information
+## SN-07 — Usable Parking Information
 
 **Stakeholders:** Students, Faculty, Staff  
 **Need:** “We need clear, easy-to-use, and sufficiently current parking information to support our travel decisions.”  
@@ -109,7 +109,7 @@ The need and requirement identifiers below match the report: eight effective nee
 - **SR-10:** Before ranking, exclude options that violate confirmed permit, accessibility, closure, or time rules for the trip. Every returned option passes the **100% rule-consistency** check specified under SN-06; an option whose eligibility is not resolved by a confirmed rule is not asserted as eligible.
 - **SR-12:** The confirmed trip request is represented by **six fields**: destination; arrival time; departure time; vehicle category; declared eligibility; and access needs. For known requests, every recorded field matches the user's confirmation. Missing required fields or invalid values block the recommendation until corrected.
 - **SR-13:** Rank only eligible areas. When at least two eligible areas exist, return the approved ranking's first and second options as primary and backup. The initial ranking weights are **40% walking time, 40% arrival-time availability, and 20% forecast uncertainty**, with higher scores for shorter walks, greater availability, and lower uncertainty. If any eligible area lacks a supported forecast, rank all eligible areas by walking time alone, and the explanation states that forecasts are unavailable. Do not imply that spaces are reserved or guaranteed. In **30 valid local demonstration requests** with at least two eligible areas, display the two options within **5 seconds** of receiving the complete confirmed request. With one eligible area, show one option; with none, state that no confirmed eligible option is available. When valid forecasts exist for all candidates, score each area as S = 0.40W + 0.40A + 0.20Q, where W = (w_max − w)/(w_max − w_min) for walking time w (W = 1 when all walking times are equal), A = F/C for forecast available spaces F and capacity C, and Q = 1 − (U − L)/C for the 80% prediction interval [L, U]. Inputs must satisfy C > 0, 0 ≤ F ≤ C, and 0 ≤ L ≤ U ≤ C. Round scores half-up to six decimals and rank by descending S, then ascending walking time, then area ID. If any forecast or interval is invalid, use the labeled fallback ordered by ascending walking time, then area ID. Freeze these scoring and tie-break rules before evaluation.
-- **SR-14:** Provide a forecast only for an area with an observation no more than **120 seconds** old, a valid timestamp, positive capacity, confirmed applicable rules, and all required features; recheck freshness before display, withhold an unsupported forecast, and apply the SR-13 fallback. Exclude future observed data. Forecast available-space counts and 80% prediction intervals for arrivals **0–72 hours ahead**. For lead times shorter than the cutoff **T_c**, use the selected model at 0, 15, 30, 45 and 60 minutes and then hourly up to T_c, linearly interpolating the estimate and its interval bounds between the two adjacent grid points without extrapolating; between the last model grid point below T_c and T_c, interpolate toward the baseline value at T_c. For lead times from T_c to 72 hours, use the area/day/time-slot historical baseline for the arrival's time slot. The captured arrival time is not shifted to a grid point. Train the model on simulated weeks **1–10** and build the area/day/time-slot median baseline from the same weeks. Set T_c on validation weeks **11–12** as the shortest grid lead time at which the model's validation MAE (in spaces) exceeds the baseline's; ties favor the baseline. Freeze the approach and T_c, and evaluate once on held-out simulated weeks **13–15**: holdout MAE no higher than the baseline's on identical cases, and the stated **80% prediction interval** covering observations in **75%–85%** of cases. Preselect **100 holdout trips**, submitted and arriving within weeks 13–15, **20 in each lead-time band** (0–1 h, 1–6 h, 6–24 h, 24–48 h, 48–72 h); the preliminary target is **at least 85** primary options with an available permitted space at arrival. Report any field observations separately. If neither model nor baseline has valid inputs, display no forecast.
+- **SR-14:** Provide a forecast only for an area with an observation no more than **120 seconds** old, a valid timestamp, positive capacity, confirmed applicable rules, and all required features; recheck freshness before display, withhold an unsupported forecast, and apply the SR-13 fallback. Exclude future observed data. Forecast available-space counts and 80% prediction intervals for arrivals **0–72 hours ahead**. For lead times shorter than the cutoff **T_c**, use the selected model at 0, 15, 30, 45 and 60 minutes and then hourly up to T_c, linearly interpolating the estimate and its interval bounds between the two adjacent grid points without extrapolating; between the last model grid point below T_c and T_c, interpolate toward the baseline value at T_c. For lead times from T_c to 72 hours, use the area/day/time-slot historical baseline for the arrival's time slot. The captured arrival time is not shifted to a grid point. Train the model on simulated weeks **1–10** and build the area/day/time-slot median baseline from the same weeks. Set T_c on validation weeks **11–12** as the shortest grid lead time at which the model's validation MAE (in spaces) exceeds the baseline's; ties favor the baseline. The frozen value is **T_c = 3 h**, read without the one event window in those weeks (ADR-0004). Freeze the approach and T_c, and evaluate once on held-out simulated weeks **13–15**: holdout MAE no higher than the baseline's on identical cases, and the stated **80% prediction interval** covering observations in **75%–85%** of cases. Preselect **100 holdout trips**, submitted and arriving within weeks 13–15, **20 in each lead-time band** (0–1 h, 1–6 h, 6–24 h, 24–48 h, 48–72 h); the preliminary target is **at least 85** primary options with an available permitted space at arrival. Report any field observations separately. If neither model nor baseline has valid inputs, display no forecast.
 - **SR-15:** Every returned option includes the ranking-basis explanation specified under SN-07. Explanations are checked against the factors and data actually used; in the agreed scenarios, at least **85% of 20 assessed user responses** correctly explain the recommendation. No explanation asserts confirmed availability, eligibility, or a forecast when supporting data are absent.
 
 **Preliminary MOEs:** Policy-consistent returned options (SR-10); correctly captured confirmed trip requests (SR-12); percentage of assessed trips with a suitable primary or backup option, preliminary target **at least 90%** with simulated and real-world findings reported separately (SR-13); percentage of simulated forecast-supported trips whose top option has space at arrival, preliminary target **at least 85%** (SR-14); correctly understood ranking explanations (SR-15). **Evidence:** confirmation and structured-request records, rule checks, ranked outputs, timings, holdout results, and explanation responses.
@@ -127,20 +127,20 @@ Methods follow the Lab Manual Chapter 14 list (Inspection, Analysis, Demonstrati
 | SR-03 | SN-02 | Test | `test_SN02_SR03`, `test_FR_1_4_5` |
 | SR-04 | SN-02 | Inspection; Test | Data-store inspection and A6 expiry cases, `test_SN02_SR04` |
 | SR-05 | SN-03 | Inspection | This table; pull-request reviews of requirement changes; `test_SN03_SR05` |
-| SR-06 | SN-04 | Demonstration | Independent five-task handoff record, run with the clean-machine build (issue #15) |
+| SR-06 | SN-04 | Demonstration | Independent five-task handoff record, `docs/verification/ch14/sr06-handoff/`; `test_SN04_SR06` |
 | SR-07 | SN-04 | Inspection | Responsibility matrix under SR-07; `test_SN04_SR07` |
 | SR-08 | SN-05, SN-07 | Test; Analysis | Freshness cases and the 95% decision-set rate, `test_SN05_SR08`, `test_SN07_SR08` |
-| SR-09 | SN-05, SN-07 | Test; Analysis (user recognition) | Boundary and interruption cases, `test_SN05_SR09`; 10-user recognition responses |
+| SR-09 | SN-05, SN-07 | Test; Analysis (user recognition) | Boundary and interruption cases, `test_SN05_SR09`; 10-user recognition responses, `docs/verification/ch14/user-studies/` |
 | SR-10 | SN-06, SN-08 | Test | Rule cases, `test_SN06_SR10`, `test_SN08_SR10` |
-| SR-11 | SN-07 | Analysis | 10-user task responses and times against the answer key |
+| SR-11 | SN-07 | Analysis | User task responses and times against the answer key, `docs/verification/ch14/user-studies/`; `test_SN07_SR11` |
 | SR-12 | SN-08 | Test | `test_SN08_SR12` |
 | SR-13 | SN-08 | Test | 30 timed requests, scoring and fallback cases, `test_SN08_SR13`; browser display timing, `docs/measurements/2026-11-15/display/summary.md` |
 | SR-14 | SN-08 | Test; Analysis | Validity cases and the single holdout record, `test_SN08_SR14` |
-| SR-15 | SN-07, SN-08 | Test; Analysis (user comprehension) | Explanation checks, `test_SN08_SR15`; 20 user explanations against the answer key |
+| SR-15 | SN-07, SN-08 | Test; Analysis (user comprehension) | Explanation checks, `test_SN08_SR15`; 20 user explanations against the answer key, `docs/verification/ch14/user-studies/` |
 
 # Data Contract
 
-**Status:** Draft for team review. This contract covers the three pilot parking areas and the initial six-field trip request. Occupancy and training examples below are simulated; example counts and rules do not represent confirmed Cornell inventory or policy.
+**Status:** Final for the simulated pilot (2026-12-14). This contract covers the three pilot parking areas and the six-field trip request. All occupancy, counts and training data are simulated; counts and rules do not represent Cornell inventory or policy.
 
 ## Common rules
 
@@ -157,8 +157,8 @@ One event reports the observed state of one physical space. The initial pilot si
 
 ```json
 {
-  "space_id": "L1-A-023",
-  "lot_id": "L1",
+  "space_id": "L1-O-023",
+  "lot_id": "LOT-1",
   "zone": "permit_O",
   "status": "occupied",
   "timestamp": "2026-10-02T10:47:15-04:00"
@@ -177,47 +177,47 @@ For each space, the latest valid event at or before the decision time determines
 
 ## 2. Fifteen-minute modeling table
 
-Use one row per `lot_id`, 15-minute `as_of_timestamp`, and forecast horizon. Aggregate the simulated sensor stream into observed lot occupancy; record the aggregation method and missing-space coverage. The following values are illustrative, not observed Cornell data.
+The stored series `data/simulated/occupancy_15min.csv` has one row per `lot_id` and 15-minute `as_of_timestamp`, with occupancy counted from the simulated sensor events (`scripts/build_modeling_table.py`). The forecasting code derives the lead time, the look-back features and the target from this series, so they are not stored columns. The following values are illustrative, not observed Cornell data.
 
 | Field                                               | Type / example                    | Meaning                                                      |
 | --------------------------------------------------- | --------------------------------- | ------------------------------------------------------------ |
-| `lot_id`, `as_of_timestamp`                         | `L1`, `2026-10-02T10:45:00-04:00` | Pilot lot and the feature cutoff time.                       |
-| `horizon_minutes`                                   | `15`                              | Forecast horizon (lead time) in minutes, 15 up to 4,320 (72 hours); the grid is set with the forecast design (SR-14). The 0-minute value is the current observation. |
+| `lot_id`, `as_of_timestamp`                         | `LOT-1`, `2026-10-02T10:45:00-04:00` | Pilot lot and the feature cutoff time.                       |
+| `lead` (derived)                                    | `15`                              | Forecast lead time in minutes. The model is used at 15, 30, 45, 60 and 120 minutes; the 0-minute value is the current observation. From 3 hours to 72 hours the baseline is used (SR-14). |
 | `occupied`, `capacity`, `occupancy_rate`            | `182`, `200`, `0.91`              | Occupancy known at the cutoff; `occupancy_rate = occupied / capacity`. Validate `0 <= occupied <= capacity` and `capacity > 0`. |
-| `day_of_week`, `time_of_day`, `semester_week`       | `4`, `10:45`, `6`                 | Calendar features defined from the cutoff time; document weekday numbering and semester calendar. |
-| `is_class_day`, `is_break`, `event_flag`            | `1`, `0`, `0`                     | Context known by the cutoff from the approved calendar/event source. |
+| `day_of_week`, `time_of_day`, `sim_week`, `split`   | `4`, `10:45`, `6`, `train`        | Local weekday (0 = Monday) and time at the cutoff; simulated week 1–15, counted from Monday 2026-08-24, and its data split. |
+| `is_class_day`, `is_break`, `is_weekend`, `event_flag` | `1`, `0`, `0`, `0`             | Context known by the cutoff from the approved calendar/event source. |
 | `temp_c`, `precipitation_probability`, `snow_flag`  | `12.0`, `0.2`, `0`                | Weather values or forecasts available by the cutoff; record source and issue time. |
-| `lag_15`, `lag_30`, `lag_60`, `same_time_last_week` | `0.88`, `0.84`, `0.75`, `0.90`    | Historical occupancy rates measured strictly before the cutoff. |
-| `rolling_mean_1h`                                   | `0.85`                            | Mean of available historical occupancy rates in the preceding hour; document the window and missing-value rule. |
-| `target_occupancy_rate`                             | `0.93`                            | Actual simulated occupancy rate at `as_of_timestamp + horizon_minutes`; **training/evaluation label only**, never an inference input. |
+| `lag_15`, `lag_30`, `lag_60`, `same_time_last_week` (derived) | `0.88`, `0.84`, `0.75`, `0.90`    | Historical occupancy rates measured strictly before the cutoff. |
+| `rolling_mean_1h` (derived)                         | `0.85`                            | Mean of available historical occupancy rates in the preceding hour; the mean of the four 15-minute values before the cutoff. If one is missing, the baseline is used. |
+| Target occupancy rate (derived)                     | `0.93`                            | Actual simulated occupancy rate at `as_of_timestamp` plus the lead time; **training/evaluation label only**, never an inference input. |
 
-Feature generation must use only information available at the cutoff. Do not use later sensor events, observed future weather, or future labels as predictors. If required history or a required feature is absent, use the area/day/time-slot baseline; if the baseline also lacks valid inputs, mark the forecast unsupported rather than inventing input data (SR-14). Train on simulated weeks **1–10**, select the model or historical time-slot baseline using MAE on weeks **11–12**, and evaluate the selected approach once on held-out weeks **13–15**. Preserve the simulator configuration and split boundaries so results can be reproduced.
+Feature generation must use only information available at the cutoff. Do not use later sensor events, observed future weather, or future labels as predictors. If required history or a required feature is absent, use the area/day/time-slot baseline; if the baseline also lacks valid inputs, mark the forecast unsupported rather than inventing input data (SR-14). Train on simulated weeks **1–10**, choose between the model and the historical time-slot baseline for each lead time using MAE on weeks **11–12** (this sets T_c), and evaluate the selected approach once on held-out weeks **13–15**. `estimate_arrival_time_availability/model/manifest.json` lists every model feature and setting. Preserve the simulator configuration and split boundaries so results can be reproduced.
 
 ## 3. Pilot lot and space metadata
 
-Maintain a dated inventory for exactly the three selected pilot lots. Identifiers, coordinates, capacities, and restrictions below are **schema examples only**; replace them with confirmed values or clearly labeled simulator assumptions before evaluation.
+Maintain a dated inventory for exactly the three selected pilot lots. The lots are LOT-1 Hoy Road Garage, LOT-2 Peterson Lot and LOT-3 Robert Purcell Community Center Parking Lot (`parking_availability_data_sources/`). Names are public; coordinates and capacities are **simulator assumptions**, labeled by `source_type`.
 
 ```json
 {
-  "lot_id": "L1",
-  "name": "Example pilot lot",
-  "latitude": 42.44,
-  "longitude": -76.48,
+  "lot_id": "LOT-1",
+  "name": "Hoy Road Garage",
+  "latitude": 42.4440,
+  "longitude": -76.4820,
   "capacity_by_zone": {
     "permit_O": 150,
     "visitor": 40,
     "accessible": 10
   },
   "source_type": "simulated_inventory",
-  "reviewed_at": "2026-10-02T09:00:00-04:00"
+  "reviewed_at": "2026-10-28T09:00:00-04:00"
 }
 ```
 
-`capacity_by_zone` counts **distinct physical spaces**; a space appears in exactly one zone so the sum is the lot's physical capacity. Accessibility and permit eligibility are determined by the rule table and may require more than the zone name. The space inventory maps each `space_id` to one `lot_id` and `zone`; its counts must reconcile with `capacity_by_zone`. Coordinates support walking-distance estimates; state the routing or distance assumption used.
+`capacity_by_zone` counts **distinct physical spaces**; a space appears in exactly one zone so the sum is the lot's physical capacity. Accessibility and permit eligibility are determined by the rule table and may require more than the zone name. The space inventory maps each `space_id` to one `lot_id` and `zone`; its counts must reconcile with `capacity_by_zone`. Walking times come from `contextual_information_sources/walking_times.csv` (Google Maps walking directions, whole minutes), not from the coordinates.
 
 ## 4. Versioned parking-rule table
 
-Represent each confirmed rule as a dated record for a lot or zone, eligibility class, and time window. The table decides whether an option may be returned for the **entire requested parking interval**.
+Represent each confirmed rule as a dated record for a lot or zone, eligibility class, and time window. The table decides whether an option may be returned for the **entire requested parking interval**. The pilot uses `cornell_transportation_and_parking_services/parking_rules.json`, version `confirmed-2026-11-03`.
 
 | Field                                                | Required meaning                                             |
 | ---------------------------------------------------- | ------------------------------------------------------------ |
@@ -248,11 +248,11 @@ Both interfaces produce the **same six-field structured request**. A chatbot may
 
 | Field                  | Type and validation                                         |
 | ---------------------- | ----------------------------------------------------------- |
-| `destination`          | Required supported destination name or identifier; resolve it to a known location for walking-distance calculation. |
+| `destination`          | Required supported destination name or identifier; it must be one of the buildings in `walking_times.csv`. |
 | `arrival_time`         | Required offset-aware ISO 8601 timestamp with a calendar date; must be no earlier than the request time and no more than 72 hours after it, inclusive. |
 | `departure_time`       | Required offset-aware ISO 8601 timestamp; must be later than `arrival_time`. Test rules across the full interval. |
-| `vehicle_category`     | Required value from the approved vehicle-category list. A category alone does not establish a vehicle's height. |
-| `declared_eligibility` | Required confirmed permit/visitor eligibility value. If unknown, request clarification. |
+| `vehicle_category`     | Required: `sedan`, `suv` or `van`. A category alone does not establish a vehicle's height. |
+| `declared_eligibility` | Required: `permit_O` or `visitor`. If unknown, request clarification. |
 | `access_needs`         | Required boolean indicating whether accessible parking is requested; any required credential or policy condition must still be confirmed by the rules. |
 
 Missing or invalid required values block recommendations until corrected. The interface shows the six interpreted values for user confirmation. A trip request concerns one vehicle; this version does not allocate multiple vehicles as a group. Planning a trip more than 72 hours ahead is outside this version; the team agreed the 72-hour window on 2026-11-17 (it replaced the 60-minute limit kept on 2026-11-03).

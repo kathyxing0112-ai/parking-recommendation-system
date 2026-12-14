@@ -31,7 +31,7 @@ All data is simulated (seed 5151, 15 weeks). Every option was trained on weeks
 
 ## Criteria
 
-Five criteria differ between the options (X4 §3; the weights are proposed and await team approval):
+Five criteria differ between the options (X4 §3):
 
 | Criterion | Measure | Weight |
 |---|---|---|

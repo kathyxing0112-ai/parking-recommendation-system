@@ -2,9 +2,8 @@
 
 ## Status
 
-Proposed for team review (Chapter 13, task K6, 2026-12-06). The model updates
-in the last column of each table are proposals for Bochao Liang (B4). The team
-confirms them before they are made.
+Accepted (PR #26, merged 2026-12-07). Bochao Liang updated the model on
+2026-12-07 for items 1–4, 6, 7 and 10. See "Current status" below.
 
 Revised 2026-12-07 after Bochao Liang's review in PR #26, checked against the
 2026-12-07 export: item 6 now names the INT-8 action CH13.B3.6b, item 8 cites
@@ -38,7 +37,28 @@ by team decision and are recorded here rather than resolved.
 A change to a flow's fields still starts in the model and then in
 `contracts/api-v1.yaml` (ADR-0003). This ADR does not edit the contract.
 
-## Divergences still open in the model
+## Current status
+
+Checked against the final Innoslate export of 2026-12-14
+(`5151 Team Project (11).xml`).
+
+| Item | Status | Where the model now says it |
+|---|---|---|
+| 1. A2 direct reads | Reconciled | A2 (264229) |
+| 2. DEC.2 decided | Reconciled | DEC.2 (319067), ALT-F2 (319072), ALT-F2.1 (319077) |
+| 3. Forecast guard | Reconciled | C.0 (183860) |
+| 4. Recommendation fields | Model reconciled. `ParkingRecommendation` in `contracts/api-v1.yaml` still lists only the four required fields: **open** | E-21 (222138) |
+| 5. SR-15 eligibility basis | **Open** by team decision | I-05 (264257) states the missing field |
+| 6. A5 and A6 without a caller | Reconciled | A6 (264237) |
+| 7. Driver REST interface | Model reconciled. The REST API has no separate contract: **open** | Driver Interaction (183884) |
+| 8. Hosting | **Open** by team decision. The ALT.1 text is refreshed when DEC.1 is decided | DEC.1 (289322), ALT.1 (289324) |
+| 9. INT-2 conduit | Reconciled | 326067 |
+| 10. Value the driver did not state | Reconciled, accepted residual risk | C.1.1 (281092) |
+
+## Divergences found in Chapter 13
+
+The tables below are the Chapter 13 record. "Stale entities" describes the
+model before the 2026-12-07 update.
 
 ### 1. A2 reads history and context directly (ADR-0004)
 
@@ -148,15 +168,17 @@ each now points to this ADR. They were not rewritten.
 - `docs/walking-skeleton.md` says UC.1.12 has no forecast and A4 has no body.
   Both have since been implemented (A2 in PR #16, A4 in PR #20).
 - `docs/route-table.md` lists E6 (the browser page) as reaching A1 and A3. It
-  reaches A1 to A4 through E3.
+  reaches A1 to A4 through E3. Its "As-built status" section, added
+  2026-12-14, lists every row that changed.
 
 ## Consequences
 
-- Until Bochao updates the model, a reader should use this ADR and the B2 table,
-  not the model, for items 1–4, 6, 7 and 10.
+- The model and the build agree on items 1–3, 6, 9 and 10. For items 4, 5, 7
+  and 8, use "Current status" above.
 - B2 column K should cite this ADR for the C.0 row (items 3 and 7) and the A6
   row (item 6), as its draft notes already ask.
-- Items 5 and 8 remain open after Chapter 13.
+- Items 5 and 8, the contract schema in item 4 and the REST contract in item 7
+  remain open for a later version.
 
 ## What Would Change This Decision
 

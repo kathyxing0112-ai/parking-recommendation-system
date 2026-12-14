@@ -14,6 +14,11 @@ author's machine: 323 passed, 5 failed as expected (SR-01, SR-06 and the user
 studies of SR-09, SR-11 and SR-15; see `README.md`). This is not a
 clean-machine result.
 
+> **Note, 2026-12-14:** this is a snapshot of `4be1cda`. Both "Thin" rows
+> (Chapters 2 and 6) have since been closed with dated notes in
+> `docs/walking-skeleton.md` and `docs/route-table.md`, and only SR-01 still
+> fails.
+
 ## 1. Build increments by chapter
 
 Status: **Present** = the increment exists and is tested; **Thin** = it exists

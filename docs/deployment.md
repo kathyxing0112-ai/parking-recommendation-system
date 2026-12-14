@@ -37,7 +37,7 @@ six first-level subsystems. Each one performs exactly one first-level function.
 | C.3 | Recommendation Ranking Subsystem | A3 Rank Parking Options | `rank_parking_options/` | Implemented |
 | C.4 | Driver Presentation Subsystem | A4 Present Parking Recommendations and Status | `present_parking_recommendations_and_status/` | Implemented |
 | C.5 | Access Authorization Subsystem | A5 Authorize Protected Data Operations | `authorize_protected_data_operations/` | Implemented |
-| C.6 | Data Retention Subsystem | A6 Apply Personal Data Retention Rules | `apply_personal_data_retention_rules/` | Implemented (deletion authorized, not yet physical) |
+| C.6 | Data Retention Subsystem | A6 Apply Personal Data Retention Rules | `apply_personal_data_retention_rules/` | Implemented (authorizes deletion; the pilot stores no trip records to delete) |
 
 C.1 is decomposed to the second level:
 

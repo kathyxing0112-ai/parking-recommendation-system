@@ -19,7 +19,7 @@ allocation (report Table 2) and `SPEC.md`. Tests are in
 | A3 | Rank Parking Options | `rank_parking_options/` | 1.4.3 | SR-13, SR-15 | SN-07, SN-08 | `test_FR_1_4_3_ranks_parking_options` | implemented; test passes |
 | A4 | Present Parking Recommendations and Status | `present_parking_recommendations_and_status/` | 1.4.4 | SR-08, SR-09, SR-11, SR-13, SR-15 | SN-05, SN-07, SN-08 | `test_FR_1_4_4_presents_parking_recommendations_and_status` | implemented; test passes |
 | A5 | Authorize Protected Data Operations | `authorize_protected_data_operations/` | 1.4.5 | SR-03 | SN-02 | `test_FR_1_4_5_authorizes_protected_data_operations` | implemented; test passes |
-| A6 | Apply Personal Data Retention Rules | `apply_personal_data_retention_rules/` | 1.4.6 | SR-04 | SN-02 | `test_FR_1_4_6_applies_personal_data_retention_rules` | implemented (deletion authorized, not yet physical); test passes |
+| A6 | Apply Personal Data Retention Rules | `apply_personal_data_retention_rules/` | 1.4.6 | SR-04 | SN-02 | `test_FR_1_4_6_applies_personal_data_retention_rules` | implemented (authorizes deletion; the pilot stores no trip records to delete); test passes |
 
 ## A1 second level
 
@@ -65,9 +65,10 @@ Output Requirements (report Section 3.3).
 - A1–A6 all have bodies. `.github/workflows/tests.yml` covers implemented
   behavior and must stay green; `.github/workflows/requirement-status.yml` runs the full suite and
   stays red until the remaining requirements are met.
-- A6 identifies expired records and authorizes their deletion. Physical
-  deletion from storage arrives with the storage adapter in Chapter 8, so
-  SR-04 is only partly satisfied in this increment.
+- A6 identifies expired records and returns those authorized for deletion.
+  The pilot stores no trip records (team decision, 2026-11-03), so no physical
+  deletion was built and nothing in the product calls A5 or A6. SR-04 is met
+  for the pilot by storing nothing (`docs/trip-record-data.md`).
 - Since Chapter 7 the internal flows between A1–A6 are defined by
   `contracts/api-v1.yaml`, and `tests/test_interface_contract.py` checks each
   module's signature against its generated stub (ADR-0003).

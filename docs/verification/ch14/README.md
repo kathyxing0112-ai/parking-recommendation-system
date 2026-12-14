@@ -40,8 +40,13 @@ and paste `scripts/ch14_browser_loggers.js` into the page console.
 
 `python -m pytest tests/`: **339 passed, 5 failed.** The five failures are the
 placeholders SR-01, SR-06, SR-09 (user part), SR-11 and SR-15 (user part).
-None of them is one of the eight VRs. They are the same five that stay red in
-`requirement-status.yml` on main.
+None of them is one of the eight VRs.
+
+**Since then:** the SR-06 handoff and the SR-09, SR-11 and SR-15 user studies
+were run on 2026-12-09 and merged in PR #33. On main at `591c095` the suite
+gives **347 passed, 1 failed**. Only SR-01 is left, because it needs a real
+pilot. Records: [`user-studies/`](user-studies/README.md) and
+[`sr06-handoff/`](sr06-handoff/README.md).
 
 ## Defects found during verification
 
@@ -87,12 +92,12 @@ Every browser attempt is kept (criteria: report all attempted cases).
 
 ## Non-conformances
 
-The dispositions are proposals for the team to confirm. No requirement or
-criterion was changed.
+The team approved the NC-1 disposition on 2026-12-09: accepted for the
+simulated pilot only. No requirement or criterion was changed.
 
-| ID | VR | Finding | Proposed disposition |
+| ID | VR | Finding | Disposition |
 |---|---|---|---|
-| NC-1 | SR-14, DO-05 | The registered primary check passes (weighted all-day coverage 0.776). Under the unweighted reading of SR-14 ("75%–85% of cases"), coverage is 0.714, below 0.75. The shortfall comes from the historical-baseline part of ALT-F2, used beyond T_c = 3 h (coverage 0.69–0.71), and from break and event days. The LightGBM part (0–3 h) is within 0.75–0.85. See "NC-1 analysis". | **Accept for the pilot.** The scoring scope was registered before the run (d0dbe52) and is not changed. Future version: calibrate the baseline interval as the LightGBM interval already is, and make the baseline aware of breaks and events. |
+| NC-1 | SR-14, DO-05 | The registered primary check passes (weighted all-day coverage 0.776). Under the unweighted reading of SR-14 ("75%–85% of cases"), coverage is 0.714, below 0.75. The shortfall comes from the historical-baseline part of ALT-F2, used beyond T_c = 3 h (coverage 0.69–0.71), and from break and event days. The LightGBM part (0–3 h) is within 0.75–0.85. See "NC-1 analysis". | **Accepted for the simulated pilot only (2026-12-09).** The scoring scope was registered before the run (d0dbe52) and is not changed. Future version: calibrate the baseline interval as the LightGBM interval already is, and make the baseline aware of breaks and events. |
 
 ## NC-1 analysis
 
