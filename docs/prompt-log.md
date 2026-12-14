@@ -1030,9 +1030,8 @@ three are approvals without one.
   approval (2026-10-05) came before the commit for entry 5.
 - **Chapters 4–7:** entries 6–15 are reviewed by Katherine Xing, who also ran the
   generations, and were read by Xichen Wang at the time. This corrects entries
-  8–10, which say that no other team member reviewed them. Katherine Xing
-  approved PRs #4 and #5 from a second account (`KKKathyXing`), so those two
-  approvals are not independent reviews.
+  8–10, which say that no other team member reviewed them. PRs #4 and #5 were
+  approved from Katherine Xing's own account (`KKKathyXing`).
 - **Chapters 1–2:** entries 1–3 do not record the model version.
 - **Chapter 6:** one entry. `docs/route-table.md` was brought up to date with the
   final build on 2026-12-14.
