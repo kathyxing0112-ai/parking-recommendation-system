@@ -89,6 +89,11 @@ with its UC.1 message identifier (`docs/walking-skeleton.md`).
 SR-06 asks a teammate who did not write these steps to complete five tasks
 without help. Record each attempt, its outcome and any gap.
 
+The app from task 1 keeps running in its terminal. Run the commands in tasks 2
+and 4 in a **second terminal**: open a new terminal window or tab, go to the
+repository folder and activate the virtual environment again
+(`source .venv/bin/activate`, or `.venv\Scripts\activate` on Windows).
+
 1. **Start the product from a clean checkout.** Follow "Setting Up From a
    Clean Checkout", then "Running the Application". Done when the home page
    shows the three lots and Plan Your Trip returns two options.
@@ -109,8 +114,10 @@ without help. Record each attempt, its outcome and any gap.
    listed under "Not shown". The table is read on every request, so no restart
    is needed. Undo the change with
    `git checkout -- cornell_transportation_and_parking_services/parking_rules.json`.
-4. **Run the documented test command:** `python -m pytest tests/ -v` (see
-   below for which tests are expected to fail).
+4. **Run the documented test command.** In the second terminal, run
+   `python -m pytest tests/ -v`. Done when the run ends with only the expected
+   failures; [Running the Acceptance Tests](#running-the-acceptance-tests)
+   lists them and says why they fail.
 5. **Switch to the historical baseline and exercise the unavailable-data
    fallback.** Stop the app and restart it with an environment variable:
    - `PARKING_FORECAST=baseline python web_app.py`: every forecast comes from
@@ -124,15 +131,19 @@ without help. Record each attempt, its outcome and any gap.
 
 ## Running the Acceptance Tests
 
+If the app is running, run the tests in a second terminal (see "Handoff
+Tasks" above for how to open one).
+
 ```bash
 python -m pytest tests/ -v
 ```
 
 `tests/test_spec_acceptance.py` contains 19 acceptance tests, one for each
-need-to-requirement trace in `SPEC.md`. 14 call the system or inspect
-repository records and pass. Five stay red on purpose: SR-01, SR-06 and the user
-studies of SR-09, SR-11 and SR-15 need people or a real pilot (SPEC.md,
-"Verification Methods").
+need-to-requirement trace in `SPEC.md`. 18 call the system or inspect
+repository records and pass; four of them read the 2026-12-09 records of the
+SR-09, SR-11 and SR-15 user studies (`docs/verification/ch14/user-studies/`)
+and the SR-06 handoff (`docs/verification/ch14/sr06-handoff/`). One stays red
+on purpose: SR-01 needs a real pilot (SPEC.md, "Verification Methods").
 
 `tests/test_functional_requirements.py` contains one test per system
 functional requirement (1.4.1–1.4.6); all pass. See

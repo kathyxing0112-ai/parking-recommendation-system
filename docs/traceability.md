@@ -58,8 +58,10 @@ Output Requirements (report Section 3.3).
   has no test of its own. It is verified through the 1.4.1–1.4.6
   tests and the acceptance suite `tests/test_spec_acceptance.py`, which runs
   the whole A1–A4 flow since 2026-11-26. Verification of 1.4 is not complete:
-  SR-01, SR-06 and the user studies of SR-09, SR-11 and SR-15 are not run
-  (SPEC.md, "Verification Methods").
+  SR-01 is not run, because its matched search-time comparison needs real
+  parking tasks, outside the simulated pilot (SPEC.md, "Verification
+  Methods"). The SR-06 handoff and the SR-09, SR-11 and SR-15 user studies
+  were run on 2026-12-09 (`docs/verification/ch14/`).
 - A1–A6 all have bodies. `.github/workflows/tests.yml` covers implemented
   behavior and must stay green; `.github/workflows/requirement-status.yml` runs the full suite and
   stays red until the remaining requirements are met.
