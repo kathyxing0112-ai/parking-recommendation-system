@@ -1,6 +1,6 @@
 # Route Table — Endpoint-to-Use-Case Audit
 
-> **Note, 2026-12-06 (Chapter 13, K6):** this file records the Lab 6 audit and is kept as written. E6 now reaches A1 to A4 through E3, not only A1 and A3. See `docs/adr/0005-model-build-divergence.md`.
+> **Note, 2026-12-06 (Chapter 13, K6):** this file records the Lab 6 audit and is kept as written. E6 now reaches A1 to A4 through E3, not only A1 and A3. See `docs/adr/0005-model-build-divergence.md`. The final state of the rows that changed is in [As-built status](#as-built-status-2026-12-14) at the end.
 
 Lab 6 audit (Lab Manual §6.4). This table lists every user-triggered entry point in
 the application and the use case it serves.
@@ -108,3 +108,17 @@ Parking Recommendations is consistent with the model.
 | System-performed UC.1 actions | 12 (report Table 1) | 12. UC.1.10–UC.1.13 are still a single placeholder inside `find_suitable_parking()`. |
 | System actions outside UC.1 | 2 (SYS.1, SYS.2) | 0 entry points; both planned for Chapter 8 |
 | Orphan entry points | 0 allowed | 0 |
+
+## As-built status, 2026-12-14
+
+The tables above are the Lab 6 audit. These rows changed afterwards. The result
+of the audit did not: every entry point serves UC.1 except E7, which is kept as
+a supplementary feature, and there are no orphan entry points.
+
+| Row above | Final state |
+|---|---|
+| E6 `web_app.py`, Plan Your Trip | Reaches A1, A2, A3 and A4 through E3 (Seq #1–#10). Selection (E4) and the pre-arrival recheck (E5) run in the terminal version only. |
+| SYS.1 Authorize Protected Data Operations (A5), "Planned — Chapter 8" | **Implemented and tested, no caller.** The pilot stores no trip records (team decision, 2026-11-03), so there is no protected operation to authorize. |
+| SYS.2 Delete Expired Personal Records (A6), "Planned — Chapter 8" | **Implemented and tested, no caller.** With no stored trip records there is nothing to delete, so no scheduler or physical deletion was built. |
+| UC.1.10–UC.1.13, "a single placeholder" | Implemented: A1.3 (UC.1.10), A1.4 (UC.1.11), A2 (UC.1.12) and A3 (UC.1.13). |
+| `trip_summary`, "to be added" to the contract | Added to `contracts/api-v1.yaml` and recorded in ADR-0003. |

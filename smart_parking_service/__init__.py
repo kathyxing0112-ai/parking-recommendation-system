@@ -39,8 +39,8 @@ REQUIRED_FIELDS = (
 
 PILOT_LOT_IDS = ["LOT-1", "LOT-2", "LOT-3"]
 
-# Provisional values the application gives the model (Model Response Contract).
-# The approved lists are still open (prompt-log 2026-10-04, deferred item 3).
+# Values the application gives the model (SPEC Model Response Contract; the pilot
+# lists are in SPEC Data Contract section 5).
 PROVISIONAL_SUPPORTED_VALUES = {
     "destinations": get_destinations(),  # the buildings in the walking-time table
     "vehicle_categories": ["sedan", "suv", "van"],

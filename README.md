@@ -8,7 +8,40 @@ The system uses these inputs to evaluate eligible parking options, estimate thei
 
 The system provides decision support only. It does not reserve parking spaces or control physical parking operations.
 
+**Team 26, SYSEN 5151, Fall 2026:** Bochao Liang, Xichen Wang and Katherine Xing.
+
+**Product:** a web page that recommends a primary and a backup parking lot for a
+planned trip to campus, with the expected free spaces at arrival and the reasons.
+It is a local pilot on simulated data for three lots.
+
 New to this project? Start with the [handover package](docs/handover.md): install, operation, data dependencies and known limits on one page.
+
+## Repository Map
+
+Each package is named after the model element it implements. The full
+need → requirement → function → module → test trace is in
+[`docs/traceability.md`](docs/traceability.md).
+
+| Directory or file | Model element |
+|---|---|
+| `web_app.py`, `web/`, `app.py`, `cornell_driver_interface/` | Interface to X.C.1 Cornell Driver (web page and terminal) |
+| `smart_parking_service/` | C.0, runs the UC.1 steps in order |
+| `prepare_eligible_parking_information/` | A1 / C.1 Parking Information Subsystem, with one module each for A1.1–A1.4 |
+| `language_model/` | C.1.1 adapter to the local language model (C.1.1.1) |
+| `parking_data_access/` | C.1.2 data access component |
+| `estimate_arrival_time_availability/` | A2 / C.2 Availability Forecasting Subsystem |
+| `rank_parking_options/` | A3 / C.3 Recommendation Ranking Subsystem |
+| `present_parking_recommendations_and_status/` | A4 / C.4 Driver Presentation Subsystem |
+| `authorize_protected_data_operations/` | A5 / C.5 Access Authorization Subsystem (no caller: no trip records are stored) |
+| `apply_personal_data_retention_rules/` | A6 / C.6 Data Retention Subsystem (no caller, same reason) |
+| `parking_availability_data_sources/` | X.C.2, simulated |
+| `contextual_information_sources/` | X.C.3, files and simulated weather |
+| `cornell_transportation_and_parking_services/` | X.C.4, team rule table |
+| `cloud_and_network_infrastructure/` | X.C.5, placeholder (not part of the local pilot) |
+| `contracts/` | Interface contract for the A1–A6 flows |
+| `SPEC.md`, `tests/` | Needs, requirements and their tests |
+| `stage_timing/`, `scripts/`, `data/`, `measurements/` | Timing, forecasting and verification support; no model element |
+| `docs/`, `prompts/` | Decisions, risks, verification records, [user story map](docs/user-story-map.md) and [AI provenance](docs/prompt-log.md) |
 
 ## Setting Up From a Clean Checkout
 

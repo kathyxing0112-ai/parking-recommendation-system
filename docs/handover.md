@@ -154,10 +154,27 @@ Evidence: `tests/test_model_adapter.py`, `docs/model-adapter.md`,
 
 ## 5. Support, maintenance and disposal
 
-The support concept (who maintains the product, routine maintenance, the first
-three likely failures and what to do) and the retirement and disposal concept
-(data, cached model outputs, model files) are in the team report, section
-"Operation, Maintenance, and Disposal Concepts" (X2, Xichen Wang).
+**Maintainer:** Katherine Xing, the repository owner. A later project team can
+take over with this package. The team report, section "Operation, Maintenance and
+Disposal", has the longer version.
+
+**Routine maintenance**
+
+| What | When | What to do |
+|---|---|---|
+| Parking rules | A rule or closure changes | Update `parking_rules.json`, then run the eligibility tests (`tests/test_rule_table.py`, `tests/test_eligibility_filter_independent.py`) |
+| Academic calendar and events | Before each semester | Update the CSV files in `contextual_information_sources/` |
+| Simulated data and forecast model | The simulator, lots, calendar or events change | Rebuild the 15-minute series, retrain with `scripts/train_forecast.py`, and evaluate on new data, not on the used holdout |
+| Ollama and Qwen3 | A version changes | Record it in `docs/environment.md`, then check the natural-language input and the form fallback |
+| Python packages | Before a release | Review `requirements.txt` and run the full test suite |
+
+**First three likely failures**
+
+| Failure | What the system does | What the maintainer does |
+|---|---|---|
+| The language model misreads a trip | Accepts only supported values, and the driver confirms all six fields before any search | Reproduce it with a made-up request, check the adapter and the prompt, add a regression test |
+| Ollama is off or slow | Shows the six-field form; recommendations still work | Check the service, the installed model and the version, then test both inputs again |
+| The parking feed stops | Marks data older than 120 s as out of date, gives no forecast and ranks by walking time | Restore the feed, then confirm that the update time is current |
 
 Points a maintainer needs on day one:
 
@@ -168,9 +185,16 @@ Points a maintainer needs on day one:
 - **Before every merge**, run `python -m pytest tests/`. `tests.yml` in CI must
   stay green. `requirement-status.yml` stays red until the SR-01 placeholder
   requirement is met.
-- **To retire:** stop `web_app.py` and Ollama, and run `ollama rm qwen3:4b`
-  if nothing else uses it. Keep the repository at the final tag, because it
-  holds the verification evidence.
+
+**Retirement and disposal**
+
+| Item | What to do |
+|---|---|
+| Application and SQLite database | Stop `web_app.py`. The database is in memory, so no file is left |
+| Trip records and cached model outputs | None are stored. Delete any saved terminal output or screenshots that show a trip, and check the Ollama logs |
+| Language model | Stop Ollama, and run `ollama rm qwen3:4b` if nothing else uses it |
+| Forecast model files and simulated data | Keep them in the repository at the final tag; delete other local copies |
+| Repository and Innoslate model | Keep the final tag and the final model export, because they hold the verification evidence |
 
 ## 6. Where to find the rest
 
