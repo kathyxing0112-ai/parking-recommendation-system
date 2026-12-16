@@ -120,4 +120,20 @@ and items 6 and 8 of `docs/adr/0005-model-build-divergence.md`.
 - Part A and Part C: K3 integration run on `1ebfdc5`
   (`docs/integration/interface-verification.md`), and a walkthrough of Parts A
   and B on this branch on 2026-12-06 with Ollama 0.40.13 and `qwen3:4b`.
-- Still to do: a run of this script on the final merged revision.
+- Final run: Katherine Xing, 2026-12-16, about 1:20-1:35 am, on macOS with
+  Python 3.13 and `qwen3:4b`, on the code of main `6c42e13`. The browser steps
+  and the tests ran from `ebb77b4`, whose files are identical to `6c42e13`.
+  - Part A, A1-A4: the message for Duffield Hall was read with all six values
+    correct. Hoy Road Garage was primary, Peterson Lot backup, and Robert
+    Purcell Community Center Parking Lot not eligible. A5 was not repeated.
+  - Part B: the form gave the same three outcomes for Upson Hall. The model was
+    running, so the optional fallback message in B1 was not shown.
+  - No forecast: started with `PARKING_FORECAST=none`, the page showed
+    "No forecast" and ranked the two lots by walking time.
+  - Part C: the first run stopped after C3 with no options. The model read
+    "in 30 minutes" as the current minute, and that minute had passed before the
+    request was confirmed, so the arrival time was rejected. This is the
+    relative-time limit in `docs/model-adapter.md`. The second run reported both
+    times missing, used the form values, and completed C1-C5.
+  - `python -m pytest tests/ -q`: 347 passed, 1 failed (SR-01, not run because it
+    needs real drivers).
